@@ -99,7 +99,16 @@ function lulu(){
   </g></svg>`;
 }
 
-$$("[data-lunie]").forEach((el, i) => { el.innerHTML = lunie(el.dataset.lunie); el.firstChild.style.setProperty("--ph", (-i * .7) + "s"); });
+let mountN = 0, luReady = false;
+function mountLunie(el){
+  if (el._m) return; el._m = true;
+  el.innerHTML = lunie(el.dataset.lunie);
+  el.firstChild.style.setProperty("--ph", (-(mountN++) * .7) + "s");
+  if (luReady) watchLu(el.firstChild);
+}
+const mountIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ mountLunie(e.target); mountIO.unobserve(e.target); } }), {rootMargin: "700px 0px"});
+function lazyLunies(root = document){ $$("[data-lunie]", root).forEach(el => el.closest(".stage") ? mountLunie(el) : mountIO.observe(el)); }
+lazyLunies();
 $$("[data-lulu]").forEach(el => el.innerHTML = lulu());
 $$(".stage__lu").forEach((b, i) => b.style.setProperty("--k", i));
 
@@ -107,20 +116,26 @@ $$(".stage__lu").forEach((b, i) => b.style.setProperty("--k", i));
 const wm = $("#wordmark");
 wm.innerHTML = [...wm.textContent].map((c, i) => `<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join("");
 $$(".ch", wm).forEach(c => {
-  const go = () => { c.classList.remove("boing"); void c.offsetWidth; c.classList.add("boing"); };
+  const go = () => replay(c, "boing");
   c.addEventListener("mouseenter", go); c.addEventListener("click", go);
 });
 
 /* =========================================================
    Reactions: hop, happy, heart bursts
    ========================================================= */
+function replay(el, cls){
+  if (!el) return;
+  if (!el.classList.contains(cls)){ el.classList.add(cls); return; }
+  el.getAnimations({subtree:true}).forEach(a => { if (a.animationName){ a.currentTime = 0; a.play(); } });
+}
 function hop(svg){
   if (!svg) return;
-  svg.classList.remove("jump", "happy"); void svg.getBoundingClientRect();
-  svg.classList.add("jump", "happy");
+  if (svg.dataset && svg.dataset.lunie && !svg._m) return;
+  replay(svg, "jump"); svg.classList.add("happy");
   clearTimeout(svg._t); svg._t = setTimeout(() => svg.classList.remove("jump", "happy"), 900);
 }
 function burstAt(el, n=10){
+  if (!el) return;
   const r = el.getBoundingClientRect();
   burst(r.left + r.width/2, r.top + r.height*.35, n);
 }
@@ -135,7 +150,7 @@ Object.entries(LINES).forEach(([key, l]) => {
   a.className = `card reveal card--${key}`;
   a.dataset.line = key;
   a.innerHTML = `<div class="card__home" style="--c1:${l.c1};--c2:${l.c2}">
-      <div class="lu-wrap">${lunie(key)}
+      <div class="lu-wrap"><span class="lu-slot" data-lunie="${key}"></span>
         <svg class="lu-hearts" style="top:10%;left:6%" viewBox="0 0 24 24"><use href="#heart"/></svg>
         <svg class="lu-hearts" style="top:4%;right:4%" viewBox="0 0 24 24"><use href="#heart"/></svg>
       </div></div>
@@ -145,6 +160,7 @@ Object.entries(LINES).forEach(([key, l]) => {
   a.addEventListener("click", () => { hop($(".lu", a)); burstAt($(".lu", a), 8); selectLine(key); setTimeout(() => $(key === "secret" ? "#secret" : "#sizes").scrollIntoView({behavior:"smooth"}), 350); });
   cards.appendChild(a);
 });
+lazyLunies(cards);
 
 /* hero stage */
 $$(".stage__lu").forEach(b => {
@@ -170,7 +186,7 @@ Object.entries(LINES).forEach(([key, l]) => {
   tabs.appendChild(b);
 });
 
-function selectLine(key, size){
+function selectLine(key, size, quiet){
   const changed = key !== currentLine;
   currentLine = key;
   $$(".tab").forEach(t => { const on = t.dataset.line === key; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
@@ -183,13 +199,13 @@ function selectLine(key, size){
   });
   if (changed){
     fitLu.innerHTML = lunie(key);
-    fitLu.classList.remove("poof"); void fitLu.offsetWidth; fitLu.classList.add("poof");
-    watchLu($(".lu", fitLu));
+    if (!quiet) replay(fitLu, "poof");
+    if (luReady) watchLu($(".lu", fitLu));
   }
-  selectSize(size && LINES[key].sizes.includes(size) ? size : LINES[key].sizes[0]);
+  selectSize(size && LINES[key].sizes.includes(size) ? size : LINES[key].sizes[0], quiet);
 }
 
-function selectSize(s){
+function selectSize(s, quiet){
   currentSize = s;
   $$(".chip").forEach(c => c.classList.toggle("active", c.textContent === s));
   const l = LINES[currentLine], idx = l.sizes.indexOf(s);
@@ -199,10 +215,12 @@ function selectSize(s){
   renderFit();
   const scale = .62 + idx * .14;
   fitLu.style.setProperty("--s", scale);
-  const stageH = $(".fit__stage").clientHeight;
+  const stageH = innerWidth <= 760 ? 260 : 360;
   $("#rulerMark").style.bottom = Math.min(stageH - 70, 230 * scale - 22) + "px";
-  const bub = $("#bubble"); bub.textContent = s; bub.classList.remove("pop"); void bub.offsetWidth; bub.classList.add("pop");
-  const card = $("#sizeCard"); card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump");
+  $("#bubble").textContent = s;
+  if (quiet) return;
+  replay($("#bubble"), "pop");
+  replay($("#sizeCard"), "bump");
   hop($(".lu", fitLu));
 }
 fitLu.addEventListener("click", () => { hop($(".lu", fitLu)); burstAt(fitLu, 8); });
@@ -218,6 +236,7 @@ const live = new Set();
 const luIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
 function watchLu(svg){ if (svg) luIO.observe(svg); }
 $$(".lu").forEach(watchLu);
+luReady = true;
 
 let scrolledSinceEyes = true;
 if (FINE) addEventListener("scroll", () => { scrolledSinceEyes = true; }, {passive:true});
@@ -342,13 +361,13 @@ function buildRibbon(){
   let side = Rx;
   C(Rx, heroH*.2, Rx, heroH*.3, Rx, heroH*.5);
   const tops = $$("main > section").slice(1).map(sec => sec.offsetTop);
-  const last = $("#contact"), endY = last.offsetTop + last.offsetHeight - 70;
+  const last = $("#contact"), endY = last.offsetTop + last.offsetHeight - (W < 760 ? 44 : 60);
   tops.forEach(top => {
     const other = side === Rx ? Lx : Rx;
     L(side, top - 70); C(side, top + 10, other, top - 30, other, top + 60);
     side = other;
   });
-  L(side, endY - 120); C(side, endY - 20, W/2, endY - 90, W/2, endY);
+  L(side, endY - 40); C(side, endY, W/2 + (side > W/2 ? 60 : -60), endY, W/2, endY);
   const d = `M ${start[0]} ${start[1]} ` + segs.map(g => g.length === 2 ? `L ${g[1][0]} ${g[1][1]}` : `C ${g[1]} ${g[2]} ${g[3]}`.replace(/,/g, " ")).join(" ");
   /* dense polyline → cumulative length → uniform samples */
   const px = [start[0]], py = [start[1]];
@@ -443,35 +462,36 @@ function loop(t){
 let opened = false;
 function openGift(){
   if (opened) return; opened = true;
+  try { localStorage.setItem("lonera_seen", Date.now()); } catch(e){}
   document.body.classList.add("opened");
   document.body.classList.remove("is-loading");
   setTimeout(() => document.body.classList.add("gone"), 1200);
   if (!RM){
     const cx = innerWidth/2, cy = innerHeight/2;
-    burst(cx, cy, 26);
-    burst(cx - 160, cy - 60, 8); burst(cx + 160, cy - 60, 8);
+    burst(cx, cy, LITE ? 14 : 26);
+    if (!LITE){ burst(cx - 160, cy - 60, 8); burst(cx + 160, cy - 60, 8); }
   }
   revealInit();
   petalsAt = performance.now() + 900;
   if (q.get("line")) setTimeout(() => $("#sizes").scrollIntoView({behavior:"smooth"}), 900);
 }
 const pre = $("#pre");
-let loaded = document.readyState === "complete", shaken = false;
+let seen = false;
+try { seen = Date.now() - (+localStorage.getItem("lonera_seen") || 0) < 864e5; } catch(e){}
 /* hearts fire on the exact frame the bow lands (the ring animation starts) */
-pre.addEventListener("animationstart", e => { if (e.animationName === "ring" && !opened) burst(innerWidth/2, innerHeight/2, 18); });
-pre.addEventListener("animationend", e => { if (e.animationName === "ring") { sizePetals(); buildRibbon(); } });
-/* the gift opens on the exact frame the shake ends */
+pre.addEventListener("animationstart", e => { if (e.animationName === "ring" && !opened) burst(innerWidth/2, innerHeight/2, LITE ? 10 : 18); });
 pre.addEventListener("animationend", e => {
-  if (e.target === pre && e.animationName === "preshake"){ shaken = true; loaded ? openGift() : pre.classList.add("waiting"); }
+  if (e.animationName === "ring"){ sizePetals(); buildRibbon(); }
+  /* the gift opens on the exact frame the shake ends — no waiting for slow networks */
+  if (e.target === pre && e.animationName === "preshake") openGift();
 });
-addEventListener("load", () => { loaded = true; if (shaken) openGift(); });
-setTimeout(openGift, 7000);
-if (RM) setTimeout(openGift, 0);
+if (RM || seen){ pre.classList.add("quick"); setTimeout(() => { sizePetals(); buildRibbon(); openGift(); }, RM ? 0 : 60); }
+setTimeout(openGift, 4000);
 pre.addEventListener("click", openGift);
 
 /* QR deep-link: ?line=women&size=XL */
 const q = new URLSearchParams(location.search);
-selectLine(LINES[q.get("line")] ? q.get("line") : "women", q.get("size"));
+selectLine(LINES[q.get("line")] ? q.get("line") : "women", q.get("size"), true);
 
 /* =========================================================
    Reveal, nav, peekers
@@ -555,8 +575,8 @@ const NAMES = { whatsapp:"واتساب", instagram:"انستجرام", facebook:
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const links = Object.entries(CONFIG).filter(([, v]) => v && v.trim()).map(([k, v]) => ({ k, href: k === "email" && !v.startsWith("mailto:") ? "mailto:" + v : v }));
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g></svg>`;
-$("#social").innerHTML = links.map(({k, href}) => `<a class="soc soc--${k}" href="${esc(href)}" target="_blank" rel="noopener">${k === "whatsapp" || k === "email" ? icon(k) : ""}<span>${NAMES[k]}</span></a>`).join("");
-$("#footSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener">${NAMES[k]}</a>`).join("");
+$("#social").innerHTML = links.map(({k, href}) => `<a class="soc soc--${k}" href="${esc(href)}" target="_blank" rel="noopener">${icon(k)}<span>${NAMES[k]}</span></a>`).join("");
+$("#footSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener"><span class="ic">${icon(k)}</span>${NAMES[k]}</a>`).join("");
 const wa = CONFIG.whatsapp && CONFIG.whatsapp.trim();
 if (wa){
   $("#fab").href = wa;
@@ -565,7 +585,7 @@ if (wa){
 
 /* Mobile menu */
 const burger = $("#burger"), mmenu = $("#mmenu");
-$("#mSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener">${NAMES[k]}</a>`).join("");
+$("#mSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener">${icon(k)}<span>${NAMES[k]}</span></a>`).join("");
 function setMenu(open){
   document.body.classList.toggle("menu-open", open);
   burger.setAttribute("aria-expanded", open);
@@ -589,7 +609,7 @@ cardEls.forEach(c => cardIO.observe(c));
 const sbox = $("#sbox"), shh = ["ششش… ده سرّ","مش هقول!","السرّ بينك وبينه بس","اطلبيه وافتحيه بنفسك"];
 let shhI = 0;
 sbox.addEventListener("click", () => {
-  sbox.classList.remove("nope"); void sbox.offsetWidth; sbox.classList.add("nope");
+  replay(sbox, "nope");
   $(".bubble--shh").textContent = shh[++shhI % shh.length];
   hop($(".secret__fox .lu")); burstAt(sbox, 8);
 });
