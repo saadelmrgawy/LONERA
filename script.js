@@ -462,31 +462,28 @@ function loop(t){
 let opened = false;
 function openGift(){
   if (opened) return; opened = true;
-  try { localStorage.setItem("lonera_seen", Date.now()); } catch(e){}
   document.body.classList.add("opened");
   document.body.classList.remove("is-loading");
   setTimeout(() => document.body.classList.add("gone"), 1200);
   if (!RM){
     const cx = innerWidth/2, cy = innerHeight/2;
-    burst(cx, cy, LITE ? 14 : 26);
-    if (!LITE){ burst(cx - 160, cy - 60, 8); burst(cx + 160, cy - 60, 8); }
+    burst(cx, cy, 26);
+    burst(cx - 160, cy - 60, 8); burst(cx + 160, cy - 60, 8);
   }
   revealInit();
   petalsAt = performance.now() + 900;
   if (q.get("line")) setTimeout(() => $("#sizes").scrollIntoView({behavior:"smooth"}), 900);
 }
 const pre = $("#pre");
-let seen = false;
-try { seen = Date.now() - (+localStorage.getItem("lonera_seen") || 0) < 864e5; } catch(e){}
 /* hearts fire on the exact frame the bow lands (the ring animation starts) */
-pre.addEventListener("animationstart", e => { if (e.animationName === "ring" && !opened) burst(innerWidth/2, innerHeight/2, LITE ? 10 : 18); });
+pre.addEventListener("animationstart", e => { if (e.animationName === "ring" && !opened) burst(innerWidth/2, innerHeight/2, 18); });
 pre.addEventListener("animationend", e => {
   if (e.animationName === "ring"){ sizePetals(); buildRibbon(); }
   /* the gift opens on the exact frame the shake ends — no waiting for slow networks */
   if (e.target === pre && e.animationName === "preshake") openGift();
 });
-if (RM || seen){ pre.classList.add("quick"); setTimeout(() => { sizePetals(); buildRibbon(); openGift(); }, RM ? 0 : 60); }
-setTimeout(openGift, 4000);
+if (RM){ pre.classList.add("quick"); setTimeout(() => { sizePetals(); buildRibbon(); openGift(); }, 0); }
+setTimeout(openGift, 5000);
 pre.addEventListener("click", openGift);
 
 /* QR deep-link: ?line=women&size=XL */
