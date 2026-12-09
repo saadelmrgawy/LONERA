@@ -13,7 +13,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cairo:wght@400;600;800;900&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cairo:wght@400;600;800;900&family=Yellowtail&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cairo:wght@400;600;800;900&family=Yellowtail&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/logo-women.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="is-loading">
@@ -91,23 +93,39 @@
     <a href="#care">الغسيل</a>
     <a href="#contact" class="btn btn--sm">تواصلي معانا</a>
   </nav>
+  <button class="burger" id="burger" type="button" aria-label="افتحي القائمة" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
 </header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <svg class="mmenu__bow" viewBox="0 0 120 80" aria-hidden="true"><use href="#bow"/></svg>
+  <nav class="mmenu__nav" aria-label="القائمة">
+    <a href="#collections" style="--i:0">الكولكشنز</a>
+    <a href="#secret" style="--i:1">السيكريت بوكس</a>
+    <a href="#sizes" style="--i:2">اعرفي مقاسك</a>
+    <a href="#why" style="--i:3">الخامة</a>
+    <a href="#care" style="--i:4">إزاي تغسلي قطعتك</a>
+    <a href="#contact" style="--i:5">تواصلي معانا</a>
+  </nav>
+  <div class="mmenu__social" id="mSocial"></div>
+  <p class="mmenu__made">صناعة مصرية <bdi dir="ltr">100%</bdi></p>
+</div>
 
 <main id="top">
 
   <!-- Living ribbon that wraps the page, with Lulu riding its tip -->
-  <svg class="ribbon" id="ribbon" aria-hidden="true">
-    <defs>
-      <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ff5c93"/>
-        <stop offset=".5" stop-color="#dc0050"/>
-        <stop offset="1" stop-color="#a50036"/>
-      </linearGradient>
-    </defs>
-    <path id="ribbonGuide" class="ribbon__guide"/>
-    <path id="ribbonMain" class="ribbon__main"/>
-    <path id="ribbonShine" class="ribbon__shine"/>
-  </svg>
+  <svg class="ribbon ribbon--guide" id="ribbonG" aria-hidden="true"><path id="ribbonGuide" class="ribbon__guide"/></svg>
+  <div class="ribbon-clip" id="ribbonClip" aria-hidden="true">
+    <svg class="ribbon" id="ribbon">
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff5c93"/>
+          <stop offset=".5" stop-color="#dc0050"/>
+          <stop offset="1" stop-color="#a50036"/>
+        </linearGradient>
+      </defs>
+      <path id="ribbonMain" class="ribbon__main"/>
+      <path id="ribbonShine" class="ribbon__shine"/>
+    </svg>
+  </div>
   <button class="lulu-rider" id="rider" type="button" aria-label="لولو، فيونكة لونيرا" data-lulu></button>
 
   <!-- Hero -->
@@ -155,12 +173,12 @@
           <defs><path id="sealPath" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
           <circle cx="100" cy="100" r="96" fill="#dc0050"/>
           <circle cx="100" cy="100" r="88" fill="none" stroke="#ffd6e4" stroke-width="2" stroke-dasharray="4 6"/>
-          <g class="seal__ring"><text direction="ltr" style="direction:ltr;unicode-bidi:plaintext" font-family="Cairo,sans-serif" font-weight="900" font-size="14" fill="#fff"><textPath href="#sealPath" startOffset="0" textLength="458" lengthAdjust="spacing">صناعة مصرية 100% ✦ MADE IN EGYPT ✦ WRAPPED IN LOVE ✦</textPath></text></g>
           <circle cx="100" cy="100" r="54" fill="#fff"/>
           <text x="100" y="114" text-anchor="middle" direction="ltr" style="direction:ltr" font-family="Cairo,sans-serif" font-weight="900" font-size="32" fill="#dc0050">100%</text>
           <text x="100" y="136" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="15" fill="#a50036">مصري</text>
           <svg x="84" y="54" width="32" height="22" viewBox="0 0 120 80" color="#dc0050"><use href="#bow"/></svg>
         </svg>
+        <svg class="seal__ring" viewBox="0 0 200 200"><defs><path id="sealPath2" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><text direction="ltr" style="direction:ltr;unicode-bidi:plaintext" font-family="Cairo,sans-serif" font-weight="900" font-size="14" fill="#fff"><textPath href="#sealPath2" startOffset="0" textLength="458" lengthAdjust="spacing">صناعة مصرية 100% ✦ MADE IN EGYPT ✦ WRAPPED IN LOVE ✦</textPath></text></svg>
       </div>
       <div class="manifesto__copy">
         <p class="manifesto__kicker reveal">Made in Egypt, wrapped in love</p>
@@ -176,6 +194,7 @@
       <h2 class="title reveal"><small>Our Lines</small>كولكشنز لونيرا</h2>
       <p class="sub reveal">أربع كولكشنز، ولكل كولكشن لونيز صغيرة بتحرسه. قرّبي منهم أو دوسي عليهم.</p>
       <div class="cards" id="cards"></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -183,27 +202,63 @@
   <section class="section secret" id="secret">
     <div class="wrap secret__grid">
       <div class="secret__art">
+        <div class="secret__glow" aria-hidden="true"></div>
+        <svg class="spark sx1" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="spark sx2" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="spark sx3" aria-hidden="true"><use href="#spark"/></svg>
         <div class="secret__fox" data-lunie="secret"></div>
         <div class="bubble bubble--shh">ششش… ده سرّ</div>
-        <button class="sbox" id="sbox" type="button" aria-label="السيكريت بوكس">
-          <svg viewBox="0 0 220 200" aria-hidden="true">
-            <ellipse cx="110" cy="190" rx="80" ry="8" fill="#000" opacity=".25"/>
-            <g class="sbox__body">
-              <rect x="30" y="86" width="160" height="100" rx="14" fill="#7d0028"/>
-              <rect x="30" y="86" width="160" height="100" rx="14" fill="url(#sboxShine)"/>
-              <rect x="100" y="86" width="20" height="100" fill="#ffd166"/>
-              <g class="sbox__lock">
-                <path d="M96 118 v-12 a14 14 0 0 1 28 0 v12" fill="none" stroke="#ffd166" stroke-width="6"/>
-                <rect x="88" y="116" width="44" height="36" rx="8" fill="#ffd166"/>
-                <svg x="100" y="124" width="20" height="20" viewBox="0 0 24 24" color="#7d0028"><use href="#heart"/></svg>
+        <button class="sbox" id="sbox" type="button" aria-label="السيكريت بوكس، مقفول ومحدش يعرف اللي جواه">
+          <svg viewBox="0 0 320 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="sbFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c0838"/><stop offset="1" stop-color="#5c0020"/></linearGradient>
+              <linearGradient id="sbSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a001f"/><stop offset="1" stop-color="#3a0014"/></linearGradient>
+              <linearGradient id="sbTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c2184d"/><stop offset="1" stop-color="#8e0a35"/></linearGradient>
+              <linearGradient id="sbGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".35" stop-color="#ffd166"/><stop offset="1" stop-color="#c98a00"/></linearGradient>
+              <linearGradient id="sbGoldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0a200"/><stop offset=".45" stop-color="#fff1c4"/><stop offset=".6" stop-color="#ffd166"/><stop offset="1" stop-color="#c98a00"/></linearGradient>
+              <radialGradient id="sbLeak" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd166" stop-opacity=".8"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="168" cy="276" rx="122" ry="13" fill="#000" opacity=".35"/>
+            <!-- body -->
+            <path d="M220 150 L270 125 L270 245 L220 270Z" fill="url(#sbSide)"/>
+            <rect x="70" y="150" width="150" height="120" fill="url(#sbFront)"/>
+            <path d="M70 150 L150 150 L70 230Z" fill="#fff" opacity=".06"/>
+            <!-- gold ribbons on the body -->
+            <rect x="136" y="150" width="18" height="120" fill="url(#sbGoldV)"/>
+            <rect x="70" y="203" width="150" height="15" fill="url(#sbGold)"/>
+            <path d="M220 203 L270 178 L270 193 L220 218Z" fill="#c98a00"/>
+            <!-- light leaking out when the lid lifts -->
+            <ellipse class="sbox__leak" cx="168" cy="146" rx="120" ry="26" fill="url(#sbLeak)"/>
+            <g class="sbox__hearts" fill="#ffd166">
+              <svg x="120" y="120" width="18" height="18" viewBox="0 0 24 24"><use href="#heart"/></svg>
+              <svg x="192" y="116" width="14" height="14" viewBox="0 0 24 24" color="#ff8fb3"><use href="#heart"/></svg>
+            </g>
+            <!-- lid -->
+            <g class="sbox__lid">
+              <path d="M62 128 L112 103 L278 103 L228 128Z" fill="url(#sbTop)"/>
+              <path d="M136 128 L154 128 L204 103 L186 103Z" fill="url(#sbGold)"/>
+              <path d="M95 111.5 L245 111.5 L238 115 L88 115Z" fill="#ffd166" opacity=".9"/>
+              <rect x="62" y="128" width="166" height="28" rx="3" fill="#a50036"/>
+              <rect x="62" y="128" width="166" height="5" fill="#fff" opacity=".12"/>
+              <rect x="136" y="128" width="18" height="28" fill="url(#sbGoldV)"/>
+              <path d="M228 128 L278 103 L278 131 L228 156Z" fill="#5a001f"/>
+              <svg x="112" y="52" width="94" height="63" viewBox="0 0 120 80" color="#ffd166"><use href="#bow"/></svg>
+              <circle cx="159" cy="83" r="5" fill="#fff1c4"/>
+              <!-- tag -->
+              <path d="M206 98 q14 10 22 26" fill="none" stroke="#ffd166" stroke-width="2"/>
+              <g class="sbox__tag">
+                <path d="M212 120 h62 a5 5 0 0 1 5 5 v22 a5 5 0 0 1 -5 5 h-62 l-9 -16z" fill="#fff4f7"/>
+                <circle cx="213" cy="136" r="2.6" fill="#a50036"/>
+                <text x="246" y="140.5" text-anchor="middle" direction="rtl" font-family="Cairo,sans-serif" font-weight="900" font-size="11.5" fill="#a50036">ليكِ وحدك</text>
               </g>
             </g>
-            <g class="sbox__lid">
-              <rect x="22" y="64" width="176" height="28" rx="10" fill="#a50036"/>
-              <rect x="100" y="64" width="20" height="28" fill="#ffd166"/>
-              <svg x="78" y="22" width="64" height="44" viewBox="0 0 120 80" color="#ffd166"><use href="#bow"/></svg>
+            <!-- heart padlock -->
+            <g class="sbox__lock">
+              <path d="M134 204 v-10 a11 11 0 0 1 22 0 v10" fill="none" stroke="url(#sbGold)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M145 246 C126 232 118 222 118 212 A12 12 0 0 1 145 205 A12 12 0 0 1 172 212 C172 222 164 232 145 246Z" fill="url(#sbGold)" stroke="#c98a00" stroke-width="1.5"/>
+              <circle cx="145" cy="217" r="4" fill="#5a001f"/><path d="M143 219 h4 l1.5 10 h-7z" fill="#5a001f"/>
+              <path d="M126 212 a8 8 0 0 1 8 -6" fill="none" stroke="#fff8e0" stroke-width="2" stroke-linecap="round" opacity=".9"/>
             </g>
-            <defs><linearGradient id="sboxShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
           </svg>
         </button>
       </div>

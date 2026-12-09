@@ -13,13 +13,13 @@ const CONFIG = {
 /* ===== الكولكشنز والمقاسات =====
    fit = المقاس ده يناسب مين (عدّلي الأرقام لو جدول مقاساتكم مختلف) */
 const LINES = {
-  women:  { name:"Women's Collection", ar:"كولكشن الحريمي", desc:"قصّات بتليق على طلّة الست وبتديها راحة طول اليوم، بمقاسات لحد 3XL.", sizes:["L","XL","2XL","3XL"], logo:"assets/logo-women.png", c1:"#ffd6e4", c2:"#ff9fc0",
+  women:  { name:"Women's Collection", ar:"كولكشن الحريمي", desc:"قصّات بتليق على طلّة الست وبتديها راحة طول اليوم، بمقاسات لحد 3XL.", sizes:["L","XL","2XL","3XL"], logo:"assets/logo-women.webp", c1:"#ffd6e4", c2:"#ff9fc0",
             fit:{ L:"لوزن تقريبي من 65 لـ 75 كيلو", XL:"لوزن تقريبي من 75 لـ 85 كيلو", "2XL":"لوزن تقريبي من 85 لـ 95 كيلو", "3XL":"لوزن تقريبي من 95 لـ 110 كيلو" } },
-  kids:   { name:"Kids Collection", ar:"كولكشن الأطفال", desc:"رسومات أميرات وكولكشنز مختلفة، بقطن ناعم على جلد الصغيرين.", sizes:["5-6Y","7-8Y","9-10Y","11-12Y"], logo:"assets/logo-kids.png", c1:"#fff4f8", c2:"#ffc7d9",
+  kids:   { name:"Kids Collection", ar:"كولكشن الأطفال", desc:"رسومات أميرات وكولكشنز مختلفة، بقطن ناعم على جلد الصغيرين.", sizes:["5-6Y","7-8Y","9-10Y","11-12Y"], logo:"assets/logo-kids.webp", c1:"#fff4f8", c2:"#ffc7d9",
             fit:{ "5-6Y":"للأطفال من 5 لـ 6 سنين", "7-8Y":"للأطفال من 7 لـ 8 سنين", "9-10Y":"للأطفال من 9 لـ 10 سنين", "11-12Y":"للأطفال من 11 لـ 12 سنة" } },
-  girls:  { name:"Girls Collection", ar:"كولكشن البنات", desc:"تصميمات تناسب كل الأذواق، من البسيط الهادي للملوّن المبهج.", sizes:["2XS","XS","S","M"], logo:"assets/logo-girls.png", c1:"#ffe9f0", c2:"#ffb3cd",
+  girls:  { name:"Girls Collection", ar:"كولكشن البنات", desc:"تصميمات تناسب كل الأذواق، من البسيط الهادي للملوّن المبهج.", sizes:["2XS","XS","S","M"], logo:"assets/logo-girls.webp", c1:"#ffe9f0", c2:"#ffb3cd",
             fit:{ "2XS":"للبنات من 8 لـ 10 سنين (أول مقاس)", XS:"للبنات من 10 لـ 12 سنة", S:"للبنات من 12 لـ 14 سنة", M:"للبنات من 14 لـ 16 سنة" } },
-  secret: { name:"Secret Collection", ar:"السيكريت بوكس", desc:"للمتجوزين والمقبلين على الجواز: جمل حميمية جريئة بتصميم عصري، وسرّية تامة.", sizes:["S","M","L","XL"], logo:"assets/logo-secret.png", c1:"#7d0028", c2:"#3a0014",
+  secret: { name:"Secret Collection", ar:"السيكريت بوكس", desc:"للمتجوزين والمقبلين على الجواز: جمل حميمية جريئة بتصميم عصري، وسرّية تامة.", sizes:["S","M","L","XL"], logo:"assets/logo-secret.webp", c1:"#7d0028", c2:"#3a0014",
             fit:{ S:"لوزن تقريبي من 50 لـ 58 كيلو", M:"لوزن تقريبي من 58 لـ 66 كيلو", L:"لوزن تقريبي من 66 لـ 75 كيلو", XL:"لوزن تقريبي من 75 لـ 85 كيلو" } }
 };
 
@@ -27,6 +27,7 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE = matchMedia("(pointer: fine)").matches;
+const LITE = !FINE || innerWidth < 760;   /* phones & tablets: lighter effects */
 
 {
 /* =========================================================
@@ -211,7 +212,7 @@ fitLu.addEventListener("click", () => { hop($(".lu", fitLu)); burstAt(fitLu, 8);
    ========================================================= */
 const ptr = { x: innerWidth/2, y: innerHeight/3, moved: true };
 addEventListener("pointermove", e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = true; trailPush(e.clientX, e.clientY); }, {passive:true});
-if (!FINE) setInterval(() => { ptr.x = Math.random()*innerWidth; ptr.y = Math.random()*innerHeight; ptr.moved = true; }, 2200);
+if (!FINE) setInterval(() => { ptr.x = Math.random()*innerWidth; ptr.y = Math.random()*innerHeight; ptr.moved = true; }, 3200);
 
 const live = new Set();
 const luIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
@@ -219,7 +220,7 @@ function watchLu(svg){ if (svg) luIO.observe(svg); }
 $$(".lu").forEach(watchLu);
 
 let scrolledSinceEyes = true;
-addEventListener("scroll", () => { scrolledSinceEyes = true; }, {passive:true});
+if (FINE) addEventListener("scroll", () => { scrolledSinceEyes = true; }, {passive:true});
 function updateEyes(){
   if (!ptr.moved && !scrolledSinceEyes) return;
   ptr.moved = scrolledSinceEyes = false;
@@ -246,7 +247,7 @@ const fx = $("#fx"), ctx = fx.getContext("2d");
 const HEART = new Path2D("M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z");
 const COLORS = ["#dc0050","#ff5c93","#ffb3cd","#ffd166","#a50036"];
 let DPR = 1, trail = [], parts = [];
-function sizeFx(){ DPR = Math.min(1.5, devicePixelRatio || 1); fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
+function sizeFx(){ DPR = LITE ? 1 : Math.min(1.5, devicePixelRatio || 1); fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
 sizeFx(); addEventListener("resize", sizeFx);
 function trailPush(x, y){ if (FINE && !RM) trail.push({x, y, t: performance.now()}); }
 function burst(x, y, n=10){
@@ -295,7 +296,7 @@ new IntersectionObserver(es => heroOn = es[0].isIntersecting).observe(hero);
 function sizePetals(){
   HW = hero.clientWidth; HH = hero.clientHeight;
   pc.width = HW*DPR; pc.height = HH*DPR;
-  const n = innerWidth < 700 ? 12 : 24;
+  const n = LITE ? 9 : 24;
   petals = Array.from({length:n}, () => newPetal(true));
 }
 let spT; addEventListener("resize", () => { clearTimeout(spT); spT = setTimeout(sizePetals, 200); });
@@ -322,15 +323,15 @@ function drawPetals(t, dt){
 /* =========================================================
    The ribbon that wraps the page + Lulu riding its tip
    ========================================================= */
-const main = $("main"), rib = $("#ribbon"), rMain = $("#ribbonMain"), rShine = $("#ribbonShine"), rGuide = $("#ribbonGuide"), rider = $("#rider");
+const main = $("main"), rib = $("#ribbon"), ribG = $("#ribbonG"), clip = $("#ribbonClip"), rMain = $("#ribbonMain"), rShine = $("#ribbonShine"), rGuide = $("#ribbonGuide"), rider = $("#rider");
 let S = { xs: [], ys: [], step: 8, total: 0, W: 0, key: "" }, curLen = 0, riderX = 0, riderY = 0, tied = false, RW = 76, RH = 58, lastLen = -1;
 
 function buildRibbon(){
   const W = main.clientWidth, H = main.scrollHeight, key = W + "x" + H;
   if (key === S.key) return;
-  rib.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  rib.style.height = H + "px";
-  const m = W < 760 ? 10 : Math.max(26, (W - 1150) / 4 + 18);
+  [rib, ribG].forEach(el => { el.setAttribute("viewBox", `0 0 ${W} ${H}`); el.style.height = H + "px"; });
+  clip.style.height = H + "px";
+  const m = W < 760 ? 5 : Math.max(26, (W - 1150) / 4 + 18);
   const Lx = m, Rx = W - m, heroH = hero.offsetHeight;
   /* the path is built from our own segments, so it can be sampled with plain math
      (getPointAtLength on a long path freezes phones for seconds) */
@@ -377,8 +378,7 @@ function buildRibbon(){
   }
   const total = acc;
   [rMain, rShine, rGuide].forEach(p => p.setAttribute("d", d));
-  [rMain, rShine].forEach(p => { p.setAttribute("pathLength", total.toFixed(1)); p.style.strokeDasharray = `${total} ${total}`; });
-  S = { xs, ys, step, total, W, key };
+  S = { xs, ys, step, total, W, H, key };
   RW = rider.offsetWidth; RH = rider.offsetHeight; lastLen = -1;
   if (RM){ curLen = total; }
 }
@@ -394,14 +394,15 @@ function updateRibbon(){
   curLen += (target - curLen) * (RM ? 1 : Math.min(1, .09 * DT));
   if (Math.abs(curLen - lastLen) < .6) return;
   lastLen = curLen;
-  const off = S.total - curLen;
-  rMain.style.strokeDashoffset = rShine.style.strokeDashoffset = Math.round(off);
   const i = Math.min(S.xs.length - 1, Math.round(curLen / S.step));
   const w = RW, h = RH;
   const tx = Math.max(w/2 + 2, Math.min(S.W - w/2 - 2, S.xs[i])), ty = S.ys[i];
   const vx = tx - riderX; riderX = tx; riderY = ty;
   const tilt = Math.max(-22, Math.min(22, vx * 2.2));
-  rider.style.transform = `translate(${tx - w/2}px, ${ty - h*.6}px) rotate(${tilt}deg)`;
+  rider.style.transform = `translate3d(${(tx - w/2).toFixed(1)}px, ${(ty - h*.6).toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+  const cut = Math.round(ty + 2);
+  clip.style.transform = `translate3d(0, ${cut - S.H}px, 0)`;
+  rib.style.transform = `translate3d(0, ${S.H - cut}px, 0)`;
   rider.classList.toggle("fast", Math.abs(target - curLen) > 40);
   const done = curLen > S.total - 30;
   if (done !== tied){ tied = done; $("#endBow").classList.toggle("tied", done); if (done){ const r = $("#endBow").getBoundingClientRect(); burst(r.left + r.width/2, r.top, 18); } }
@@ -561,6 +562,28 @@ if (wa){
   $("#fab").href = wa;
   $("#secretOrder").href = wa + (wa.includes("?") ? "&" : "?") + "text=" + encodeURIComponent("أهلاً، عاوزة أطلب السيكريت بوكس");
 } else { $("#fab").remove(); $("#secretOrder").remove(); }
+
+/* Mobile menu */
+const burger = $("#burger"), mmenu = $("#mmenu");
+$("#mSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener">${NAMES[k]}</a>`).join("");
+function setMenu(open){
+  document.body.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "اقفلي القائمة" : "افتحي القائمة");
+  mmenu.setAttribute("aria-hidden", !open);
+}
+burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+$$("a", mmenu).forEach(a => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+/* Collections carousel dots (phones) */
+const dots = $("#dots"), cardEls = $$(".card", cards);
+dots.innerHTML = cardEls.map(() => "<i></i>").join("");
+const dotEls = $$("i", dots);
+const cardIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ const i = cardEls.indexOf(e.target); dotEls.forEach((d, k) => d.classList.toggle("on", k === i)); }
+}), {root: cards, threshold: .6});
+cardEls.forEach(c => cardIO.observe(c));
 
 /* Secret box: it stays locked */
 const sbox = $("#sbox"), shh = ["ششش… ده سرّ","مش هقول!","السرّ بينك وبينه بس","اطلبيه وافتحيه بنفسك"];
