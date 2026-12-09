@@ -42,6 +42,7 @@
   <div class="flap flap--bl"></div><div class="flap flap--br"></div>
   <div class="rib rib--h rib--ha"></div><div class="rib rib--h rib--hb"></div>
   <div class="rib rib--v rib--va"></div><div class="rib rib--v rib--vb"></div>
+  <div class="pre__ring"></div>
   <div class="pre__bow">
     <svg class="pb" viewBox="0 0 240 190">
       <defs>
@@ -119,11 +120,11 @@
     <svg class="spark s5" aria-hidden="true"><use href="#spark"/></svg>
 
     <div class="hero__inner">
-      <p class="eyebrow">أهلاً بيكي في عالم لونيرا</p>
+      <p class="eyebrow intro" style="--d:.25s">أهلاً بيكي في عالم لونيرا</p>
       <h1 class="wordmark" id="wordmark" aria-label="Lonéra">Lonéra</h1>
-      <p class="tagline">Wrapped in love</p>
-      <p class="lead">كل قطعة متغلّفة بحب زي الهدية. اتعرّفي على اللونيز: كل واحدة فيهم بتحرس كولكشن، ودوسي على أي واحدة عشان تاخدك لمقاساتها.</p>
-      <div class="hero__cta">
+      <p class="tagline intro" style="--d:.7s">Wrapped in love</p>
+      <p class="lead intro" style="--d:.8s">كل قطعة متغلّفة بحب زي الهدية. اتعرّفي على اللونيز: كل واحدة فيهم بتحرس كولكشن، ودوسي على أي واحدة عشان تاخدك لمقاساتها.</p>
+      <div class="hero__cta intro" style="--d:.9s">
         <a href="#sizes" class="btn">اعرفي مقاسك</a>
         <a href="#collections" class="btn btn--ghost">شوفي الكولكشنز</a>
       </div>
@@ -163,7 +164,7 @@
       </div>
       <div class="manifesto__copy">
         <p class="manifesto__kicker reveal">Made in Egypt, wrapped in love</p>
-        <h2 class="manifesto__big reveal">صناعة مصرية 100%، ولونيرا جاية تغيّر فكرة البانتي في مصر.</h2>
+        <h2 class="manifesto__big reveal">صناعة مصرية <bdi dir="ltr">100%</bdi>، ولونيرا جاية تغيّر فكرة البانتي في مصر.</h2>
         <p class="manifesto__body reveal">البانتي مش مجرد قطعة بتتشرى وخلاص؛ دي أول حاجة بتلمس جسمك وأقرب حاجة ليكِ طول اليوم، فمن حقك تكون أنعم وأريح وأحلى حاجة بتلبسيها. عشان كده بنصنعها هنا في أم الدنيا، من أول خيط قطن لحد ما توصلك متغلّفة زي الهدية.</p>
       </div>
     </div>
@@ -267,12 +268,12 @@
           <span class="tag__loop" aria-hidden="true"></span>
           <div class="tag__inner">
             <div class="tag__brand">Lonéra</div>
-            <div class="tag__big">قطن 100%</div>
+            <div class="tag__big">قطن <bdi dir="ltr">100%</bdi></div>
             <div class="tag__row"><span>القماش</span><b>سنجل ليكرا</b></div>
             <div class="tag__row"><span>نسبة الليكرا</span><b>3%</b></div>
             <div class="tag__row"><span>المواصفات</span><b>مطابق للمواصفات العالمية</b></div>
             <div class="tag__row"><span>الضمان</span><b>ضمان على الخامة</b></div>
-            <div class="tag__made">صناعة مصرية 100%</div>
+            <div class="tag__made">صناعة مصرية <bdi dir="ltr">100%</bdi></div>
             <div class="tag__syms" id="tagSyms" aria-hidden="true"></div>
           </div>
         </div>
@@ -329,7 +330,7 @@
             </g>
           </svg>
           <h3>راحة ونعومة</h3>
-          <p>قطن 100% طري على الجلد زي السحابة، وبيخلّي الجسم يتنفس طول اليوم.</p>
+          <p>قطن <bdi dir="ltr">100%</bdi> طري على الجلد زي السحابة، وبيخلّي الجسم يتنفس طول اليوم.</p>
         </article>
 
         <article class="feature reveal">
@@ -420,9 +421,23 @@
   <span data-lunie="girls"></span><span data-lunie="kids"></span><span data-lunie="women"></span><span data-lunie="secret"></span>
 </div>
 <footer class="footer">
-  <div class="footer__word">Lonéra</div>
-  <p>© <span id="year"></span> Lonéra — Wrapped in love. صناعة مصرية 100%</p>
+  <div class="footer__ribbon" aria-hidden="true"><svg class="footer__bow" viewBox="0 0 120 80"><use href="#bow"/></svg></div>
+  <div class="footer__brand">
+    <div class="footer__word">Lonéra</div>
+    <p class="footer__script">Wrapped in love</p>
+  </div>
+  <nav class="footer__nav" aria-label="روابط الموقع">
+    <a href="#collections">الكولكشنز</a>
+    <a href="#secret">السيكريت بوكس</a>
+    <a href="#sizes">المقاسات</a>
+    <a href="#why">الخامة</a>
+    <a href="#care">الغسيل</a>
+  </nav>
   <div class="footer__social" id="footSocial"></div>
+  <div class="footer__base">
+    <span class="footer__made">صناعة مصرية <bdi dir="ltr">100%</bdi></span>
+    <span class="footer__copy"><bdi dir="ltr">© <span id="year"></span> Lonéra</bdi> · كل الحقوق محفوظة</span>
+  </div>
 </footer>
 
 <script src="script.js"></script>

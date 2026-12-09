@@ -401,14 +401,15 @@ function openGift(){
   setTimeout(() => document.body.classList.add("gone"), 1200);
   if (!RM){
     const cx = innerWidth/2, cy = innerHeight/2;
-    burst(cx, cy, 28);
-    setTimeout(() => { burst(cx - 120, cy - 40, 12); burst(cx + 120, cy - 40, 12); }, 140);
+    burst(cx, cy, 30);
+    setTimeout(() => { burst(cx - 160, cy - 60, 12); burst(cx + 160, cy - 60, 12); }, 120);
   }
   revealInit();
   sizePetals();
   if (q.get("line")) setTimeout(() => $("#sizes").scrollIntoView({behavior:"smooth"}), 900);
 }
-function tryOpen(){ setTimeout(openGift, Math.max(0, (RM ? 0 : 2650) - (performance.now() - t0))); }
+function tryOpen(){ setTimeout(openGift, Math.max(0, (RM ? 0 : 2400) - performance.now())); }
+if (!RM) setTimeout(() => { if (!opened) burst(innerWidth/2, innerHeight/2, 16); }, Math.max(0, 450 - performance.now()));
 addEventListener("load", tryOpen);
 setTimeout(openGift, 4500);
 $("#pre").addEventListener("click", openGift);
@@ -486,8 +487,8 @@ const NAMES = { whatsapp:"واتساب", instagram:"انستجرام", facebook:
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const links = Object.entries(CONFIG).filter(([, v]) => v && v.trim()).map(([k, v]) => ({ k, href: k === "email" && !v.startsWith("mailto:") ? "mailto:" + v : v }));
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g></svg>`;
-$("#social").innerHTML = links.map(({k, href}) => `<a class="soc soc--${k}" href="${esc(href)}" target="_blank" rel="noopener">${icon(k)}<span>${NAMES[k]}</span></a>`).join("");
-$("#footSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${NAMES[k]}">${icon(k)}</a>`).join("");
+$("#social").innerHTML = links.map(({k, href}) => `<a class="soc soc--${k}" href="${esc(href)}" target="_blank" rel="noopener">${k === "whatsapp" || k === "email" ? icon(k) : ""}<span>${NAMES[k]}</span></a>`).join("");
+$("#footSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" target="_blank" rel="noopener">${NAMES[k]}</a>`).join("");
 const wa = CONFIG.whatsapp && CONFIG.whatsapp.trim();
 if (wa){
   $("#fab").href = wa;
