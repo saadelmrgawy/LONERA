@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .flap::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at var(--cx,100%) var(--cy,100%),transparent 40%,rgba(90,0,32,.35))}
 .flap--tl{--cx:100%;--cy:100%}.flap--tr{--cx:0%;--cy:100%}.flap--bl{--cx:100%;--cy:0%}.flap--br{--cx:0%;--cy:0%}
 .rib{position:absolute;background:linear-gradient(var(--dir),#ffb3cd 0%,#fff 28%,#ffe0ea 50%,#fff 66%,#ff9fc0 100%);box-shadow:0 0 0 2px rgba(255,255,255,.4),0 6px 18px rgba(90,0,32,.35);overflow:hidden;z-index:2}
-.rib::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sweep),transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);background-size:300% 300%;animation:satin 1.4s .85s ease-in-out infinite}
+.rib::after{content:"";position:absolute;inset:-100%;background:linear-gradient(var(--sweep),transparent 45%,rgba(255,255,255,.95) 50%,transparent 55%);animation:satin 1.4s .85s ease-in-out infinite;will-change:transform}
 .rib--h{--dir:180deg;--sweep:100deg;top:calc(50% - var(--rw)/2);height:var(--rw);width:51%}
 .rib--v{--dir:90deg;--sweep:10deg;left:calc(50% - var(--rw)/2);width:var(--rw);height:51%}
 .pre{--rw:clamp(40px,5vw,60px)}
@@ -39,10 +39,10 @@ button{font:inherit;color:inherit}
 .rib--v{transform:scaleY(0);animation:ribout-v .45s .42s cubic-bezier(.15,.9,.25,1.05) forwards}
 @keyframes ribout-h{to{transform:scaleX(1)}}
 @keyframes ribout-v{to{transform:scaleY(1)}}
-@keyframes satin{from{background-position:100% 100%}to{background-position:0 0}}
+@keyframes satin{from{transform:translate(-40%,-40%)}to{transform:translate(40%,40%)}}
 .pre__bow{position:absolute;left:50%;top:50%;width:min(400px,78vw);transform:translate(-50%,-38%);z-index:3;text-align:center;color:#fff;animation:bowdrop .6s cubic-bezier(.5,0,.6,1.4) both}
 @keyframes bowdrop{0%{transform:translate(-50%,-260%) rotate(-24deg) scale(.7);opacity:0}55%{opacity:1}72%{transform:translate(-50%,-38%) scale(1.18,.82)}86%{transform:translate(-50%,-42%) scale(.94,1.06)}100%{transform:translate(-50%,-38%)}}
-.pb{width:100%;overflow:visible;display:block;filter:drop-shadow(0 12px 18px rgba(90,0,32,.35));animation:coy 1.6s .9s ease-in-out,breathe-in .45s 1.85s ease-in-out}
+.pb{width:100%;overflow:visible;display:block;animation:coy 1.6s .9s ease-in-out,breathe-in .45s 1.85s ease-in-out}
 @keyframes coy{0%,100%{rotate:0deg}20%{rotate:-7deg}45%{rotate:6deg}70%{rotate:-3deg}}
 @keyframes breathe-in{0%,100%{scale:1}60%{scale:1.12}}
 .pb-loop{transform-box:view-box;transform-origin:120px 86px;animation:flutter .5s .45s ease-in-out 2 alternate}
@@ -85,17 +85,15 @@ body.opened .rib--vb{animation:ribout-d .7s cubic-bezier(.6,-0.4,.3,1) forwards}
 body.opened .pre__bow{animation:bowpop 1s cubic-bezier(.5,-0.2,.4,1) forwards}
 @keyframes bowpop{0%{transform:translate(-50%,-38%) scale(1)}22%{transform:translate(-50%,-38%) scale(1.25) rotate(-6deg)}100%{transform:translate(-50%,-260%) scale(.4) rotate(25deg);opacity:0}}
 body.gone .pre{display:none}
-main{transition:transform 1.1s .15s cubic-bezier(.2,1.3,.4,1)}
-body:not(.opened) main{transform:scale(.92)}
 
 /* ---------- FX, progress, toast ---------- */
-.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));z-index:60}
+.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:210}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 0;will-change:transform;background:linear-gradient(90deg,var(--gold),var(--pink));z-index:60}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,240%);visibility:hidden;background:var(--pink);color:#fff;padding:10px 22px;border-radius:40px;font-weight:800;z-index:95;box-shadow:0 14px 30px rgba(220,0,80,.35);transition:transform .5s var(--spring);white-space:nowrap}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 
 /* ---------- Nav ---------- */
-.nav{position:fixed;top:12px;inset-inline:12px;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 22px;border-radius:60px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(220,0,80,.14);transition:.4s var(--ease)}
+.nav{position:fixed;top:12px;inset-inline:12px;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 22px;border-radius:60px;background:color-mix(in srgb,var(--bg) 95%,transparent);border:1px solid rgba(220,0,80,.14);transition:.4s var(--ease)}
 .nav.scrolled{box-shadow:0 10px 30px rgba(220,0,80,.15)}
 .nav__logo{font-family:'Abril Fatface',serif;font-size:1.6rem;color:var(--accent);padding-inline-start:12px}
 .nav__links{display:flex;gap:22px;align-items:center;font-weight:600}
@@ -111,12 +109,12 @@ body:not(.opened) main{transform:scale(.92)}
 
 /* ---------- Ribbon + rider ---------- */
 main{position:relative}
-.ribbon{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:4;overflow:visible}
+.ribbon{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:4;overflow:visible;will-change:transform;contain:strict}
 .ribbon path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ribbon__guide{stroke:var(--pink);stroke-opacity:.18;stroke-width:2;stroke-dasharray:3 10}
 .ribbon__main{stroke:url(#ribbonGrad);stroke-width:9}
 .ribbon__shine{stroke:#fff;stroke-opacity:.55;stroke-width:2;transform:translate(-1.5px,-1.5px)}
-.lulu-rider{position:absolute;top:0;left:0;width:76px;height:58px;z-index:45;border:0;background:none;cursor:pointer;padding:0;will-change:transform;filter:drop-shadow(0 8px 10px rgba(163,0,64,.3))}
+.lulu-rider{position:absolute;top:0;left:0;width:76px;height:58px;z-index:45;border:0;background:none;cursor:pointer;padding:0;will-change:transform}
 .lulu-rider svg{width:100%;height:100%;overflow:visible}
 
 /* ---------- Creatures (shared) ---------- */
@@ -429,7 +427,7 @@ body.opened .fab{animation:fabin .6s 1.5s var(--spring) both}
 /* ---------- Manifesto ---------- */
 .manifesto{padding-block:110px 40px}
 .manifesto__grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1000px}
-.seal{width:clamp(170px,22vw,230px);filter:drop-shadow(0 16px 30px rgba(220,0,80,.3))}
+.seal{width:clamp(170px,22vw,230px);border-radius:50%;box-shadow:0 16px 30px rgba(220,0,80,.3)}
 .seal svg{width:100%;display:block;overflow:visible}
 .seal__ring{transform-box:view-box;transform-origin:100px 100px;animation:spin 22s linear infinite}
 .manifesto__kicker{font-family:'Yellowtail',cursive;font-size:1.6rem;color:var(--wine);line-height:1.2}
@@ -466,3 +464,11 @@ body:not(.opened) .ribbon{opacity:0}
 .footer__made{background:#fff;color:var(--pink);font-weight:900;padding:4px 14px;border-radius:30px}
 .footer__copy{opacity:.85}
 @media (prefers-reduced-motion:reduce){.intro{opacity:1;transform:none}body:not(.opened) .nav,body:not(.opened) .fab{transform:none}}
+
+/* ---------- Performance ---------- */
+.flap,.rib,.pre__bow,.pre__ring,.marquee__track,.stage__lu,.fab{will-change:transform}
+.pre.waiting .pb{animation:coy 1.6s ease-in-out infinite}
+body:not(.opened) main *,body:not(.opened) .peek *,body:not(.opened) .footer *{animation-play-state:paused!important}
+.off,.off *{animation-play-state:paused!important}
+body.gone .flap,body.gone .rib,body.gone .pre__bow{will-change:auto}
+.footer{content-visibility:auto;contain-intrinsic-size:auto 600px}

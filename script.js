@@ -223,13 +223,14 @@ addEventListener("scroll", () => { scrolledSinceEyes = true; }, {passive:true});
 function updateEyes(){
   if (!ptr.moved && !scrolledSinceEyes) return;
   ptr.moved = scrolledSinceEyes = false;
-  live.forEach(svg => {
-    const r = svg.getBoundingClientRect();
+  const jobs = [];
+  live.forEach(svg => jobs.push([svg, svg.getBoundingClientRect()]));
+  jobs.forEach(([svg, r]) => {
     const dx = ptr.x - (r.left + r.width/2), dy = ptr.y - (r.top + r.height*.55);
     const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-    $$(".pupil", svg).forEach(p => {
+    (svg._p ||= $$(".pupil", svg)).forEach(p => {
       const m = +(p.dataset.r || 5);
-      p.setAttribute("transform", `translate(${(dx/d*k*m).toFixed(2)} ${(dy/d*k*m).toFixed(2)})`);
+      p.setAttribute("transform", `translate(${(dx/d*k*m).toFixed(1)} ${(dy/d*k*m).toFixed(1)})`);
     });
   });
 }
@@ -245,7 +246,7 @@ const fx = $("#fx"), ctx = fx.getContext("2d");
 const HEART = new Path2D("M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z");
 const COLORS = ["#dc0050","#ff5c93","#ffb3cd","#ffd166","#a50036"];
 let DPR = 1, trail = [], parts = [];
-function sizeFx(){ DPR = Math.min(2, devicePixelRatio || 1); fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
+function sizeFx(){ DPR = Math.min(1.5, devicePixelRatio || 1); fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
 sizeFx(); addEventListener("resize", sizeFx);
 function trailPush(x, y){ if (FINE && !RM) trail.push({x, y, t: performance.now()}); }
 function burst(x, y, n=10){
@@ -256,87 +257,129 @@ function burst(x, y, n=10){
   }
 }
 addEventListener("click", e => { if (!e.target.closest("a,button")) burst(e.clientX, e.clientY, 6); });
-function drawFx(now){
+let fxDirty = false;
+function drawFx(now, dt){
+  if (trail.length) trail = trail.filter(p => now - p.t < 380);
+  if (!trail.length && !parts.length){
+    if (fxDirty){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, fx.width, fx.height); fxDirty = false; }
+    return;
+  }
+  fxDirty = true;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
-  trail = trail.filter(p => now - p.t < 380);
   if (trail.length > 2){
+    ctx.lineCap = "round";
     for (let i = 1; i < trail.length; i++){
       const a = trail[i-1], b = trail[i], f = 1 - (now - b.t)/380;
-      ctx.strokeStyle = `rgba(220,0,80,${f*.55})`; ctx.lineWidth = 1 + f*7; ctx.lineCap = "round";
+      ctx.strokeStyle = `rgba(220,0,80,${f*.55})`; ctx.lineWidth = 1 + f*7;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
   }
   parts = parts.filter(p => p.life > 0);
-  parts.forEach(p => {
-    p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .98; p.r += p.vr; p.life -= .014;
-    ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(p.s, p.s); ctx.translate(-12, -12);
-    ctx.fillStyle = p.c; ctx.fill(HEART); ctx.restore();
-  });
+  for (const p of parts){
+    p.x += p.vx*dt; p.y += p.vy*dt; p.vy += .2*dt; p.vx *= Math.pow(.98, dt); p.r += p.vr*dt; p.life -= .021*dt;
+    const c = Math.cos(p.r)*p.s, sn = Math.sin(p.r)*p.s;
+    ctx.setTransform(DPR*c, DPR*sn, -DPR*sn, DPR*c, DPR*p.x, DPR*p.y);
+    ctx.translate(-12, -12);
+    ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c; ctx.fill(HEART);
+  }
+  ctx.globalAlpha = 1;
 }
 
 /* =========================================================
    Hero petals — heart-shaped sakura in the wind
    ========================================================= */
 const pc = $("#petals"), pctx = pc.getContext("2d"), hero = $("#hero");
-let heroOn = true, petals = [];
+let heroOn = true, petals = [], HW = 0, HH = 0, petalsAt = Infinity;
 new IntersectionObserver(es => heroOn = es[0].isIntersecting).observe(hero);
 function sizePetals(){
-  pc.width = hero.clientWidth*DPR; pc.height = hero.clientHeight*DPR;
-  const n = innerWidth < 700 ? 18 : 36;
+  HW = hero.clientWidth; HH = hero.clientHeight;
+  pc.width = HW*DPR; pc.height = HH*DPR;
+  const n = innerWidth < 700 ? 12 : 24;
   petals = Array.from({length:n}, () => newPetal(true));
 }
+let spT; addEventListener("resize", () => { clearTimeout(spT); spT = setTimeout(sizePetals, 200); });
 function newPetal(any){
-  return { x: Math.random()*hero.clientWidth, y: any ? Math.random()*hero.clientHeight : -20, s: .35 + Math.random()*.6, sp: .3 + Math.random()*.8, ph: Math.random()*6.28, r: Math.random()*6, c: COLORS[Math.floor(Math.random()*3)], a: .25 + Math.random()*.4 };
+  return { x: Math.random()*HW, y: any ? Math.random()*HH : -20, s: .35 + Math.random()*.6, sp: .3 + Math.random()*.8, ph: Math.random()*6.28, r: Math.random()*6, c: COLORS[Math.floor(Math.random()*3)], a: .25 + Math.random()*.4 };
 }
-function drawPetals(t){
-  pctx.setTransform(DPR,0,0,DPR,0,0);
-  pctx.clearRect(0, 0, hero.clientWidth, hero.clientHeight);
-  const hr = hero.getBoundingClientRect();
-  petals.forEach((p, i) => {
-    p.y += p.sp; p.x += Math.sin(t/1400 + p.ph) * .6 + .25; p.r += .01;
-    const dx = p.x - (ptr.x - hr.left), dy = p.y - (ptr.y - hr.top), d = Math.hypot(dx, dy);
-    if (FINE && d < 90){ p.x += dx/d*2.2; p.y += dy/d*2.2; }
-    if (p.y > hero.clientHeight + 20 || p.x > hero.clientWidth + 20) petals[i] = newPetal(false);
-    pctx.save(); pctx.globalAlpha = p.a; pctx.translate(p.x, p.y); pctx.rotate(Math.sin(p.r)*.8); pctx.scale(p.s, p.s*(.6 + .4*Math.abs(Math.cos(p.r)))); pctx.translate(-12,-12);
-    pctx.fillStyle = p.c; pctx.fill(HEART); pctx.restore();
-  });
+function drawPetals(t, dt){
+  pctx.setTransform(1,0,0,1,0,0);
+  pctx.clearRect(0, 0, pc.width, pc.height);
+  const px = ptr.x, py = ptr.y + scrollY;
+  for (let i = 0; i < petals.length; i++){
+    const p = petals[i];
+    p.y += p.sp*dt; p.x += (Math.sin(t/1400 + p.ph) * .6 + .25)*dt; p.r += .01*dt;
+    if (FINE){ const dx = p.x - px, dy = p.y - py, d = Math.hypot(dx, dy); if (d < 90 && d > 0){ p.x += dx/d*2.2; p.y += dy/d*2.2; } }
+    if (p.y > HH + 20 || p.x > HW + 20){ petals[i] = newPetal(false); continue; }
+    const rot = Math.sin(p.r)*.8, c = Math.cos(rot), sn = Math.sin(rot), sx = p.s, sy = p.s*(.6 + .4*Math.abs(Math.cos(p.r)));
+    pctx.setTransform(DPR*c*sx, DPR*sn*sx, -DPR*sn*sy, DPR*c*sy, DPR*p.x, DPR*p.y);
+    pctx.translate(-12, -12);
+    pctx.globalAlpha = p.a; pctx.fillStyle = p.c; pctx.fill(HEART);
+  }
+  pctx.globalAlpha = 1;
 }
 
 /* =========================================================
    The ribbon that wraps the page + Lulu riding its tip
    ========================================================= */
 const main = $("main"), rib = $("#ribbon"), rMain = $("#ribbonMain"), rShine = $("#ribbonShine"), rGuide = $("#ribbonGuide"), rider = $("#rider");
-let S = { xs: [], ys: [], step: 6, total: 0, W: 0 }, curLen = 0, riderX = 0, riderY = 0, tied = false;
+let S = { xs: [], ys: [], step: 8, total: 0, W: 0, key: "" }, curLen = 0, riderX = 0, riderY = 0, tied = false, RW = 76, RH = 58, lastLen = -1;
 
 function buildRibbon(){
-  const W = main.clientWidth, H = main.scrollHeight;
+  const W = main.clientWidth, H = main.scrollHeight, key = W + "x" + H;
+  if (key === S.key) return;
   rib.setAttribute("viewBox", `0 0 ${W} ${H}`);
   rib.style.height = H + "px";
   const m = W < 760 ? 10 : Math.max(26, (W - 1150) / 4 + 18);
-  const Lx = m, Rx = W - m;
-  const heroH = hero.offsetHeight;
+  const Lx = m, Rx = W - m, heroH = hero.offsetHeight;
+  /* the path is built from our own segments, so it can be sampled with plain math
+     (getPointAtLength on a long path freezes phones for seconds) */
+  let cur = [W < 760 ? W*.72 : Math.min(W*.8, W/2 + 330), heroH*.24];
+  const start = cur, segs = [];
+  const L = (x, y) => { segs.push([cur, [x, y]]); cur = [x, y]; };
+  const C = (x1, y1, x2, y2, x, y) => { segs.push([cur, [x1, y1], [x2, y2], [x, y]]); cur = [x, y]; };
   let side = Rx;
-  const sx = W < 760 ? W*.72 : Math.min(W*.8, W/2 + 330);
-  let d = `M ${sx} ${heroH*.24} C ${Rx} ${heroH*.2} ${Rx} ${heroH*.3} ${Rx} ${heroH*.5}`;
-  $$("main > section").slice(1).forEach(sec => {
-    const top = sec.offsetTop, other = side === Rx ? Lx : Rx;
-    d += ` L ${side} ${top - 70} C ${side} ${top + 10} ${other} ${top - 30} ${other} ${top + 60}`;
+  C(Rx, heroH*.2, Rx, heroH*.3, Rx, heroH*.5);
+  const tops = $$("main > section").slice(1).map(sec => sec.offsetTop);
+  const last = $("#contact"), endY = last.offsetTop + last.offsetHeight - 70;
+  tops.forEach(top => {
+    const other = side === Rx ? Lx : Rx;
+    L(side, top - 70); C(side, top + 10, other, top - 30, other, top + 60);
     side = other;
   });
-  const last = $("#contact");
-  const endY = last.offsetTop + last.offsetHeight - 70;
-  d += ` L ${side} ${endY - 120} C ${side} ${endY - 20} ${W/2} ${endY - 90} ${W/2} ${endY}`;
-  [rMain, rShine, rGuide].forEach(p => p.setAttribute("d", d));
-  const total = rMain.getTotalLength();
-  const step = 6, xs = [], ys = [];
-  let maxY = -1e9;
-  for (let l = 0; l <= total; l += step){
-    const p = rMain.getPointAtLength(l);
-    xs.push(p.x); maxY = Math.max(maxY, p.y); ys.push(maxY);
+  L(side, endY - 120); C(side, endY - 20, W/2, endY - 90, W/2, endY);
+  const d = `M ${start[0]} ${start[1]} ` + segs.map(g => g.length === 2 ? `L ${g[1][0]} ${g[1][1]}` : `C ${g[1]} ${g[2]} ${g[3]}`.replace(/,/g, " ")).join(" ");
+  /* dense polyline → cumulative length → uniform samples */
+  const px = [start[0]], py = [start[1]];
+  segs.forEach(g => {
+    const a = g[0];
+    if (g.length === 2){
+      const b = g[1], n = Math.max(1, Math.ceil(Math.hypot(b[0]-a[0], b[1]-a[1]) / 8));
+      for (let i = 1; i <= n; i++){ px.push(a[0] + (b[0]-a[0])*i/n); py.push(a[1] + (b[1]-a[1])*i/n); }
+    } else {
+      const [, c1, c2, e] = g;
+      for (let i = 1; i <= 40; i++){
+        const t = i/40, u = 1 - t, A = u*u*u, B = 3*u*u*t, Cc = 3*u*t*t, D = t*t*t;
+        px.push(A*a[0] + B*c1[0] + Cc*c2[0] + D*e[0]); py.push(A*a[1] + B*c1[1] + Cc*c2[1] + D*e[1]);
+      }
+    }
+  });
+  const step = 8, xs = [px[0]], ys = [py[0]];
+  let acc = 0, next = step, maxY = py[0];
+  for (let i = 1; i < px.length; i++){
+    const sl = Math.hypot(px[i]-px[i-1], py[i]-py[i-1]);
+    while (acc + sl >= next){
+      const f = (next - acc) / sl, y = py[i-1] + (py[i]-py[i-1])*f;
+      xs.push(px[i-1] + (px[i]-px[i-1])*f); maxY = Math.max(maxY, y); ys.push(maxY);
+      next += step;
+    }
+    acc += sl;
   }
-  S = { xs, ys, step, total, W };
-  rMain.style.strokeDasharray = rShine.style.strokeDasharray = `${total} ${total}`;
+  const total = acc;
+  [rMain, rShine, rGuide].forEach(p => p.setAttribute("d", d));
+  [rMain, rShine].forEach(p => { p.setAttribute("pathLength", total.toFixed(1)); p.style.strokeDasharray = `${total} ${total}`; });
+  S = { xs, ys, step, total, W, key };
+  RW = rider.offsetWidth; RH = rider.offsetHeight; lastLen = -1;
   if (RM){ curLen = total; }
 }
 function lenForY(y){
@@ -347,12 +390,14 @@ function lenForY(y){
 }
 function updateRibbon(){
   if (!S.total) return;
-  const target = Math.min(S.total, lenForY(scrollY + innerHeight * .62 - main.offsetTop));
-  curLen += (target - curLen) * (RM ? 1 : .09);
+  const target = Math.min(S.total, lenForY(scrollY + innerHeight * .62));
+  curLen += (target - curLen) * (RM ? 1 : Math.min(1, .09 * DT));
+  if (Math.abs(curLen - lastLen) < .6) return;
+  lastLen = curLen;
   const off = S.total - curLen;
-  rMain.style.strokeDashoffset = rShine.style.strokeDashoffset = off;
+  rMain.style.strokeDashoffset = rShine.style.strokeDashoffset = Math.round(off);
   const i = Math.min(S.xs.length - 1, Math.round(curLen / S.step));
-  const w = rider.offsetWidth, h = rider.offsetHeight;
+  const w = RW, h = RH;
   const tx = Math.max(w/2 + 2, Math.min(S.W - w/2 - 2, S.xs[i])), ty = S.ys[i];
   const vx = tx - riderX; riderX = tx; riderY = ty;
   const tilt = Math.max(-22, Math.min(22, vx * 2.2));
@@ -362,9 +407,10 @@ function updateRibbon(){
   if (done !== tied){ tied = done; $("#endBow").classList.toggle("tied", done); if (done){ const r = $("#endBow").getBoundingClientRect(); burst(r.left + r.width/2, r.top, 18); } }
 }
 let rbT;
-new ResizeObserver(() => { clearTimeout(rbT); rbT = setTimeout(buildRibbon, 120); }).observe(main);
-addEventListener("load", buildRibbon);
-document.fonts && document.fonts.ready.then(buildRibbon);
+const scheduleBuild = () => { clearTimeout(rbT); rbT = setTimeout(buildRibbon, 150); };
+new ResizeObserver(scheduleBuild).observe(main);
+addEventListener("load", scheduleBuild);
+document.fonts && document.fonts.ready.then(scheduleBuild);
 
 /* Lulu easter egg */
 let luluTaps = 0;
@@ -382,17 +428,17 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 /* =========================================================
    Main loop
    ========================================================= */
+let lastT = 0, DT = 1;
 function loop(t){
-  updateEyes();
-  updateRibbon();
-  if (!RM){ drawFx(t); if (heroOn) drawPetals(t); }
+  DT = lastT ? Math.min(3, (t - lastT) / 16.667) : 1; lastT = t;
+  if (opened){ updateEyes(); updateRibbon(); }
+  if (!RM){ drawFx(t, DT); if (heroOn && t > petalsAt) drawPetals(t, DT); }
   requestAnimationFrame(loop);
 }
 
 /* =========================================================
    Preloader → open the gift
    ========================================================= */
-const t0 = performance.now();
 let opened = false;
 function openGift(){
   if (opened) return; opened = true;
@@ -401,18 +447,26 @@ function openGift(){
   setTimeout(() => document.body.classList.add("gone"), 1200);
   if (!RM){
     const cx = innerWidth/2, cy = innerHeight/2;
-    burst(cx, cy, 30);
-    setTimeout(() => { burst(cx - 160, cy - 60, 12); burst(cx + 160, cy - 60, 12); }, 120);
+    burst(cx, cy, 26);
+    burst(cx - 160, cy - 60, 8); burst(cx + 160, cy - 60, 8);
   }
   revealInit();
-  sizePetals();
+  petalsAt = performance.now() + 900;
   if (q.get("line")) setTimeout(() => $("#sizes").scrollIntoView({behavior:"smooth"}), 900);
 }
-function tryOpen(){ setTimeout(openGift, Math.max(0, (RM ? 0 : 2400) - performance.now())); }
-if (!RM) setTimeout(() => { if (!opened) burst(innerWidth/2, innerHeight/2, 16); }, Math.max(0, 450 - performance.now()));
-addEventListener("load", tryOpen);
-setTimeout(openGift, 4500);
-$("#pre").addEventListener("click", openGift);
+const pre = $("#pre");
+let loaded = document.readyState === "complete", shaken = false;
+/* hearts fire on the exact frame the bow lands (the ring animation starts) */
+pre.addEventListener("animationstart", e => { if (e.animationName === "ring" && !opened) burst(innerWidth/2, innerHeight/2, 18); });
+pre.addEventListener("animationend", e => { if (e.animationName === "ring") { sizePetals(); buildRibbon(); } });
+/* the gift opens on the exact frame the shake ends */
+pre.addEventListener("animationend", e => {
+  if (e.target === pre && e.animationName === "preshake"){ shaken = true; loaded ? openGift() : pre.classList.add("waiting"); }
+});
+addEventListener("load", () => { loaded = true; if (shaken) openGift(); });
+setTimeout(openGift, 7000);
+if (RM) setTimeout(openGift, 0);
+pre.addEventListener("click", openGift);
 
 /* QR deep-link: ?line=women&size=XL */
 const q = new URLSearchParams(location.search);
@@ -430,11 +484,24 @@ function revealInit(){
 new IntersectionObserver(es => $("#peek").classList.toggle("up", es[0].isIntersecting), {threshold:.4}).observe($("#peek"));
 $$("#peek span").forEach(s => s.addEventListener("mouseenter", () => hop($(".lu", s))));
 
+const nav = $("#nav"), prog = $("#progress");
+let scrollQueued = false;
 addEventListener("scroll", () => {
-  $("#nav").classList.toggle("scrolled", scrollY > 30);
-  const h = document.documentElement;
-  $("#progress").style.width = (scrollY / (h.scrollHeight - innerHeight) * 100) + "%";
+  if (scrollQueued) return; scrollQueued = true;
+  requestAnimationFrame(() => {
+    scrollQueued = false;
+    nav.classList.toggle("scrolled", scrollY > 30);
+    prog.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+  });
 }, {passive:true});
+
+/* pause every animation that is off screen (CSS + SMIL) */
+const offIO = new IntersectionObserver(es => es.forEach(e => {
+  const off = !e.isIntersecting;
+  e.target.classList.toggle("off", off);
+  $$("svg.scene", e.target).forEach(sv => sv.pauseAnimations && (off || RM ? sv.pauseAnimations() : sv.unpauseAnimations()));
+}), {rootMargin: "150px 0px"});
+$$("main > section, .marquee, .peek, .footer").forEach(el => offIO.observe(el));
 
 if (RM) $$("svg.scene").forEach(s => s.pauseAnimations && s.pauseAnimations());
 
