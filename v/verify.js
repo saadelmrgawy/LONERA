@@ -15,29 +15,12 @@ try {
   else { start = new Date(); localStorage.setItem("lonera_w_" + slug, String(start.getTime())); }
 } catch(e){ start = new Date(); }
 const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-const manufEnd = new Date(startDay.getTime() + MANUF_DAYS * DAY);
-const matEnd = new Date(startDay); matEnd.setMonth(matEnd.getMonth() + MATERIAL_MONTHS);
-const today = new Date(); const today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-const left = Math.max(0, Math.round((manufEnd - today0) / DAY));
 const fmt = d => new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day:"numeric", month:"long", year:"numeric" }).format(d);
-
 const CODE = { women:"W", kids:"K", girls:"G", secret:"S" }[key] || "X";
+/* the id encodes the exact issue time (seconds, base 36): the owner tool /v/check decodes it */
 const certId = `LN-${CODE}${size.replace(/[^0-9A-Z]/gi, "").toUpperCase()}-${Math.floor(start.getTime()/1000).toString(36).toUpperCase()}`;
 $("#certId").textContent = certId;
 $("#dStart").textContent = fmt(startDay);
-$("#dEnd").textContent = fmt(manufEnd);
-$("#dMat").textContent = fmt(matEnd);
-$("#daysLeft").textContent = left;
-const ring = $("#ringFg"), C = 2 * Math.PI * 44;
-ring.style.strokeDasharray = C;
-ring.style.strokeDashoffset = C;
-requestAnimationFrame(() => requestAnimationFrame(() => { ring.style.strokeDashoffset = C * (1 - left / MANUF_DAYS); }));
-if (left === 0){
-  $("#act").classList.add("expired");
-  $("#actTitle").textContent = "انتهت مدة ضمان عيوب التصنيع";
-  $("#actBadge").textContent = "ضمان التصنيع انتهى";
-}
-if (today0 > matEnd) $("#matUntil").textContent = "انتهت مدة ضمان عيوب الخامة";
 
 /* ---- WhatsApp claim + socials (from ../config.js) ---- */
 const cfg = (typeof CONFIG !== "undefined") ? CONFIG : {};
@@ -45,7 +28,7 @@ const wa = (cfg.whatsapp || "").trim();
 const claim = $("#claimBtn");
 if (wa){
   const lineName = line ? line.ar : key;
-  const msg = `أهلاً لونيرا، عندي استفسار عن ضمان قطعة من ${lineName} مقاس ${size}.\nرقم الشهادة: ${certId}\nتاريخ التفعيل: ${fmt(startDay)}\n(هبعتلكم صورة شهادة الضمان وصورة للعيب)`;
+  const msg = `أهلاً لونيرا، عندي استفسار عن ضمان قطعة من ${lineName} مقاس ${size}.\nرقم الشهادة: ${certId}\nرقم الطلب / تاريخ الشراء: \n(هبعتلكم صورة شهادة الضمان وصورة للعيب)`;
   claim.href = wa + (wa.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
 } else claim.remove();
 const NAMES = { whatsapp:"واتساب", instagram:"انستجرام", facebook:"فيسبوك", tiktok:"تيك توك", snapchat:"سناب شات", telegram:"تليجرام", email:"إيميل" };
@@ -110,9 +93,9 @@ async function makeCert(useLogo = true){
   const rows = [
     ["الكولكشن", line ? line.ar : key],
     ["المقاس", size],
-    ["تاريخ التفعيل", fmt(startDay)],
-    ["ضمان عيوب التصنيع (30 يوم)", "لحد " + fmt(manufEnd)],
-    ["ضمان عيوب الخامة (6 شهور)", "لحد " + fmt(matEnd)],
+    ["ضمان عيوب التصنيع", "30 يوم من تاريخ الشراء"],
+    ["ضمان عيوب الخامة", "6 شهور من تاريخ الشراء"],
+    ["تاريخ إصدار الشهادة", fmt(startDay)],
     ["رقم الشهادة", certId],
   ];
   rows.forEach(([k, v], i) => {
@@ -123,7 +106,7 @@ async function makeCert(useLogo = true){
     if (i < rows.length - 1){ x.strokeStyle = P.line; x.lineWidth = 2; x.setLineDash([6, 8]); x.beginPath(); x.moveTo(150, yy + 26); x.lineTo(W - 150, yy + 26); x.stroke(); x.setLineDash([]); }
   });
   y += (rows.length - 1) * 66 + 70;
-  text("الضمان ساري مع الالتزام بإرشادات الغسيل", W/2, y, "700 27px Cairo, sans-serif", P.muted);
+  text("الضمان بيتحسب من تاريخ الشراء، ومع الالتزام بإرشادات الغسيل", W/2, y, "700 26px Cairo, sans-serif", P.muted);
   // made in egypt pill
   x.font = "900 27px Cairo, sans-serif"; const pill = "صناعة مصرية " + PCT, pw = x.measureText(pill).width + 50;
   rr(W/2 - pw/2, y + 22, pw, 48, 24); x.fillStyle = "#ffd166"; x.fill();

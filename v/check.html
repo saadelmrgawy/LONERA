@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص شهادة ضمان | Lonéra</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#dc0050">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cairo:wght@400;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="verify.css">
+</head>
+<body>
+<header class="vh">
+  <a class="vh__logo" href="../">Lonéra</a>
+  <span class="vh__chip">للإدارة فقط</span>
+</header>
+<main class="vm">
+  <section class="card tool">
+    <h2>فحص شهادة ضمان</h2>
+    <p>اكتبي رقم الشهادة اللي بعتتهولك العميلة، وتاريخ الطلب من سجلّكم، وهتعرفي حالة الضمان.</p>
+    <label for="cid">رقم الشهادة</label>
+    <input id="cid" placeholder="LN-WXL-TPSKF3" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+    <label for="odate">تاريخ الطلب (الشراء)</label>
+    <input id="odate" type="date">
+    <div class="res" id="res" aria-live="polite"></div>
+  </section>
+  <section class="card">
+    <h2>إزاي بتشتغل؟</h2>
+    <p>رقم الشهادة متشفّر فيه الكولكشن والمقاس ووقت إصدار الشهادة بالثانية. الشهادة بتتعمل على موبايل العميلة أول مرة تمسح الكود، فالرقم دليل مساعد؛ <b>المرجع الأساسي لمدة الضمان هو تاريخ الطلب</b>.</p>
+  </section>
+</main>
+<script src="../config.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const KEYS = { W:"women", K:"kids", G:"girls", S:"secret" };
+const LAUNCH = new Date(2026, 10, 1);   // codes older than this can't be real
+const fmtD = d => new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day:"numeric", month:"long", year:"numeric" }).format(d);
+const fmtT = d => new Intl.DateTimeFormat("ar-EG-u-nu-latn", { hour:"numeric", minute:"2-digit" }).format(d);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const row = (k, v) => `<div class="res__row"><span>${esc(k)}</span><b>${v}</b></div>`;
+const pill = (ok, t) => `<span class="pill ${ok ? "pill--ok" : "pill--no"}">${esc(t)}</span>`;
+function decode(raw){
+  const id = raw.trim().toUpperCase().replace(/\s+/g, "");
+  const m = /^LN-([WKGS])([0-9A-Z]+)-([0-9A-Z]{5,8})$/.exec(id);
+  if (!m) return { err: "الرقم مش بالشكل الصحيح. لازم يكون زي: LN-WXL-TPSKF3" };
+  const key = KEYS[m[1]], line = (typeof LINES !== "undefined") ? LINES[key] : null;
+  const size = line && line.sizes.find(s => s.replace(/[^0-9A-Z]/gi, "").toUpperCase() === m[2]);
+  if (!line || !size) return { err: "المقاس اللي في الرقم مش موجود في الكولكشن ده. الرقم غالباً متكتب غلط أو مش حقيقي." };
+  const issued = new Date(parseInt(m[3], 36) * 1000);
+  if (isNaN(issued) || issued < LAUNCH || issued > new Date(Date.now() + 864e5)) return { err: "تاريخ الإصدار اللي في الرقم مش منطقي. الرقم غالباً متكتب غلط أو مش حقيقي." };
+  return { id, key, line, size, issued };
+}
+function render(){
+  const v = $("#cid").value; const out = $("#res");
+  if (!v.trim()){ out.innerHTML = ""; return; }
+  const r = decode(v);
+  if (r.err){ out.innerHTML = `<div class="msg msg--err">${esc(r.err)}</div>`; return; }
+  let html = row("الكولكشن", esc(r.line.ar)) + row("المقاس", `<bdi dir="ltr">${esc(r.size)}</bdi>`) +
+             row("إصدار الشهادة", `${fmtD(r.issued)} — ${fmtT(r.issued)}`);
+  const od = $("#odate").value;
+  if (od){
+    const [y, mo, d] = od.split("-").map(Number); const order = new Date(y, mo - 1, d);
+    const today = new Date(); const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const manEnd = new Date(order); manEnd.setDate(manEnd.getDate() + 30);
+    const matEnd = new Date(order); matEnd.setMonth(matEnd.getMonth() + 6);
+    html += row("ضمان عيوب التصنيع", `لحد ${fmtD(manEnd)} ${pill(t0 <= manEnd, t0 <= manEnd ? "ساري" : "انتهى")}`);
+    html += row("ضمان عيوب الخامة", `لحد ${fmtD(matEnd)} ${pill(t0 <= matEnd, t0 <= matEnd ? "ساري" : "انتهى")}`);
+    const issuedDay = new Date(r.issued.getFullYear(), r.issued.getMonth(), r.issued.getDate());
+    if (issuedDay < new Date(order.getTime() - 864e5))
+      html += `<div class="msg msg--warn">الشهادة اتعملت <b>قبل</b> تاريخ الطلب بـ ${Math.round((order - issuedDay) / 864e5)} يوم. غالباً اتعملت من قطعة تانية بنفس المقاس، أو تاريخ الطلب مكتوب غلط. راجعي الطلب.</div>`;
+    else html += `<div class="msg msg--ok">الشهادة اتعملت بعد الطلب، والبيانات متّسقة.</div>`;
+  } else html += `<div class="msg msg--warn">اكتبي تاريخ الطلب عشان تعرفي الضمان ساري لحد إمتى.</div>`;
+  out.innerHTML = html;
+}
+$("#cid").addEventListener("input", render);
+$("#odate").addEventListener("input", render);
+}
+</script>
+</body>
+</html>
