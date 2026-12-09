@@ -137,3 +137,23 @@ body.line-secret .prod__logo{filter:brightness(0) invert(1) sepia(.3) saturate(3
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.stamp__check{stroke-dashoffset:0}}
 .act .act__note{color:#fff;opacity:.88}
 body.line-secret{--wine:#ff8fb3}
+
+/* certificate id + save button */
+.cert-id{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.4);border-radius:14px;padding:8px 12px}
+.cert-id span{font-size:.8rem;opacity:.85}
+.cert-id b{font-weight:900;letter-spacing:1px;font-size:1rem}
+.save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:40px;background:#fff;color:#a50036;font:900 1rem 'Cairo',sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(60,0,20,.25);transition:transform .25s var(--spring)}
+.save:active{transform:scale(.97)}
+.save svg{width:22px;height:22px}
+.save[disabled]{opacity:.75;cursor:progress}
+.act.expired .save{color:#3e2a33}
+
+/* preview modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,0,8,.72);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal__box{position:relative;width:min(420px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:24px;padding:18px 16px 16px;text-align:center;animation:pop .4s var(--spring)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.modal__box h2{font-size:1.1rem;font-weight:900;color:var(--accent);margin-bottom:10px}
+.modal__box img{width:100%;border-radius:16px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.18);-webkit-touch-callout:default;user-select:auto}
+.modal__hint{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.6}
+.modal__x{position:absolute;top:8px;inset-inline-start:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--soft);color:var(--accent);font-size:1.5rem;line-height:1;cursor:pointer}

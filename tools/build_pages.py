@@ -108,7 +108,12 @@ PAGE = """<!doctype html>
         <div><span>ضمان التصنيع ساري لحد</span><b id="dEnd">—</b></div>
       </div>
     </div>
-    <p class="act__note">اتسجّل تاريخ التفعيل من أول مرة اتعمل فيها سكان للكود من الموبايل ده. احتفظي بإثبات الشراء عشان تستفيدي من الضمان.</p>
+    <div class="cert-id"><span>رقم الشهادة</span><b id="certId" dir="ltr">—</b></div>
+    <button class="save" id="saveBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="saveTxt">احفظي شهادة الضمان على موبايلك</span>
+    </button>
+    <p class="act__note">احفظي الصورة دي على موبايلك، وابعتيها لنا لو احتجتي تكلمينا في أي وقت؛ هي إثبات الشراء والضمان بتوعك. تاريخ التفعيل اتسجّل من أول مرة اتعمل فيها سكان للكود من الموبايل ده.</p>
   </section>
 
   <section class="card rv" style="--d:.3s">
@@ -177,6 +182,16 @@ PAGE = """<!doctype html>
   <span class="vf__made">صناعة مصرية <bdi dir="ltr">100%</bdi></span>
   <p><bdi dir="ltr">© <span id="year"></span> Lonéra</bdi> — Wrapped in love</p>
 </footer>
+
+<div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <div class="modal__box">
+    <button class="modal__x" id="certClose" type="button" aria-label="اقفلي">×</button>
+    <h2 id="certTitle">شهادة الضمان بتاعتك</h2>
+    <img id="certImg" alt="شهادة ضمان لونيرا">
+    <p class="modal__hint" id="certHint">لو الصورة ماتحفظتش لوحدها: اضغطي على الصورة ضغطة طويلة واختاري «حفظ الصورة».</p>
+    <a class="btn" id="certDl" download>تحميل الصورة</a>
+  </div>
+</div>
 
 <script src="../config.js"></script>
 <script src="../lunies.js"></script>
