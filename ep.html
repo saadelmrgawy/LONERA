@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26245e">
+<title>عالم بوني · الحلقة | Lonéra Kids</title>
+<meta name="description" content="شاهد حلقة من حكاية بوني وصحابه في وادي القطن.">
+<meta property="og:image" content="https://lonera-egypt.vercel.app/og-image.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* The animated episode: intro, the story told line by line, then each friend's scene with their line,
+   and a goodbye with the next episode. Tap anywhere to move on. */
+:root{--c1:#5b58b8;--c2:#26245e;--star:#ffd166;--pink:#dc0050;--ink:#2a1640;--ease:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--c2)}
+body{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:12px}
+#stage{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 10%,var(--c1),var(--c2) 75%);transition:background 1s;overflow:hidden;cursor:pointer;user-select:none}
+#stage.fab{background:radial-gradient(90% 70% at 50% 42%,color-mix(in srgb,var(--fab) 70%,#fff) 0%,var(--fab) 60%,color-mix(in srgb,var(--fab) 80%,#000) 100%)}
+.sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite alternate}
+#deco{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none;transition:opacity .8s}
+#stage.fab #deco{opacity:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 110px;text-align:center}
+.slide.in{animation:slin .7s var(--ease) both}
+.slide.out{animation:slout .45s ease-in both}
+@keyframes slin{from{opacity:0;transform:scale(.92) translateY(20px)}}
+@keyframes slout{to{opacity:0;transform:scale(1.04)}}
+
+/* intro */
+.logo{background:#fff;border-radius:999px;padding:8px 24px;box-shadow:0 12px 34px rgba(0,0,0,.25);animation:drop .9s var(--ease) both}
+.logo img{height:clamp(54px,9vh,84px);width:auto;display:block}
+@keyframes drop{from{transform:translateY(-60px) scale(.6);opacity:0}}
+.season{color:var(--star);font-weight:700;font-size:clamp(16px,2.6vh,22px);margin-top:22px;animation:fade .6s .5s both}
+.title{font-family:Lalezar,sans-serif;font-weight:400;font-size:clamp(44px,9vh,96px);line-height:1.1;margin-top:6px}
+.title span{display:inline-block;animation:word .7s var(--ease) both}
+@keyframes word{from{opacity:0;transform:translateY(40px) rotate(-6deg) scale(.7)}}
+.epn{font-size:clamp(18px,3vh,26px);font-weight:700;opacity:.85;animation:fade .6s 1.4s both}
+@keyframes fade{from{opacity:0}}
+.parade{display:flex;gap:clamp(2px,1.4vw,16px);margin-top:3vh}
+.parade span{width:min(11vh,14vw,110px);animation:hop .8s var(--ease) both}
+.parade svg{width:100%;height:auto;overflow:visible;display:block}
+@keyframes hop{from{opacity:0;transform:translateY(80px) scale(.5)}}
+
+/* story */
+.story{font-size:clamp(24px,4.4vh,44px);font-weight:700;line-height:1.55;max-width:min(900px,92vw);min-height:3.2em;text-shadow:0 3px 18px rgba(0,0,0,.25)}
+.story .cur{display:inline-block;width:3px;height:1em;background:var(--star);vertical-align:-.12em;margin-inline-start:4px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.duo{position:absolute;bottom:96px;inset-inline:0;display:flex;justify-content:center;gap:16vw;pointer-events:none}
+.duo span{width:clamp(80px,16vh,150px);animation:hop .8s var(--ease) both}
+.duo svg{width:100%;height:auto;overflow:visible}
+
+/* friend scene */
+.scene{width:min(62vh,88vw,640px);margin-top:-4vh;aspect-ratio:1;position:relative;animation:zoom 1s var(--ease) both}
+.scene>svg{width:100%;height:100%;overflow:visible}
+@keyframes zoom{from{transform:scale(.55) rotate(-4deg);opacity:0}}
+.name{position:absolute;top:max(18px,4vh);inset-inline:0;display:flex;justify-content:center;z-index:2}
+.name b{background:#fff;color:var(--ink);border-radius:999px;padding:4px 20px;font-size:clamp(18px,3vh,24px);font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.18);animation:drop .7s var(--ease) both}
+.name b i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
+.say{position:absolute;z-index:2;bottom:clamp(86px,12vh,130px);inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px}
+.bubble{position:relative;background:#fff;color:var(--ink);font-weight:800;font-size:clamp(22px,4vh,36px);border-radius:28px;padding:10px 26px;box-shadow:0 14px 34px rgba(0,0,0,.22);min-height:1.6em;animation:pop .5s var(--ease) both}
+.bubble::after{content:"";position:absolute;top:-14px;left:50%;translate:-50% 0;border:14px solid transparent;border-top:0;border-bottom-color:#fff}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.cap{font-size:clamp(14px,2.2vh,18px);font-weight:700;padding:2px 14px;border-radius:999px;background:rgba(0,0,0,.25);animation:fade .6s .3s both}
+.fr{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.2s ease-in-out infinite}
+.el.tw{animation:tw 1.6s ease-in-out infinite alternate}
+.el.fl{transform-box:fill-box;animation:fl 4.5s ease-in-out infinite}
+.el:nth-child(2n){animation-delay:-.8s}.el:nth-child(3n){animation-delay:-1.7s}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-3%) scale(.98,1.03)}55%{transform:translateY(-3%) scale(.98,1.03)}}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@keyframes fl{0%,100%{transform:translate(0,0)}50%{transform:translate(2%,-3%)}}
+
+/* goodbye */
+.end h2{font-family:Lalezar,sans-serif;font-weight:400;font-size:clamp(40px,7vh,72px);line-height:1.15}
+.end p{font-size:clamp(17px,2.6vh,22px);opacity:.9;margin-top:8px}
+.next{margin-top:18px;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.4);border-radius:22px;padding:10px 22px}
+.next small{display:block;color:var(--star);font-weight:700}
+.next b{font-size:clamp(22px,3.4vh,30px)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.acts a,.acts button{text-decoration:none;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px;background:#fff;color:var(--ink)}
+.acts .pri{background:linear-gradient(135deg,#ff5c93,var(--pink));color:#fff}
+
+/* controls */
+.bar{position:fixed;inset:auto 0 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.35));z-index:5}
+.bar button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.bar button svg{width:20px;height:20px}
+.prog{flex:1;display:flex;gap:4px;direction:rtl}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}
+.prog i b{display:block;height:100%;width:0;background:#fff}
+.prog i.done b{width:100%}
+.home{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-start:12px;z-index:5;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;color:#fff;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" role="main" aria-live="polite">
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <svg id="deco" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+</div>
+<a class="home" href="/bonnie">عالم بوني</a>
+<div class="bar">
+  <button type="button" id="pp" aria-label="إيقاف مؤقت"></button>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <button type="button" id="nx" aria-label="اللي بعده"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script src="/lunies.js"></script>
+<script src="/bonnie.js"></script>
+<script src="/episodes.js"></script>
+<script src="/scenes.js"></script>
+<script>
+(() => {
+  const BG = { 1:["#5b58b8","#26245e"], 2:["#5fc0e6","#1f5f8f"], 3:["#8fc0ee","#3d6fb0"], 4:["#3f8a6c","#173a31"], 5:["#ff8fb1","#b0124f"],
+               6:["#2fa0bf","#0b3f5c"], 7:["#8fcf6a","#2f7a46"], 8:["#5a40b8","#140c36"], 9:["#a9cdee","#3c6a9a"], 10:["#ff5c93","#5a1a7a"] };
+  const ar = x => String(x).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const raw = (location.pathname.split("/e/")[1] || new URLSearchParams(location.search).get("n") || "1").replace(/\/$/, "");
+  const N = Math.min(Math.max(1, parseInt(raw, 10) || 1), EP_DATA.eps.length);
+  const D = EP_DATA.eps[N - 1], E = EPISODES[N];
+  const $ = id => document.getElementById(id), stage = $("stage");
+  document.title = `حلقة ${ar(N)}: ${D.t} | عالم بوني`;
+  stage.style.setProperty("--c1", BG[D.s][0]); stage.style.setProperty("--c2", BG[D.s][1]);
+  document.documentElement.style.background = BG[D.s][1];
+  $("sky").innerHTML = Array.from({length: 46}, (_, i) => `<i style="top:${(i * 37) % 100}%;left:${(i * 61) % 100}%;animation-delay:-${(i % 7) * .4}s;opacity:${.3 + (i % 4) / 6}"></i>`).join("");
+  // the season's things floating around the story slides
+  const r = rng(N * 53), set = SEASON_SET[D.s], C = TONE.pingo;
+  $("deco").innerHTML = `<defs>${BOW_DEFS}</defs>` + [[120, 150], [880, 170], [90, 560], [910, 600], [500, 90]].map(([x, y], i) => {
+    const k = [set.sky[0], set.sky[1] || set.sky[0], set.low[0], set.low[1] || set.low[0], set.extra[0]][i];
+    return `<g class="el ${i % 2 ? "fl" : "tw"}">${k === "bunting" ? EL.bunting(500, 40, 1.4, C, r) : EL[k](x, y, 1.1, C, r)}</g>`; }).join("");
+
+  // the slides
+  const sentences = (D.c.match(/[^.!؟…]+[.!؟…»]*\s*/g) || [D.c]).map(s => s.trim()).filter(Boolean);
+  const S = [{ k: "intro", d: 5200 }];
+  sentences.forEach((t, i) => S.push({ k: "story", t, i, d: 1500 + t.length * 58 + 1500 }));
+  FR.forEach(f => S.push({ k: "friend", f, d: 2200 + E[f].phrase.length * 70 + 2600 }));
+  S.push({ k: "end", d: 0 });
+
+  let cur = -1, timer = null, typing = null, paused = false, t0 = 0, left = 0;
+  $("prog").innerHTML = S.map((_, i) => `<i data-i="${i}"><b></b></i>`).join("");
+  const segs = [...$("prog").children];
+
+  function type(el, text, speed, done) {
+    clearInterval(typing);
+    if (reduce) { el.textContent = text; return done && done(); }
+    let i = 0; el.innerHTML = '<span></span><span class="cur"></span>';
+    const sp = el.firstChild;
+    typing = setInterval(() => { if (paused) return; i++; sp.textContent = text.slice(0, i); if (i >= text.length) { clearInterval(typing); el.lastChild.remove(); done && done(); } }, speed);
+  }
+  const friendSvg = (f, eyes) => pose(f, { eyes, mouth: eyes === "happy" ? "open" : "smile", arms: "wave", at: [0, 0, 200] })
+      .replace('<g class="fr">', "").replace(/<\/g>$/, "").replace(/x="0" y="0" width="200" height="232"/, "");
+
+  function render(i) {
+    const s = S[i];
+    stage.querySelectorAll(".slide.out").forEach(x => x.remove());
+    stage.querySelectorAll(".slide").forEach(old => { old.classList.add("out"); setTimeout(() => old.remove(), 450); });
+    const el = document.createElement("div"); el.className = "slide in";
+    stage.classList.toggle("fab", s.k === "friend");
+    if (s.k === "friend") stage.style.setProperty("--fab", FRIENDS[s.f].hex);
+    if (s.k === "intro") {
+      el.innerHTML = `<span class="logo"><img src="/assets/logo-kids-hd.png" alt="Lonéra Kids"></span>
+        <p class="season">الموسم ${ar(D.s)}: ${EP_DATA.seasons[D.s - 1]}</p>
+        <h1 class="title">${D.t.split(" ").map((w, j) => `<span style="animation-delay:${.7 + j * .18}s">${w}</span>`).join(" ")}</h1>
+        <p class="epn">حلقة ${ar(N)}</p>
+        <div class="parade">${FR.map((f, j) => `<span style="animation-delay:${1.6 + j * .14}s">${friendSvg(f, j % 2 ? "happy" : "open")}</span>`).join("")}</div>`;
+    }
+    if (s.k === "story") {
+      const two = [FR[(s.i * 2) % 6], FR[(s.i * 2 + 1) % 6]];
+      el.innerHTML = `<p class="story"></p><div class="duo">${two.map((f, j) => `<span style="animation-delay:${.2 + j * .15}s">${friendSvg(f, "open")}</span>`).join("")}</div>`;
+      setTimeout(() => type(el.querySelector(".story"), s.t, 52), 350);
+    }
+    if (s.k === "friend") {
+      const fr = FRIENDS[s.f];
+      el.innerHTML = `<div class="name"><b><i style="background:${fr.hex}"></i>${fr.ar}</b></div>
+        <div class="scene">${E[s.f].svg}</div>
+        <div class="say"><span class="bubble"></span><span class="cap">${D.f[s.f][0]}</span></div>`;
+      setTimeout(() => type(el.querySelector(".bubble"), "«" + E[s.f].phrase + "»", 70), 900);
+    }
+    if (s.k === "end") {
+      const nx = EP_DATA.eps[N];
+      el.innerHTML = `<div class="end"><h2>خلصت الحلقة!</h2><p>كل صاحب منهم ليه قطعة بلونه في باكدج الحلقة دي.</p>
+        ${nx ? `<div class="next"><small>الحلقة الجاية: ${ar(N + 1)}</small><b>${nx.t}</b></div>` : `<div class="next"><small>الحكاية لسه بادئة</small><b>استنّونا في الموسم الجاي</b></div>`}
+        <div class="acts"><a class="pri" href="/bonnie">اطلب حلقة الشهر</a><button type="button" id="again">شوفها تاني</button></div></div>`;
+      el.querySelector("#again").onclick = e => { e.stopPropagation(); go(0); };
+    }
+    stage.appendChild(el);
+  }
+
+  function go(i) {
+    if (i < 0 || i >= S.length) return;
+    clearTimeout(timer); clearInterval(typing);
+    cur = i; segs.forEach((g, j) => { g.classList.toggle("done", j < i); g.firstChild.style.transition = "none"; g.firstChild.style.width = j < i ? "100%" : "0"; });
+    render(i); left = S[i].d; run();
+  }
+  function run() {
+    if (!left || paused) return;
+    t0 = Date.now();
+    const b = segs[cur].firstChild; void b.offsetWidth;
+    b.style.transition = `width ${left}ms linear`; b.style.width = "100%";
+    timer = setTimeout(() => go(cur + 1), left);
+  }
+  function pause(p) {
+    paused = p;
+    $("pp").innerHTML = p ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#fff"/></svg>';
+    $("pp").setAttribute("aria-label", p ? "تشغيل" : "إيقاف مؤقت");
+    stage.style.animationPlayState = p ? "paused" : "running";
+    document.querySelectorAll(".fr,.el,.slide").forEach(x => x.style.animationPlayState = p ? "paused" : "running");
+    if (cur < 0 || !S[cur].d) return;
+    if (p) { clearTimeout(timer); left = Math.max(0, left - (Date.now() - t0)); const b = segs[cur].firstChild; b.style.width = getComputedStyle(b).width; b.style.transition = "none"; }
+    else run();
+  }
+  stage.addEventListener("click", () => { if (cur < S.length - 1) go(cur + 1); });
+  $("nx").onclick = () => go(cur + 1);
+  $("pp").onclick = () => pause(!paused);
+  $("prog").addEventListener("click", e => { const i = e.target.closest("i"); if (i) go(+i.dataset.i); });
+  addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur + 1); if (e.key === "ArrowRight") go(cur - 1); if (e.key === " ") { e.preventDefault(); pause(!paused); } });
+  pause(false); go(0);
+})();
+</script>
+</body>
+</html>

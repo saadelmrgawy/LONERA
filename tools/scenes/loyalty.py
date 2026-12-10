@@ -47,7 +47,7 @@ function cardFront(){{
     <rect width="1000" height="1500" fill="#fdf6fb"/>
     <path d="M0 0 H1000 V250 C820 300 640 230 500 260 C340 294 160 240 0 270Z" fill="#2b2a6b"/>
     ${{[[80,60,14],[920,50,12],[860,180,9],[50,215,8],[600,40,8],[380,70,6]].map(([x,y,r],i)=>twinkle(x,y,r,i%2?"#fff":"#ffd166",.8)).join("")}}
-    <text x="500" y="128" text-anchor="middle" font-family="Lalezar" font-size="108" fill="#fff">لِمّ صحاب بوني</text>
+    <text x="500" y="150" text-anchor="middle" font-family="Lalezar" font-size="100" fill="#fff">لِمّ صحاب بوني</text>
     <text x="500" y="200" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="36" fill="#d9d6ff">مع كل أوردر هتاخد ستيكر صاحب… لزّقه في مكانه</text>
     ${{spots}}</svg>`;
 }}
@@ -67,8 +67,8 @@ function cardBack(){{
     <path d="M0 1140 C200 1080 380 1100 540 1130 C720 1162 860 1100 1000 1110 V1500 H0Z" fill="#c9b8ef" opacity=".35"/>
     <path d="M0 1190 C240 1150 420 1170 640 1186 C820 1198 920 1180 1000 1184 V1500 H0Z" fill="#fdf6fb"/>
     ${{parade}}
-    <text x="500" y="1340" text-anchor="middle" font-family="Lalezar" font-size="64" fill="#2b2a6b" direction="ltr">Lonéra Kids</text>
-    <text x="500" y="1410" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="32" fill="#6e5d86">الكارت ده لطفل واحد، والهدية مرة لكل كارت كامل</text></svg>`;
+    <image href="${{window.LOGO_PINK}}" x="320" y="1228" width="360" height="149" preserveAspectRatio="xMidYMid meet"/>
+    <text x="500" y="1440" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="32" fill="#6e5d86">الكارت ده لطفل واحد، والهدية مرة لكل كارت كامل</text></svg>`;
 }}
 </script></body></html>"""
 
@@ -81,6 +81,8 @@ async def main():
         pg = await b.new_page(viewport={"width": 2400, "height": 1600}, device_scale_factor=1.181)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(tmp.as_uri()); await pg.evaluate("document.fonts.ready")
+        import base64
+        await pg.evaluate("u => window.LOGO_PINK = u", "data:image/png;base64," + base64.b64encode(open("/home/claude/logo-kids-hd.png","rb").read()).decode())
         await pg.evaluate("Promise.all([document.fonts.load('700 40px Marhey'),document.fonts.load('500 40px Marhey'),document.fonts.load('40px Lalezar')])")
         for name, fn in [("card_front", "cardFront"), ("card_back", "cardBack")]:
             await pg.evaluate(f"document.getElementById('c').innerHTML = {fn}()")

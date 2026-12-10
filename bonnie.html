@@ -85,6 +85,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .inside li small{display:block;color:var(--muted);font-size:13px}
 .tale{margin-top:14px;background:var(--night);color:#fff;border-radius:18px;padding:14px 18px;font-size:15px;line-height:1.7}
 .tale b{color:var(--star)}
+.tale .watch{display:inline-block;margin-top:10px;background:var(--star);color:var(--night);font-weight:800;border-radius:999px;padding:4px 16px;text-decoration:none}
 .eps button[disabled]{opacity:.5;cursor:not-allowed}
 .eps button .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;margin-inline-start:6px;background:var(--star);color:var(--night)}
 .eps button[disabled] .tag{background:#ddd;color:#666}
@@ -204,23 +205,12 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 <script src="config.js"></script>
 <script src="lunies.js"></script>
 <script src="bonnie.js"></script>
+<script src="episodes.js"></script>
 <script src="scenes.js"></script>
 <script>
 (() => {
-  const EPS = ["بُم في الليل","النجمة اللي ما بتنوّرش","زحليقة البحيرة","وردة بتنوّر","توتة تشوف الطريق","شنطة بسكوتة","باب الكهف","جوه الضلمة","الطلعة للسما","مع السلامة يا نجمة",
-    "مركب من القطن","أول موجة","حدّوتة موجة","نجوم البحر","العاصفة","الشط الباهت","أهل الجزيرة","الآثار الغريبة","سلّم قوس قزح","مدينة فوق السحاب",
-    "بيوت من غيم","سوق المطر","خطة توتة","البرج العالي","ظلّو","رجّعوا الألوان","أول لون لظلّو","حفلة السحاب","سر العمدة","الحتة الأولى",
-    "الغابة بتصحى","شجرة النوم","جوه الحلم","ديدو يفتح الباب","الصحيان","حيوانات الليل","مخيّم الغابة","الهدية الصغيرة","طريق الشروق","بوابة المهرجان",
-    "مدينة الحلويات","الطبّاخة الحزينة","كيكة من غير طعم","سباق العربيات الحلوة","الحرامي الصغير","شطّة الفار","الطعم رجع","حفلة الكيكة","الوصفة السرية","وداع المهرجان",
-    "فقاعة كبيرة","مدينة المرجان","الأخطبوط الخجول","لعبة التمن أدرع","الصدفة بتتفتح","قرش جعان","ضلمة القاع","سباق الدلافين","الموجة الكبيرة","شط الفراشات",
-    "ملكة الفراشات","الشرنقة الدهبي","درس الصبر","يوم اللطف","الفراشة الزعلانة","مطر الورد","الشرنقة بتتفتح","القلب كامل","مين يطير بينا؟","نداء للنجمة",
-    "سلّم من نور","مدينة النجوم","نجم المذنّب","القمر الوحيد","بوابة السما","رجوع القلب","رسالة من القلب","سهرة في السما","النزول","أول ندفة",
-    "الوادي أبيض","رجل التلج","حرب التلج","بيت بينجو","ملاية بسكوتة","دفا الصحاب","اللغز القديم","تحضير الاحتفال","آخر ليلة شتا","أول وردة ربيع",
-    "الضيوف وصلوا","الزينة","مسرح بينجو","الكيكة العملاقة","الستة قدّام الكهف","الباب بيتفتح","مين عملنا؟","الصورة الكبيرة","وعد الأصحاب","الحكاية لسه بادئة"];
-  // the big card's story, added here as each episode is released
-  const TALES = {
-    1: "بوني صحيت على صوت بُم! وطلعت تجري. لقت نجمة صغيرة بتعيّط جنب الباب. «ما تخافيش، هرجّعك بيتك». بس السما بعيدة… مين هيساعدها؟"
-  };
+  const EPS = EP_DATA.eps.map(e => e.t);
+  const TALES = Object.fromEntries(EP_DATA.eps.map((e, i) => [i + 1, e.c]));
   // who rides in the 4-piece box: rotates so every colour sells evenly over 3 episodes
   const FOUR = [["bonnie","pingo","fulla","tota"], ["fulla","tota","baskota","dido"], ["bonnie","pingo","baskota","dido"]];
   const ALL = ["bonnie","pingo","fulla","tota","baskota","dido"];
@@ -265,7 +255,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     $("boxName").textContent = `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]}`;
     $("inside").innerHTML = who.map(f => { const p = EPISODES[st.ep] && EPISODES[st.ep][f];
       return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar} · ${FRIENDS[f].color}${p ? `<small>ورا: «${p.phrase}»</small>` : ""}</span></li>`; }).join("");
-    const t = TALES[st.ep]; $("tale").hidden = !t; if (t) $("tale").innerHTML = `<b>الكارت:</b> ${t}`;
+    const t = TALES[st.ep]; $("tale").hidden = !t; if (t) $("tale").innerHTML = `<b>الكارت:</b> ${t}<a class="watch" href="/e/${st.ep}">▶ شوف الحلقة متحركة</a>`;
   }
 
   // 3. size and quantity

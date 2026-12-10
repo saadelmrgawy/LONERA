@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b2a6b">
+<title>تم تفعيل الضمان | Lonéra Kids</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Warranty for one Kids piece: the QR on the size label lands here.
+   Code in the address: /k/<episode>-<size>  e.g. /k/12-910 */
+:root{--night:#2b2a6b;--night2:#4a47a8;--star:#ffd166;--pink:#dc0050;--paper:#fdf6fb;--ink:#2a1640;--muted:#6e5d86;--line:#e6dcf0;--ok:#1f9d63}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;min-height:100svh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:12px}
+.top{background:radial-gradient(120% 100% at 50% 0%,var(--night2),var(--night) 70%);color:#fff;text-align:center;padding:26px 20px 90px;position:relative;overflow:hidden}
+.top i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6}
+.logo{display:inline-block;background:#fff;border-radius:999px;padding:8px 22px;box-shadow:0 10px 30px rgba(10,6,40,.3)}
+.logo img{height:64px;width:auto;display:block}
+.badge{margin:26px auto 0;width:96px;height:96px;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(31,157,99,.25),0 0 0 22px rgba(31,157,99,.12);animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.badge svg{width:52px;height:52px}
+.badge path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .45s ease-out forwards}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.top h1{font-size:clamp(30px,8vw,44px);font-weight:800;margin-top:18px;line-height:1.2}
+.top p{opacity:.85;margin-top:4px}
+main{max-width:520px;margin:-56px auto 0;padding:0 16px 40px;position:relative}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:20px 20px 22px;margin-bottom:14px}
+.ref{text-align:center}
+.ref small{color:var(--muted);font-size:14px}
+.ref b{display:block;font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:.04em;direction:ltr;margin-top:2px}
+.ref button{margin-top:8px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+.rows{display:grid;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.rows div:last-child{border:0;padding:0}
+.rows span{color:var(--muted)}
+.rows b{font-weight:700;text-align:left}
+.terms{font-size:15px;color:var(--muted)}
+.terms b{color:var(--ink)}
+.watch{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:linear-gradient(135deg,#ff5c93,var(--pink));color:#fff;text-decoration:none;font-weight:800;font-size:22px;border-radius:22px;padding:18px;box-shadow:0 14px 30px -12px rgba(220,0,80,.6);transition:transform .2s}
+.watch:hover{transform:translateY(-2px)}
+.watch span.play{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.watch span.play svg{width:18px;height:18px;margin-inline-start:-3px}
+.sub{display:flex;gap:10px;margin-top:10px}
+.sub a{flex:1;text-align:center;text-decoration:none;border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px;font-weight:700;font-size:15px}
+.sub a:hover{border-color:#e18aaa}
+.bad{text-align:center;padding:40px 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.badge path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <span class="logo"><img src="/assets/logo-kids-hd.png" alt="Lonéra Kids" width="155" height="64"></span>
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1>تم تفعيل الضمان</h1>
+  <p>منتج أصلي من لونيرا</p>
+</header>
+
+<main id="main">
+  <section class="card ref">
+    <small>الرقم المرجعي</small>
+    <b id="ref">—</b>
+    <button type="button" id="copy">انسخ الرقم</button>
+  </section>
+
+  <section class="card">
+    <div class="rows">
+      <div><span>الكولكشن</span><b>الأطفال، عالم بوني</b></div>
+      <div><span>الحلقة</span><b id="ep">—</b></div>
+      <div><span>المقاس</span><b id="size" dir="ltr">—</b></div>
+      <div><span>الخامة</span><b>قطن ٩٥٪ وليكرا ٥٪</b></div>
+    </div>
+  </section>
+
+  <a class="watch" id="watch" href="/e/1"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#dc0050"/></svg></span>شاهد الحلقة</a>
+
+  <div class="sub">
+    <a id="claim" href="#" target="_blank" rel="noopener">عندك مشكلة؟ كلّمنا</a>
+    <a href="/bonnie">حلقة الشهر</a>
+  </div>
+
+  <section class="card terms" style="margin-top:14px">
+    <p>الضمان <b>30 يوم ضد عيوب التصنيع</b> و<b>6 شهور ضد عيوب الخامة</b>. لو حصلت أي مشكلة، ابعتلنا الرقم المرجعي على الواتساب وإحنا هنتابع معاك.</p>
+  </section>
+</main>
+
+<script src="/config.js"></script>
+<script src="/episodes.js"></script>
+<script>
+(() => {
+  const SIZES = { "56": "5-6Y", "78": "7-8Y", "910": "9-10Y", "1112": "11-12Y" };
+  const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const code = (location.pathname.split("/k/")[1] || new URLSearchParams(location.search).get("c") || "").replace(/\/$/, "");
+  const m = /^(\d{1,3})-(56|78|910|1112)$/.exec(code);
+  const n = m ? +m[1] : 0, size = m ? SIZES[m[2]] : null;
+  if (!m || n < 1 || n > EP_DATA.eps.length) {
+    document.getElementById("top").querySelector("h1").textContent = "الكود ده مش صحيح";
+    document.getElementById("top").querySelector(".badge").style.background = "#c0395a";
+    document.getElementById("main").innerHTML = `<section class="card bad"><p>جرّب تصوّر الكود تاني، أو كلّمنا على الواتساب.</p><div class="sub"><a href="/">الموقع الرئيسي</a></div></section>`;
+    return;
+  }
+  // stars
+  const top = document.getElementById("top");
+  top.insertAdjacentHTML("afterbegin", Array.from({length: 26}, (_, i) => `<i style="top:${(i * 37) % 90}%;left:${(i * 61) % 100}%;opacity:${.25 + (i % 4) / 6}"></i>`).join(""));
+  // reference: episode and size from the label, plus 4 characters kept on this phone so it stays the same every scan
+  let tail = "";
+  try { tail = localStorage.getItem("lk-ref-" + code) || ""; } catch (e) {}
+  if (!tail) {
+    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", buf = new Uint32Array(4);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(buf) : buf.forEach((_, i) => buf[i] = Math.random() * 1e9);
+    tail = Array.from(buf, v => A[v % A.length]).join("");
+    try { localStorage.setItem("lk-ref-" + code, tail); } catch (e) {}
+  }
+  const ref = `LK-${String(n).padStart(3, "0")}-${m[2]}-${tail}`;
+  document.getElementById("ref").textContent = ref;
+  document.getElementById("ep").textContent = `حلقة ${ar(n)}: ${EP_DATA.eps[n - 1].t}`;
+  document.getElementById("size").textContent = size;
+  document.getElementById("watch").href = "/e/" + n;
+  document.getElementById("copy").onclick = e => {
+    (navigator.clipboard ? navigator.clipboard.writeText(ref) : Promise.reject()).then(() => e.target.textContent = "اتنسخ ✓", () => e.target.textContent = ref);
+  };
+  const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
+  const msg = `أهلًا لونيرا، عندي مشكلة في قطعة من عالم بوني\nالرقم المرجعي: ${ref}\nالحلقة: ${n} · ${EP_DATA.eps[n - 1].t}\nالمقاس: ${size}\nالمشكلة: `;
+  document.getElementById("claim").href = base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>
