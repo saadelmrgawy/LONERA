@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b2a6b">
+<title>عالم بوني · اختار صحابك | Lonéra Kids</title>
+<meta name="description" content="اختار حلقة من حكاية بوني وصحابه، وحجم الباكدج ٤ أو ٦ قطع، والألوان اللي بتحبها، والطلب يوصلنا على الواتساب.">
+<meta property="og:title" content="عالم بوني · اختار صحابك">
+<meta property="og:image" content="https://lonera-egypt.vercel.app/og-image.jpg">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+  Bonnie's world order page.
+  Night sky over Cotton Valley on top, the box on a warm wooden shelf in the middle.
+  The memorable thing: the box itself, its windows fill with the friends you tap.
+*/
+:root{
+  --night:#2b2a6b; --night2:#3d3b8e; --star:#ffd166; --pink:#dc0050; --pink-l:#ff5c93;
+  --paper:#fdf6fb; --ink:#2a1640; --muted:#6e5d86; --line:#e6dcf0; --box:#f7b9cf; --box-d:#e18aaa;
+  --ease:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:14px}
+
+/* top: night over the valley */
+.sky{position:relative;background:radial-gradient(120% 90% at 50% 0%,var(--night2),var(--night) 70%);color:#fff;text-align:center;padding:22px 20px 120px;overflow:hidden}
+.sky__bar{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:0 auto 26px;font-size:15px}
+.sky__bar a{text-decoration:none;opacity:.85}.sky__bar a:hover{opacity:1}
+.sky__logo{font-weight:800;font-size:22px;letter-spacing:.02em;direction:ltr}
+.sky h1{font-size:clamp(38px,8vw,72px);font-weight:800;line-height:1.1}
+.sky p{max-width:34em;margin:12px auto 0;opacity:.85;font-size:clamp(16px,2.4vw,19px)}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7}
+.parade{display:flex;justify-content:center;gap:clamp(4px,1.6vw,18px);margin-top:30px;position:relative;z-index:1}
+.parade span{width:clamp(48px,11vw,96px);transition:transform .5s var(--ease)}
+.parade span:nth-child(odd){transform:translateY(8px)}
+.parade svg{width:100%;height:auto;display:block;overflow:visible}
+.hills{position:absolute;inset:auto 0 -2px 0;height:110px;width:100%}
+
+main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative;z-index:2}
+.step{background:#fff;border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.step h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;display:flex;align-items:center;gap:10px}
+.step h2 b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--night);color:var(--star);font-size:18px;flex:none}
+.step .hint{color:var(--muted);margin:2px 0 14px 0;padding-inline-start:44px}
+
+/* seasons and episodes */
+.seasons{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.seasons button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.seasons button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,40vw),1fr));gap:10px;margin-top:8px}
+.eps button{text-align:start;border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:10px 14px;line-height:1.35;transition:border-color .2s,transform .2s}
+.eps button:hover{border-color:var(--box-d)}
+.eps button small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.eps button strong{font-weight:700;font-size:16px}
+.eps button[aria-pressed=true]{border-color:var(--pink);background:#fff0f6;transform:translateY(-2px)}
+
+/* pack size */
+.packs{display:flex;gap:12px;flex-wrap:wrap}
+.packs button{flex:1 1 180px;border:2px solid var(--line);background:#fff;border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:14px;text-align:start}
+.packs button[aria-pressed=true]{border-color:var(--pink);background:#fff0f6}
+.packs .mini{display:grid;gap:3px;flex:none}
+.packs .mini i{width:13px;height:13px;border-radius:4px;background:var(--box)}
+.packs strong{font-size:20px;font-weight:800;display:block;line-height:1.2}
+.packs small{color:var(--muted)}
+
+/* the box: the heart of the page */
+.build{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,34px);align-items:center}
+.box{position:relative;background:linear-gradient(160deg,var(--box),#f4a3c0);border-radius:26px;padding:56px 22px 26px;box-shadow:inset 0 -10px 0 var(--box-d),0 18px 40px -18px rgba(160,30,90,.55)}
+.box::before{content:"";position:absolute;inset:0 0 auto 0;height:40px;border-radius:26px 26px 10px 10px;background:linear-gradient(#ffd0e0,#f9b3cb);box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)}
+.box__ribbon{position:absolute;top:0;bottom:0;left:50%;width:26px;translate:-50% 0;background:linear-gradient(90deg,#fff 0,#ffe3ec 50%,#fff 100%);opacity:.7;pointer-events:none}
+.box__name{position:absolute;top:7px;left:50%;translate:-50% 0;white-space:nowrap;background:#fff;padding:0 14px;border-radius:999px;font-weight:800;color:#8a1240;font-size:15px;z-index:1}
+.wins{position:relative;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wins.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.win{aspect-ratio:1;border-radius:18px;background:#fffafd;border:3px solid #fff;box-shadow:inset 0 3px 8px rgba(120,20,70,.18);display:grid;place-items:center;position:relative;padding:8%;transition:background .3s}
+.win svg{width:100%;height:auto;overflow:visible;animation:pop .45s var(--ease)}
+.win.empty::after{content:"+";font-size:34px;font-weight:800;color:#e9b6cb}
+.win.next{border-color:var(--star);box-shadow:inset 0 3px 8px rgba(120,20,70,.18),0 0 0 3px rgba(255,209,102,.5)}
+.win button{position:absolute;inset:0;border:0;background:none;border-radius:16px}
+.win .x{position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;background:var(--night);color:#fff;font-size:14px;line-height:24px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.win:hover .x,.win:focus-within .x{opacity:1}
+@keyframes pop{from{transform:scale(.3) translateY(30px);opacity:0}}
+.count{text-align:center;margin-top:12px;color:var(--muted)}
+
+.friends{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.friends button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .2s var(--ease),border-color .2s}
+.friends button:hover{transform:translateY(-3px);border-color:var(--box-d)}
+.friends button:active{transform:scale(.95)}
+.friends button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.friends svg{width:64px;height:auto;overflow:visible}
+.friends strong{font-size:16px;font-weight:800;line-height:1.2}
+.friends small{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:5px}
+.friends small i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.friends .n{position:absolute}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tools button{border:2px dashed var(--line);background:none;border-radius:999px;padding:4px 14px;font-size:14px;color:var(--muted)}
+.tools button:hover{border-color:var(--box-d);color:var(--ink)}
+
+/* phrases on the back */
+.backs{margin-top:16px;display:grid;gap:6px}
+.backs p{background:var(--paper);border-radius:14px;padding:8px 14px;font-size:15px}
+.backs p b{font-weight:800}
+
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sizes button{border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 6px;line-height:1.3}
+.sizes button strong{display:block;font-size:20px;font-weight:800;direction:ltr}
+.sizes button small{color:var(--muted);font-size:13px}
+.sizes button[aria-pressed=true]{border-color:var(--pink);background:#fff0f6}
+.qty{display:flex;align-items:center;gap:14px;margin-top:16px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:22px;font-weight:800;line-height:1}
+.qty output{font-size:22px;font-weight:800;min-width:2ch;text-align:center}
+
+/* order bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:10;background:rgba(43,42,107,.97);color:#fff;padding:12px 18px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(20,10,60,.25)}
+.bar__in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar p{flex:1;font-size:15px;line-height:1.4}
+.bar p bdi{unicode-bidi:isolate}
+.bar p small{display:block;opacity:.75;font-size:13px}
+.wa{flex:none;display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#08331a;font-weight:800;border-radius:999px;padding:11px 20px;text-decoration:none;font-size:16px;transition:transform .2s}
+.wa:hover{transform:translateY(-2px)}
+.wa[aria-disabled=true]{background:#8d8bb8;color:#2b2a6b;pointer-events:none}
+.wa svg{width:20px;height:20px}
+
+@media (max-width:760px){
+  .build{grid-template-columns:1fr}
+  .step .hint{padding-inline-start:0}
+  .sizes{grid-template-columns:repeat(2,1fr)}
+  .bar p small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="sky__bar">
+    <a class="sky__logo" href="index.html">Lonéra</a>
+    <a href="index.html#collections">كل الكولكشنز</a>
+  </div>
+  <h1>اختار صحابك</h1>
+  <p>كل باكدج حلقة من حكاية بوني وصحابه في وادي القطن. اختار الحلقة، وكام قطعة، وكل قطعة بلون الصاحب اللي بتحبه.</p>
+  <div class="parade" id="parade" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C200 20 360 30 520 60 C700 95 860 30 1040 40 C1220 50 1320 80 1440 60 V110 H0Z" fill="#c9b8ef" opacity=".5"/>
+    <path d="M0 90 C240 50 420 70 640 82 C860 94 1040 60 1240 70 C1340 75 1400 86 1440 88 V110 H0Z" fill="#fdf6fb"/>
+  </svg>
+</header>
+
+<main>
+  <section class="step" aria-labelledby="h1s">
+    <h2 id="h1s"><b>1</b>اختار الحلقة</h2>
+    <p class="hint">الحكاية ١٠ مواسم، وكل موسم فيه ١٠ حلقات. كل حلقة ليها كارت كبير بحجم البوكس بيحكي اللي حصل.</p>
+    <div class="seasons" id="seasons" role="group" aria-label="المواسم"></div>
+    <div class="eps" id="eps" role="group" aria-label="الحلقات"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h2s">
+    <h2 id="h2s"><b>2</b>كام قطعة؟</h2>
+    <p class="hint">البوكس فيه شبابيك بتبيّن الصحاب اللي جوّه.</p>
+    <div class="packs" id="packs" role="group" aria-label="حجم الباكدج">
+      <button type="button" data-n="4" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(2,13px)"><i></i><i></i><i></i><i></i></span><span><strong>٤ قطع</strong><small>بوكس بـ ٤ شبابيك</small></span></button>
+      <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>بوكس بـ ٦ شبابيك</small></span></button>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h3s">
+    <h2 id="h3s"><b>3</b>املا البوكس</h2>
+    <p class="hint">دوس على أي صاحب يدخل البوكس، وتقدر تكرر نفس اللون براحتك. ولو عايز تشيل حد، دوس على الشباك بتاعه.</p>
+    <div class="build">
+      <div>
+        <div class="box">
+          <div class="box__ribbon"></div>
+          <div class="box__name" id="boxName">عالم بوني</div>
+          <div class="wins" id="wins"></div>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="friends" id="friends"></div>
+        <div class="tools">
+          <button type="button" id="surprise">فاجئني</button>
+          <button type="button" id="clear">فضّي البوكس</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h4s">
+    <h2 id="h4s"><b>4</b>المقاس</h2>
+    <p class="hint">كل القطع في البوكس بنفس المقاس. قطن ٩٥٪ وليكرا ٥٪.</p>
+    <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
+    <div class="qty"><span>عدد البوكسات</span><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar__in">
+    <p id="sum">اختار الحلقة وصحابك<bdi id="sumSize"></bdi><small id="sum2"></small></p>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>
+      اطلب على الواتساب
+    </a>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="lunies.js"></script>
+<script src="bonnie.js"></script>
+<script>
+(() => {
+  const SEASONS = ["وادي القطن والنجمة الضايعة","الرحلة لجزيرة الألوان","مدينة السحاب","غابة الأحلام","مهرجان الحلويات","تحت البحر","بستان الفراشات","رحلة للنجوم","شتا الوادي","اليوم الكبير"];
+  const EPS = ["بُم في الليل","النجمة اللي ما بتنوّرش","زحليقة البحيرة","وردة بتنوّر","توتة تشوف الطريق","شنطة بسكوتة","باب الكهف","جوه الضلمة","الطلعة للسما","مع السلامة يا نجمة",
+    "مركب من القطن","أول موجة","حدّوتة موجة","نجوم البحر","العاصفة","الشط الباهت","أهل الجزيرة","الآثار الغريبة","سلّم قوس قزح","مدينة فوق السحاب",
+    "بيوت من غيم","سوق المطر","خطة توتة","البرج العالي","ظلّو","رجّعوا الألوان","أول لون لظلّو","حفلة السحاب","سر العمدة","الحتة الأولى",
+    "الغابة بتصحى","شجرة النوم","جوه الحلم","ديدو يفتح الباب","الصحيان","حيوانات الليل","مخيّم الغابة","الهدية الصغيرة","طريق الشروق","بوابة المهرجان",
+    "مدينة الحلويات","الطبّاخة الحزينة","كيكة من غير طعم","سباق العربيات الحلوة","الحرامي الصغير","شطّة الفار","الطعم رجع","حفلة الكيكة","الوصفة السرية","وداع المهرجان",
+    "فقاعة كبيرة","مدينة المرجان","الأخطبوط الخجول","لعبة التمن أدرع","الصدفة بتتفتح","قرش جعان","ضلمة القاع","سباق الدلافين","الموجة الكبيرة","شط الفراشات",
+    "ملكة الفراشات","الشرنقة الدهبي","درس الصبر","يوم اللطف","الفراشة الزعلانة","مطر الورد","الشرنقة بتتفتح","القلب كامل","مين يطير بينا؟","نداء للنجمة",
+    "سلّم من نور","مدينة النجوم","نجم المذنّب","القمر الوحيد","بوابة السما","رجوع القلب","رسالة من القلب","سهرة في السما","النزول","أول ندفة",
+    "الوادي أبيض","رجل التلج","حرب التلج","بيت بينجو","ملاية بسكوتة","دفا الصحاب","اللغز القديم","تحضير الاحتفال","آخر ليلة شتا","أول وردة ربيع",
+    "الضيوف وصلوا","الزينة","مسرح بينجو","الكيكة العملاقة","الستة قدّام الكهف","الباب بيتفتح","مين عملنا؟","الصورة الكبيرة","وعد الأصحاب","الحكاية لسه بادئة"];
+  const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const NAMES = Object.keys(FRIENDS);
+  const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
+  const st = { season: 0, ep: null, n: 4, box: [], size: null, q: 1 };
+  const $ = id => document.getElementById(id);
+
+  // stars and the parade of friends in the header
+  $("stars").innerHTML = Array.from({length: 40}, (_, i) =>
+    `<i style="top:${(i * 37) % 70}%;left:${(i * 61) % 100}%;opacity:${.3 + (i % 5) / 8}"></i>`).join("");
+  $("parade").innerHTML = NAMES.map(n => `<span>${friend(n)}</span>`).join("");
+
+  // 1. seasons and episodes
+  $("seasons").innerHTML = SEASONS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">الموسم ${ar(i + 1)}: ${s}</button>`).join("");
+  const drawEps = () => {
+    $("eps").innerHTML = EPS.slice(st.season * 10, st.season * 10 + 10).map((t, k) => {
+      const n = st.season * 10 + k + 1;
+      return `<button type="button" data-n="${n}" aria-pressed="${st.ep === n}"><small>حلقة ${ar(n)}</small><strong>${t}</strong></button>`;
+    }).join("");
+  };
+  $("seasons").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    st.season = +b.dataset.i; $("seasons").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawEps(); });
+  $("eps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    st.ep = +b.dataset.n; $("eps").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
+  drawEps();
+
+  // 2. pack size
+  $("packs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    st.n = +b.dataset.n; $("packs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    st.box = st.box.slice(0, st.n); drawBox(); upd(); });
+
+  // 3. the box
+  $("friends").innerHTML = NAMES.map(n => { const f = FRIENDS[n];
+    return `<button type="button" data-f="${n}" aria-label="ضيف ${f.ar}، لون ${f.color}">${friend(n)}<strong>${f.ar}</strong><small><i style="background:${f.hex}"></i>${f.color}</small></button>`; }).join("");
+  const drawBox = () => {
+    const w = $("wins"); w.className = "wins" + (st.n === 6 ? " six" : "");
+    w.innerHTML = Array.from({length: st.n}, (_, i) => {
+      const f = st.box[i];
+      if (!f) return `<div class="win empty${i === st.box.length ? " next" : ""}"></div>`;
+      return `<div class="win">${friend(f)}<button type="button" data-i="${i}" aria-label="شيل ${FRIENDS[f].ar} من الشباك ${ar(i + 1)}"></button><span class="x" aria-hidden="true">×</span></div>`;
+    }).join("");
+    const left = st.n - st.box.length;
+    $("count").textContent = left ? `فاضل ${ar(left)} ${left === 1 ? "شباك" : "شبابيك"}` : "البوكس كامل";
+    $("friends").querySelectorAll("button").forEach(b => b.disabled = !left);
+  };
+  $("friends").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || st.box.length >= st.n) return;
+    st.box.push(b.dataset.f); drawBox(); upd(); });
+  $("wins").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    st.box.splice(+b.dataset.i, 1); drawBox(); upd(); });
+  $("surprise").onclick = () => { const pool = [...NAMES].sort(() => Math.random() - .5);
+    st.box = Array.from({length: st.n}, (_, i) => pool[i % pool.length]); drawBox(); upd(); };
+  $("clear").onclick = () => { st.box = []; drawBox(); upd(); };
+
+  // 4. size and quantity
+  $("sizes").innerHTML = Object.keys(fit).map(k => `<button type="button" data-v="${k}" aria-pressed="false"><strong>${k}</strong><small>${fit[k].replace("للأطفال ", "")}</small></button>`).join("");
+  $("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    st.size = b.dataset.v; $("sizes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
+  $("plus").onclick = () => { st.q = Math.min(20, st.q + 1); upd(); };
+  $("minus").onclick = () => { st.q = Math.max(1, st.q - 1); upd(); };
+
+  // order summary and WhatsApp message
+  const tally = () => { const c = {}; st.box.forEach(f => c[f] = (c[f] || 0) + 1);
+    return Object.entries(c).map(([f, k]) => `${FRIENDS[f].ar} (${FRIENDS[f].color})${k > 1 ? " × " + ar(k) : ""}`); };
+  function upd(){
+    $("q").textContent = ar(st.q);
+    const missing = [];
+    if (!st.ep) missing.push("الحلقة");
+    if (st.box.length < st.n) missing.push(st.n - st.box.length === 1 ? "صاحب واحد" : `${ar(st.n - st.box.length)} صحاب`);
+    if (!st.size) missing.push("المقاس");
+    const ready = !missing.length;
+    $("sum").firstChild.textContent = st.ep ? `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]} · ${ar(st.n)} قطع` : "اختار الحلقة وصحابك";
+    $("sumSize").textContent = st.size ? " · مقاس " + st.size : "";
+    $("sum2").textContent = ready ? tally().join("، ") : "فاضل: " + missing.join("، ");
+    $("boxName").textContent = st.ep ? EPS[st.ep - 1] : "عالم بوني";
+    const msg = `أهلًا لونيرا، عايز أطلب باكدج من عالم بوني 🐰\n` +
+      `الحلقة: ${st.ep ? ar(st.ep) + " · " + EPS[st.ep - 1] : "لسه"}\n` +
+      `عدد القطع: ${ar(st.n)}\n` +
+      `الصحاب: ${st.box.length ? tally().join("، ") : "لسه"}\n` +
+      `المقاس: ${st.size || "لسه"}\n` +
+      `عدد البوكسات: ${ar(st.q)}`;
+    const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
+    $("wa").href = base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
+    $("wa").setAttribute("aria-disabled", !ready);
+  }
+  drawBox(); upd();
+})();
+</script>
+</body>
+</html>
