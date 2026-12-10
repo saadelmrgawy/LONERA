@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b2a6b">
-<title>عالم بوني · اختار صحابك | Lonéra Kids</title>
-<meta name="description" content="اختار حلقة من حكاية بوني وصحابه، وحجم الباكدج ٤ أو ٦ قطع، والألوان اللي بتحبها، والطلب يوصلنا على الواتساب.">
-<meta property="og:title" content="عالم بوني · اختار صحابك">
+<title>عالم بوني · حلقة الشهر | Lonéra Kids</title>
+<meta name="description" content="كل شهر حلقة جديدة من حكاية بوني وصحابه: باكدج ٤ أو ٦ قطع، كل قطعة عليها مشهد من الحلقة، والطلب على الواتساب.">
+<meta property="og:title" content="عالم بوني · حلقة الشهر">
 <meta property="og:image" content="https://lonera-egypt.vercel.app/og-image.jpg">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 /*
   Bonnie's world order page.
   Night sky over Cotton Valley on top, the box on a warm wooden shelf in the middle.
-  The memorable thing: the box itself, its windows fill with the friends you tap.
+  The memorable thing: the box itself, its windows show the month's prints on their own fabric.
 */
 :root{
   --night:#2b2a6b; --night2:#3d3b8e; --star:#ffd166; --pink:#dc0050; --pink-l:#ff5c93;
@@ -49,10 +49,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .step h2 b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--night);color:var(--star);font-size:18px;flex:none}
 .step .hint{color:var(--muted);margin:2px 0 14px 0;padding-inline-start:44px}
 
-/* seasons and episodes */
-.seasons{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
-.seasons button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;white-space:nowrap}
-.seasons button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+/* episodes */
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,40vw),1fr));gap:10px;margin-top:8px}
 .eps button{text-align:start;border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:10px 14px;line-height:1.35;transition:border-color .2s,transform .2s}
 .eps button:hover{border-color:var(--box-d)}
@@ -77,34 +74,30 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .box__name{position:absolute;top:7px;left:50%;translate:-50% 0;white-space:nowrap;background:#fff;padding:0 14px;border-radius:999px;font-weight:800;color:#8a1240;font-size:15px;z-index:1}
 .wins{position:relative;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .wins.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-.win{aspect-ratio:1;border-radius:18px;background:#fffafd;border:3px solid #fff;box-shadow:inset 0 3px 8px rgba(120,20,70,.18);display:grid;place-items:center;position:relative;padding:8%;transition:background .3s}
-.win svg{width:100%;height:auto;overflow:visible;animation:pop .45s var(--ease)}
-.win.empty::after{content:"+";font-size:34px;font-weight:800;color:#e9b6cb}
-.win.next{border-color:var(--star);box-shadow:inset 0 3px 8px rgba(120,20,70,.18),0 0 0 3px rgba(255,209,102,.5)}
-.win button{position:absolute;inset:0;border:0;background:none;border-radius:16px}
-.win .x{position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;background:var(--night);color:#fff;font-size:14px;line-height:24px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
-.win:hover .x,.win:focus-within .x{opacity:1}
+.win{aspect-ratio:1;border-radius:18px;background:#fffafd;border:3px solid #fff;box-shadow:inset 0 3px 8px rgba(120,20,70,.18);display:grid;place-items:center;padding:4%;overflow:hidden}
+.win svg{width:100%;height:auto;overflow:visible;animation:pop .45s var(--ease) backwards}
+.win:nth-child(2) svg{animation-delay:.06s}.win:nth-child(3) svg{animation-delay:.12s}.win:nth-child(4) svg{animation-delay:.18s}.win:nth-child(5) svg{animation-delay:.24s}.win:nth-child(6) svg{animation-delay:.3s}
 @keyframes pop{from{transform:scale(.3) translateY(30px);opacity:0}}
-.count{text-align:center;margin-top:12px;color:var(--muted)}
+.inside h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.inside ul{list-style:none;display:grid;gap:8px}
+.inside li{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:14px;padding:6px 12px;line-height:1.35}
+.inside li i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.2)}
+.inside li small{display:block;color:var(--muted);font-size:13px}
+.tale{margin-top:14px;background:var(--night);color:#fff;border-radius:18px;padding:14px 18px;font-size:15px;line-height:1.7}
+.tale b{color:var(--star)}
+.eps button[disabled]{opacity:.5;cursor:not-allowed}
+.eps button .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;margin-inline-start:6px;background:var(--star);color:var(--night)}
+.eps button[disabled] .tag{background:#ddd;color:#666}
 
-.friends{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.friends button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .2s var(--ease),border-color .2s}
-.friends button:hover{transform:translateY(-3px);border-color:var(--box-d)}
-.friends button:active{transform:scale(.95)}
-.friends button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.friends svg{width:64px;height:auto;overflow:visible}
-.friends strong{font-size:16px;font-weight:800;line-height:1.2}
-.friends small{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:5px}
-.friends small i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
-.friends .n{position:absolute}
-.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.tools button{border:2px dashed var(--line);background:none;border-radius:999px;padding:4px 14px;font-size:14px;color:var(--muted)}
-.tools button:hover{border-color:var(--box-d);color:var(--ink)}
-
-/* phrases on the back */
-.backs{margin-top:16px;display:grid;gap:6px}
-.backs p{background:var(--paper);border-radius:14px;padding:8px 14px;font-size:15px}
-.backs p b{font-weight:800}
+/* loyalty */
+.loyal{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.loyal .row6{display:flex;gap:4px}
+.loyal .row6 span{width:44px;height:44px;border-radius:50%;background:#fff;border:2px dashed var(--line);display:grid;place-items:center;padding:3px}
+.loyal .row6 svg{width:100%;height:auto;overflow:visible}
+.loyal p{flex:1 1 260px;color:var(--muted)}
+.loyal p b{color:var(--ink)}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--pink)}
 
 /* sizes */
 .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -144,8 +137,8 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     <a class="sky__logo" href="index.html">Lonéra</a>
     <a href="index.html#collections">كل الكولكشنز</a>
   </div>
-  <h1>اختار صحابك</h1>
-  <p>كل باكدج حلقة من حكاية بوني وصحابه في وادي القطن. اختار الحلقة، وكام قطعة، وكل قطعة بلون الصاحب اللي بتحبه.</p>
+  <h1>حلقة الشهر</h1>
+  <p>كل باكدج حلقة من حكاية بوني وصحابه في وادي القطن، وكل شهر حلقة جديدة. كل صاحب بلونه، وكل قطعة مشهد من الحكاية.</p>
   <div class="parade" id="parade" aria-hidden="true"></div>
   <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 70 C200 20 360 30 520 60 C700 95 860 30 1040 40 C1220 50 1320 80 1440 60 V110 H0Z" fill="#c9b8ef" opacity=".5"/>
@@ -156,53 +149,51 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 <main>
   <section class="step" aria-labelledby="h1s">
     <h2 id="h1s"><b>1</b>اختار الحلقة</h2>
-    <p class="hint">الحكاية ١٠ مواسم، وكل موسم فيه ١٠ حلقات. كل حلقة ليها كارت كبير بحجم البوكس بيحكي اللي حصل.</p>
-    <div class="seasons" id="seasons" role="group" aria-label="المواسم"></div>
+    <p class="hint">كل شهر بتنزل حلقة جديدة من حكاية بوني وصحابه. كل قطعة عليها مشهد من الحلقة، وجملة ورا على الأستك.</p>
     <div class="eps" id="eps" role="group" aria-label="الحلقات"></div>
   </section>
 
   <section class="step" aria-labelledby="h2s">
     <h2 id="h2s"><b>2</b>كام قطعة؟</h2>
-    <p class="hint">البوكس فيه شبابيك بتبيّن الصحاب اللي جوّه.</p>
+    <p class="hint">البوكس فيه شبابيك بتبيّن الصحاب اللي جوّه، ومعاه كارت كبير بيحكي الحلقة.</p>
     <div class="packs" id="packs" role="group" aria-label="حجم الباكدج">
-      <button type="button" data-n="4" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(2,13px)"><i></i><i></i><i></i><i></i></span><span><strong>٤ قطع</strong><small>بوكس بـ ٤ شبابيك</small></span></button>
-      <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>بوكس بـ ٦ شبابيك</small></span></button>
+      <button type="button" data-n="4" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(2,13px)"><i></i><i></i><i></i><i></i></span><span><strong>٤ قطع</strong><small>٤ صحاب من الحلقة</small></span></button>
+      <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>الستة صحاب كلهم</small></span></button>
+    </div>
+    <div class="build" style="margin-top:20px">
+      <div class="box">
+        <div class="box__ribbon"></div>
+        <div class="box__name" id="boxName"></div>
+        <div class="wins" id="wins"></div>
+      </div>
+      <div class="inside">
+        <h3>اللي في البوكس</h3>
+        <ul id="inside"></ul>
+        <p class="tale" id="tale" hidden></p>
+      </div>
     </div>
   </section>
 
   <section class="step" aria-labelledby="h3s">
-    <h2 id="h3s"><b>3</b>املا البوكس</h2>
-    <p class="hint">دوس على أي صاحب يدخل البوكس، وتقدر تكرر نفس اللون براحتك. ولو عايز تشيل حد، دوس على الشباك بتاعه.</p>
-    <div class="build">
-      <div>
-        <div class="box">
-          <div class="box__ribbon"></div>
-          <div class="box__name" id="boxName">عالم بوني</div>
-          <div class="wins" id="wins"></div>
-        </div>
-        <p class="count" id="count" aria-live="polite"></p>
-      </div>
-      <div>
-        <div class="friends" id="friends"></div>
-        <div class="tools">
-          <button type="button" id="surprise">فاجئني</button>
-          <button type="button" id="clear">فضّي البوكس</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="step" aria-labelledby="h4s">
-    <h2 id="h4s"><b>4</b>المقاس</h2>
+    <h2 id="h3s"><b>3</b>المقاس</h2>
     <p class="hint">كل القطع في البوكس بنفس المقاس. قطن ٩٥٪ وليكرا ٥٪.</p>
     <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
     <div class="qty"><span>عدد البوكسات</span><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
+  </section>
+
+  <section class="step" aria-labelledby="h4s">
+    <h2 id="h4s"><b>4</b>لِمّ صحاب بوني</h2>
+    <div class="loyal">
+      <div class="row6" id="row6" aria-hidden="true"></div>
+      <p>مع كل أوردر بتاخد ستيكر صاحب تلزّقه في الكارت. <b>كمّل الستة وخد باكدج ٤ قطع هدية.</b></p>
+    </div>
+    <label class="check"><input type="checkbox" id="gift"> معايا كارت كامل وعايز هديتي مع الأوردر ده</label>
   </section>
 </main>
 
 <div class="bar">
   <div class="bar__in">
-    <p id="sum">اختار الحلقة وصحابك<bdi id="sumSize"></bdi><small id="sum2"></small></p>
+    <p id="sum">اختار المقاس<bdi id="sumSize"></bdi><small id="sum2"></small></p>
     <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>
       اطلب على الواتساب
@@ -213,9 +204,9 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 <script src="config.js"></script>
 <script src="lunies.js"></script>
 <script src="bonnie.js"></script>
+<script src="scenes.js"></script>
 <script>
 (() => {
-  const SEASONS = ["وادي القطن والنجمة الضايعة","الرحلة لجزيرة الألوان","مدينة السحاب","غابة الأحلام","مهرجان الحلويات","تحت البحر","بستان الفراشات","رحلة للنجوم","شتا الوادي","اليوم الكبير"];
   const EPS = ["بُم في الليل","النجمة اللي ما بتنوّرش","زحليقة البحيرة","وردة بتنوّر","توتة تشوف الطريق","شنطة بسكوتة","باب الكهف","جوه الضلمة","الطلعة للسما","مع السلامة يا نجمة",
     "مركب من القطن","أول موجة","حدّوتة موجة","نجوم البحر","العاصفة","الشط الباهت","أهل الجزيرة","الآثار الغريبة","سلّم قوس قزح","مدينة فوق السحاب",
     "بيوت من غيم","سوق المطر","خطة توتة","البرج العالي","ظلّو","رجّعوا الألوان","أول لون لظلّو","حفلة السحاب","سر العمدة","الحتة الأولى",
@@ -226,90 +217,84 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     "سلّم من نور","مدينة النجوم","نجم المذنّب","القمر الوحيد","بوابة السما","رجوع القلب","رسالة من القلب","سهرة في السما","النزول","أول ندفة",
     "الوادي أبيض","رجل التلج","حرب التلج","بيت بينجو","ملاية بسكوتة","دفا الصحاب","اللغز القديم","تحضير الاحتفال","آخر ليلة شتا","أول وردة ربيع",
     "الضيوف وصلوا","الزينة","مسرح بينجو","الكيكة العملاقة","الستة قدّام الكهف","الباب بيتفتح","مين عملنا؟","الصورة الكبيرة","وعد الأصحاب","الحكاية لسه بادئة"];
-  const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-  const NAMES = Object.keys(FRIENDS);
-  const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
-  const st = { season: 0, ep: null, n: 4, box: [], size: null, q: 1 };
-  const $ = id => document.getElementById(id);
+  // the big card's story, added here as each episode is released
+  const TALES = {
+    1: "بوني صحيت على صوت بُم! وطلعت تجري. لقت نجمة صغيرة بتعيّط جنب الباب. «ما تخافيش، هرجّعك بيتك». بس السما بعيدة… مين هيساعدها؟"
+  };
+  // who rides in the 4-piece box: rotates so every colour sells evenly over 3 episodes
+  const FOUR = [["bonnie","pingo","fulla","tota"], ["fulla","tota","baskota","dido"], ["bonnie","pingo","baskota","dido"]];
+  const ALL = ["bonnie","pingo","fulla","tota","baskota","dido"];
+  const packOf = (ep, n) => n === 6 ? ALL : FOUR[(ep - 1) % 3];
 
-  // stars and the parade of friends in the header
+  const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const cfg = (typeof BONNIE !== "undefined" && BONNIE) || { current: 1, soldOut: [] };
+  const CUR = Math.min(Math.max(1, cfg.current | 0), EPS.length);
+  const SOLD = new Set(cfg.soldOut || []);
+  const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
+  const $ = id => document.getElementById(id);
+  const firstOpen = (() => { for (let e = CUR; e >= 1; e--) if (!SOLD.has(e)) return e; return null; })();
+  const st = { ep: firstOpen, n: 4, size: null, q: 1, gift: false };
+
   $("stars").innerHTML = Array.from({length: 40}, (_, i) =>
     `<i style="top:${(i * 37) % 70}%;left:${(i * 61) % 100}%;opacity:${.3 + (i % 5) / 8}"></i>`).join("");
-  $("parade").innerHTML = NAMES.map(n => `<span>${friend(n)}</span>`).join("");
+  $("parade").innerHTML = ALL.map(n => `<span>${friend(n)}</span>`).join("");
+  $("row6").innerHTML = ALL.map(n => `<span>${friend(n)}</span>`).join("");
 
-  // 1. seasons and episodes
-  $("seasons").innerHTML = SEASONS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">الموسم ${ar(i + 1)}: ${s}</button>`).join("");
+  // 1. released episodes, newest first
   const drawEps = () => {
-    $("eps").innerHTML = EPS.slice(st.season * 10, st.season * 10 + 10).map((t, k) => {
-      const n = st.season * 10 + k + 1;
-      return `<button type="button" data-n="${n}" aria-pressed="${st.ep === n}"><small>حلقة ${ar(n)}</small><strong>${t}</strong></button>`;
+    const list = [];
+    for (let e = CUR; e >= 1; e--) list.push(e);
+    $("eps").innerHTML = list.map(e => {
+      const out = SOLD.has(e), tag = out ? "خلصت" : e === CUR ? "جديد" : "";
+      return `<button type="button" data-n="${e}" aria-pressed="${st.ep === e}" ${out ? "disabled" : ""}>
+        <small>حلقة ${ar(e)}${tag ? `<span class="tag">${tag}</span>` : ""}</small><strong>${EPS[e - 1]}</strong></button>`;
     }).join("");
   };
-  $("seasons").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    st.season = +b.dataset.i; $("seasons").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawEps(); });
-  $("eps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    st.ep = +b.dataset.n; $("eps").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
-  drawEps();
+  $("eps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return;
+    st.ep = +b.dataset.n; drawEps(); drawBox(); upd(); });
 
-  // 2. pack size
+  // 2. the box shows the actual prints of the chosen episode
   $("packs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    st.n = +b.dataset.n; $("packs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    st.box = st.box.slice(0, st.n); drawBox(); upd(); });
+    st.n = +b.dataset.n; $("packs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBox(); upd(); });
+  const art = (ep, f) => (typeof EPISODES !== "undefined" && EPISODES[ep] && EPISODES[ep][f]) ? EPISODES[ep][f].svg : friend(f);
+  function drawBox(){
+    if (!st.ep) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>كل الحلقات خلصت… استنّى حلقة الشهر الجاي</li>"; return; }
+    const who = packOf(st.ep, st.n);
+    $("wins").className = "wins" + (st.n === 6 ? " six" : "");
+    $("wins").innerHTML = who.map(f => `<div class="win" title="${FRIENDS[f].ar}" style="background:${FRIENDS[f].hex}">${art(st.ep, f)}</div>`).join("");
+    $("boxName").textContent = `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]}`;
+    $("inside").innerHTML = who.map(f => { const p = EPISODES[st.ep] && EPISODES[st.ep][f];
+      return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar} · ${FRIENDS[f].color}${p ? `<small>ورا: «${p.phrase}»</small>` : ""}</span></li>`; }).join("");
+    const t = TALES[st.ep]; $("tale").hidden = !t; if (t) $("tale").innerHTML = `<b>الكارت:</b> ${t}`;
+  }
 
-  // 3. the box
-  $("friends").innerHTML = NAMES.map(n => { const f = FRIENDS[n];
-    return `<button type="button" data-f="${n}" aria-label="ضيف ${f.ar}، لون ${f.color}">${friend(n)}<strong>${f.ar}</strong><small><i style="background:${f.hex}"></i>${f.color}</small></button>`; }).join("");
-  const drawBox = () => {
-    const w = $("wins"); w.className = "wins" + (st.n === 6 ? " six" : "");
-    w.innerHTML = Array.from({length: st.n}, (_, i) => {
-      const f = st.box[i];
-      if (!f) return `<div class="win empty${i === st.box.length ? " next" : ""}"></div>`;
-      return `<div class="win">${friend(f)}<button type="button" data-i="${i}" aria-label="شيل ${FRIENDS[f].ar} من الشباك ${ar(i + 1)}"></button><span class="x" aria-hidden="true">×</span></div>`;
-    }).join("");
-    const left = st.n - st.box.length;
-    $("count").textContent = left ? `فاضل ${ar(left)} ${left === 1 ? "شباك" : "شبابيك"}` : "البوكس كامل";
-    $("friends").querySelectorAll("button").forEach(b => b.disabled = !left);
-  };
-  $("friends").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || st.box.length >= st.n) return;
-    st.box.push(b.dataset.f); drawBox(); upd(); });
-  $("wins").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    st.box.splice(+b.dataset.i, 1); drawBox(); upd(); });
-  $("surprise").onclick = () => { const pool = [...NAMES].sort(() => Math.random() - .5);
-    st.box = Array.from({length: st.n}, (_, i) => pool[i % pool.length]); drawBox(); upd(); };
-  $("clear").onclick = () => { st.box = []; drawBox(); upd(); };
-
-  // 4. size and quantity
+  // 3. size and quantity
   $("sizes").innerHTML = Object.keys(fit).map(k => `<button type="button" data-v="${k}" aria-pressed="false"><strong>${k}</strong><small>${fit[k].replace("للأطفال ", "")}</small></button>`).join("");
   $("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     st.size = b.dataset.v; $("sizes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
   $("plus").onclick = () => { st.q = Math.min(20, st.q + 1); upd(); };
   $("minus").onclick = () => { st.q = Math.max(1, st.q - 1); upd(); };
+  $("gift").onchange = e => { st.gift = e.target.checked; upd(); };
 
   // order summary and WhatsApp message
-  const tally = () => { const c = {}; st.box.forEach(f => c[f] = (c[f] || 0) + 1);
-    return Object.entries(c).map(([f, k]) => `${FRIENDS[f].ar} (${FRIENDS[f].color})${k > 1 ? " × " + ar(k) : ""}`); };
   function upd(){
     $("q").textContent = ar(st.q);
-    const missing = [];
-    if (!st.ep) missing.push("الحلقة");
-    if (st.box.length < st.n) missing.push(st.n - st.box.length === 1 ? "صاحب واحد" : `${ar(st.n - st.box.length)} صحاب`);
-    if (!st.size) missing.push("المقاس");
-    const ready = !missing.length;
-    $("sum").firstChild.textContent = st.ep ? `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]} · ${ar(st.n)} قطع` : "اختار الحلقة وصحابك";
-    $("sumSize").textContent = st.size ? " · مقاس " + st.size : "";
-    $("sum2").textContent = ready ? tally().join("، ") : "فاضل: " + missing.join("، ");
-    $("boxName").textContent = st.ep ? EPS[st.ep - 1] : "عالم بوني";
+    const ready = !!(st.ep && st.size);
+    $("sum").firstChild.textContent = st.ep ? `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]} · ${ar(st.n)} قطع` : "مفيش حلقات متاحة دلوقتي";
+    $("sumSize").innerHTML = st.size ? ` · مقاس <bdi dir="ltr">${st.size}</bdi>` : "";
+    $("sum2").textContent = ready ? `${ar(st.q)} ${st.q === 1 ? "بوكس" : "بوكسات"}${st.gift ? " + هدية الكارت" : ""}` : "فاضل: المقاس";
+    const who = st.ep ? packOf(st.ep, st.n).map(f => FRIENDS[f].ar).join("، ") : "";
     const msg = `أهلًا لونيرا، عايز أطلب باكدج من عالم بوني 🐰\n` +
       `الحلقة: ${st.ep ? ar(st.ep) + " · " + EPS[st.ep - 1] : "لسه"}\n` +
-      `عدد القطع: ${ar(st.n)}\n` +
-      `الصحاب: ${st.box.length ? tally().join("، ") : "لسه"}\n` +
+      `الباكدج: ${ar(st.n)} قطع (${who})\n` +
       `المقاس: ${st.size || "لسه"}\n` +
-      `عدد البوكسات: ${ar(st.q)}`;
+      `عدد البوكسات: ${ar(st.q)}` +
+      (st.gift ? `\nمعايا كارت «لمّ صحاب بوني» كامل وعايز الهدية (هبعت صورته)` : "");
     const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
     $("wa").href = base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
     $("wa").setAttribute("aria-disabled", !ready);
   }
-  drawBox(); upd();
+  drawEps(); drawBox(); upd();
 })();
 </script>
 </body>
