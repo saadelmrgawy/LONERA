@@ -35,8 +35,8 @@ function cardFront(n) {
     <filter id="edge-tota" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="${PAL.tota.edge}"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <rect width="2100" height="1480" fill="url(#cbg)"/>
   <g opacity=".9">${seasonBits(n, C)}</g>
-  <rect x="770" y="70" width="560" height="232" rx="116" fill="#fff"/>
-  <image href="${LOGO.pink}" x="810" y="92" width="480" height="198" preserveAspectRatio="xMidYMid meet"/>
+  <filter id="lsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter>
+  <image href="${LOGO.white}" x="740" y="60" width="620" height="256" preserveAspectRatio="xMidYMid meet" filter="url(#lsh)"/>
   <text x="1050" y="430" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="64" fill="#ffd166">الموسم ${ar(d.s)}: ${EP_DATA.seasons[d.s - 1]}</text>
   <text x="1050" y="600" text-anchor="middle" font-family="Lalezar" font-size="${d.t.length > 16 ? 150 : 190}" fill="#fff">${d.t}</text>
   <text x="1050" y="745" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="70" fill="#fff" opacity=".85">حلقة ${ar(n)}</text>
