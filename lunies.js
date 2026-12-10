@@ -1,4 +1,5 @@
 /* Lonéra creatures: the Lunies (one per collection) and Lulu the bow.
+   Each Lunie holds its collection's symbol: girls = butterfly, women = rose, secret = heart lock.
    Shared by the main site and the warranty pages. */
 const SKIN = {
   women:  { b:"#ffc9dc", s:"#f08fb2", iris:"#dc0050" },
@@ -26,13 +27,27 @@ function lunie(kind){
     top = `<path d="M68 56 L74 30 L87 46 L100 22 L113 46 L126 30 L132 56Z" fill="#ffd166" stroke="#e6a800" stroke-width="3" stroke-linejoin="round"/>
       <circle cx="100" cy="36" r="5" fill="#dc0050"/><circle cx="74" cy="30" r="3.5" fill="#fff"/><circle cx="126" cy="30" r="3.5" fill="#fff"/>`;
     lashes = `<path d="M58 104 l-9 -7 M57 112 l-10 -2 M142 104 l9 -7 M143 112 l10 -2" stroke="#2a0a16" stroke-width="3.4" stroke-linecap="round"/>`;
+    extra = `<g class="lu-rose"><path d="M172 150 C176 132 180 118 184 104" stroke="#3b9a5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M178 126 C190 120 196 126 194 132 C186 134 180 132 178 126Z" fill="#5cc98a" stroke="#3b9a5c" stroke-width="2"/>
+      <circle cx="185" cy="96" r="15" fill="#e0204f" stroke="#a30036" stroke-width="2.6"/>
+      <path d="M185 96 c-5 0 -6 -6 -2 -8 c6 -3 11 2 10 8 c-1 7 -10 10 -15 5 c-6 -6 -2 -16 6 -17" fill="none" stroke="#a30036" stroke-width="2.4" stroke-linecap="round"/></g>`;
   }
-  if (kind === "girls") top = `<svg x="120" y="52" width="50" height="34" viewBox="0 0 120 80" color="#dc0050"><use href="#bow"/></svg>`;
+  if (kind === "girls") top = `<g class="lu-fly" transform="translate(100 42) rotate(-8) scale(.85)">
+      <path d="M0 0 C-10 -22 -34 -24 -32 -6 C-31 6 -14 8 0 0Z" fill="#c9a7ff" stroke="#8f6fd6" stroke-width="2.4"/>
+      <path d="M0 0 C-8 14 -28 20 -26 8 C-25 0 -12 -2 0 0Z" fill="#ffb3cd" stroke="#e07aa2" stroke-width="2.4"/>
+      <path d="M0 0 C10 -22 34 -24 32 -6 C31 6 14 8 0 0Z" fill="#c9a7ff" stroke="#8f6fd6" stroke-width="2.4"/>
+      <path d="M0 0 C8 14 28 20 26 8 C25 0 12 -2 0 0Z" fill="#ffb3cd" stroke="#e07aa2" stroke-width="2.4"/>
+      <circle cx="-18" cy="-10" r="3" fill="#fff" opacity=".8"/><circle cx="18" cy="-10" r="3" fill="#fff" opacity=".8"/>
+      <rect x="-3" y="-12" width="6" height="22" rx="3" fill="#5a2a6e"/>
+      <path d="M-1 -12 q-4 -9 -9 -11 M1 -12 q4 -9 9 -11" stroke="#5a2a6e" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
   if (kind === "kids") top = `<svg x="78" y="160" width="44" height="30" viewBox="0 0 120 80" color="#ff5c93"><use href="#bow"/></svg>`;
   if (kind === "secret") extra = `
     <g fill="none" stroke="#1a0008" stroke-width="8"><ellipse cx="72" cy="118" rx="22" ry="25"/><ellipse cx="128" cy="118" rx="22" ry="25"/><path d="M93 110 q7 -7 14 0"/></g>
     <g fill="none" stroke="#ffd166" stroke-width="2"><ellipse cx="72" cy="118" rx="26" ry="29"/><ellipse cx="128" cy="118" rx="26" ry="29"/></g>
-    <path d="M152 96 q24 -28 34 -48 q2 30 -26 56z" fill="#ffd166"/><path d="M156 98 q18 -22 26 -40" stroke="#e6a800" stroke-width="2" fill="none"/>`;
+    <path d="M152 96 q24 -28 34 -48 q2 30 -26 56z" fill="#ffd166"/><path d="M156 98 q18 -22 26 -40" stroke="#e6a800" stroke-width="2" fill="none"/>
+    <g class="lu-lock" transform="translate(22 132)"><path d="M-9 0 V-9 C-9 -21 9 -21 9 -9 V0" fill="none" stroke="#e6a800" stroke-width="4.5"/>
+      <path d="M0 26 C-16 16 -22 8 -20 0 C-18 -6 -10 -6 -7 -3 H7 C10 -6 18 -6 20 0 C22 8 16 16 0 26Z" fill="#ffd166" stroke="#c48a00" stroke-width="2.4"/>
+      <circle cx="0" cy="6" r="3.4" fill="#6d0024"/><path d="M-1.6 8 L-2.6 15 H2.6 L1.6 8Z" fill="#6d0024"/></g>`;
   return `<svg class="lu lu--${kind}" viewBox="0 -32 200 232" aria-hidden="true">
     <ellipse class="lu-shadow" cx="100" cy="188" rx="62" ry="8" fill="#2a0a16" opacity=".14"/>
     <g class="lu-bod">${ears}
