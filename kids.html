@@ -338,7 +338,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
       return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar}، ${FRIENDS[f].color}${k > 1 ? ` × ${ar(k)}` : ""}</span></li>`; }).join("");
     const t = TALES[st.ep]; $("tale").hidden = !t;
     if (t) { const m = t.match(/^[^.!؟?…]+[.!؟?…]/); const tease = m ? m[0] : t.split(" ").slice(0, 6).join(" ") + "…";
-      $("tale").innerHTML = `<b>الحكاية:</b> ${tease} وبعدين؟ <span class="lock">🔒 باقي الحكاية على الكارت جوه البوكس، والحلقة المتحركة بتتفتح بالباركود اللي على القطعة.</span>`; }
+      $("tale").innerHTML = `<b>الحكاية:</b> ${tease} وبعدين؟ <span class="lock">🔒 الباقي مستخبّي جوه البوكس… افتحه وهتعرف.</span>`; }
   }
   const removeAt = i => { st.box.splice(i, 1); drawBox(); upd(); };
   $("wins").addEventListener("click", e => { const w = e.target.closest(".win[data-i]"); if (w) removeAt(+w.dataset.i); });
