@@ -1,5 +1,6 @@
-/* Lonéra cart: one small cart per collection page, kept on the phone, sent as one WhatsApp message.
-   Each page calls makeCart({...}) with how to show and write its items.
+/* Lonéra cart: ONE cart for the whole site (kids, secret, and the collections to come), kept on the phone,
+   sent as one WhatsApp message. Each page calls makeCart({col, collection, toItem}) where toItem turns the
+   page's box into a plain view: {sig, title, meta, chips:[{hex,label}], lines:[...], n}.
    Colours come from CSS variables the page can set: --cart-ink, --cart-bg, --cart-card, --cart-line,
    --cart-accent, --cart-accent-ink, --cart-head, --cart-head-ink, --cart-muted. */
 function loneraWaLink(msg) {
@@ -46,6 +47,18 @@ function makeCart(o) {
 .lc-wa svg{width:20px;height:20px}
 .lc-toast{position:fixed;left:50%;bottom:170px;translate:-50% 20px;z-index:50;background:var(--cart-head,#2a1640);color:var(--cart-head-ink,#fff);font-weight:700;border-radius:999px;padding:10px 20px;opacity:0;transition:all .3s;pointer-events:none}
 .lc-toast.on{opacity:1;translate:-50% 0}
+.lc-col{display:block;font-size:11px;font-weight:700;color:var(--cart-muted,#6e5d86)}
+.lc-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.lc-dots span{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:var(--cart-bg,#fdf6fb);border-radius:999px;padding:1px 8px 1px 4px}
+.lc-dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.lc-ty{padding:26px 20px 22px;text-align:center;gap:10px;display:flex!important;flex-direction:column;align-items:center}
+.lc-ty__icon{font-size:40px;line-height:1}
+.lc-ty h2{font-size:20px;margin:0}
+.lc-ty p{margin:0;font-size:14px;line-height:1.7;color:var(--cart-muted,#6e5d86)}
+.lc-ref b{font-size:16px;color:var(--cart-ink,#2a1640);letter-spacing:.5px}
+.lc-ty .lc-again{width:100%;margin-top:6px}
+.lc-done{border:0;background:none;font:inherit;font-weight:800;color:var(--cart-ink,#2a1640);padding:6px 20px;cursor:pointer;text-decoration:underline}
+[data-col][hidden]{display:none!important}
 .lc-co{position:fixed;inset:0;z-index:60;display:none;font:inherit}
 .lc-co.on{display:block}
 .lc-sheet{position:absolute;inset:auto 0 0 0;margin:auto;max-width:480px;max-height:94svh;display:flex;flex-direction:column;background:var(--cart-bg,#fdf6fb);color:var(--cart-ink,#2a1640);border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:lc-up .3s ease-out}
@@ -70,31 +83,40 @@ function makeCart(o) {
 .lc-sheet .lc-wa{border:0;width:100%;font:inherit;font-weight:800;font-size:16px;cursor:pointer}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
   document.body.insertAdjacentHTML("beforeend", `
-<button type="button" class="lc-btn" aria-label="${o.title}">${BAG}${o.title} <b>٠</b></button>
-<div class="lc-drawer" role="dialog" aria-modal="true" aria-label="${o.title}">
+<button type="button" class="lc-btn" aria-label="العربة">${BAG}العربة <b>٠</b></button>
+<div class="lc-drawer" role="dialog" aria-modal="true" aria-label="العربة">
   <div class="lc-bg"></div>
   <div class="lc-panel">
-    <div class="lc-head"><h2>${o.title}</h2><button type="button" aria-label="اقفل">×</button></div>
+    <div class="lc-head"><h2>العربة</h2><button type="button" aria-label="اقفل">×</button></div>
     <div class="lc-list"></div>
     <div class="lc-foot"><div class="lc-tot"><span>الإجمالي</span><span class="lc-total"></span></div>
-      <a class="lc-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">${WA}${o.sendAll || "اطلب كله على الواتساب"}</a></div>
+      <a class="lc-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">${WA}اطلبي كله على الواتساب</a></div>
   </div>
 </div><div class="lc-toast" role="status"></div>`);
   const q = s => document.querySelector(s);
   const btn = q(".lc-btn"), drawer = q(".lc-drawer"), list = q(".lc-list"), wa = q(".lc-wa"), toastEl = q(".lc-toast");
+  const STORE = "lonera-cart", NOTES = "lonera-cart-notes";
   let items = [];
-  try { items = JSON.parse(localStorage.getItem(o.key) || "[]"); } catch (e) {}
-  const save = () => { try { localStorage.setItem(o.key, JSON.stringify(items)); } catch (e) {} };
+  try { items = JSON.parse(localStorage.getItem(STORE) || "[]").filter(x => x && x.sig && x.col); } catch (e) {}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(items)); } catch (e) {} };
+  const view = raw => ({ ...o.toItem(raw), col: o.col, colName: o.collection, q: raw.q || 1 });
+  const notes = () => { try { return JSON.parse(localStorage.getItem(NOTES) || "{}"); } catch (e) { return {}; } };
+  const setNote = (k, t) => { const n = notes(); if (t) n[k] = t; else delete n[k]; try { localStorage.setItem(NOTES, JSON.stringify(n)); } catch (e) {} };
+  const boxesWord = k => k === 1 ? "بوكس" : k === 2 ? "بوكسين" : `${ar(k)} ${k > 10 ? "بوكس" : "بوكسات"}`;
+  const total = list => { const b = list.reduce((a, it) => a + it.q, 0), pc = list.reduce((a, it) => a + it.q * it.n, 0); return `${boxesWord(b)}، ${ar(pc)} ${pc > 10 ? "قطعة" : "قطع"}`; };
+  const itemHtml = it => `<small class="lc-col">${it.colName}</small><h4>${it.title}</h4><p class="meta">${it.meta.replace(/([0-9A-Z][0-9A-Z-]*)$/, '<bdi dir="ltr">$1</bdi>')}</p>
+    <div class="lc-dots">${it.chips.map(c => `<span><i style="background:${c.hex}"></i>${c.label}</span>`).join("")}</div>`;
+  const itemText = (it, i) => `${i ? ar(i) + ") " : "• "}${it.title}، ${it.meta}${it.q > 1 ? `، عدد ${ar(it.q)}` : ""}\n${it.lines.map(l => "   ◦ " + l).join("\n")}`;
   const waLink = msg => loneraWaLink(msg);
   function toast(t) { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), 1800); }
   function render() {
     const n = items.reduce((a, it) => a + it.q, 0);
     btn.querySelector("b").textContent = ar(n);
-    q(".lc-total").textContent = o.total(items);
-    list.innerHTML = items.length ? items.map((it, i) => `<div class="lc-item">${o.itemHtml(it)}
+    q(".lc-total").textContent = total(items);
+    list.innerHTML = items.length ? items.map((it, i) => `<div class="lc-item">${itemHtml(it)}
         <div class="lc-row"><div class="lc-q"><button type="button" data-a="m" data-i="${i}" aria-label="أقل">−</button><output>${ar(it.q)}</output><button type="button" data-a="p" data-i="${i}" aria-label="أكتر">+</button></div>
         <button type="button" class="lc-rm" data-a="r" data-i="${i}">شيل</button></div></div>`).join("")
-      : `<p class="lc-empty">${o.empty || "العربة فاضية."}</p>`;
+      : `<p class="lc-empty">العربة فاضية. اختاري من الكولكشنز واضغطي «أضيفي للعربة».</p>`;
     wa.href = "#";
     wa.setAttribute("aria-disabled", !items.length);
   }
@@ -110,13 +132,14 @@ function makeCart(o) {
   q(".lc-bg").onclick = () => open(false);
   addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
   wa.addEventListener("click", e => { e.preventDefault(); if (!items.length) return;
-    checkout(items.slice(), () => { items = []; save(); render(); open(false); toast(o.sent || "اتبعت على الواتساب"); }); });
+    checkout(items.slice(), () => { items = []; save(); render(); open(false); }); });
 
   /* checkout: the customer fills her details once (kept on the phone), then one detailed WhatsApp message goes out */
   const GOVS = ["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","مطروح","الوادي الجديد","شمال سيناء","جنوب سيناء"];
   const PAY = ["كاش عند الاستلام","إنستاباي","فودافون كاش"];
-  const T = o.words || {};
-  const fieldsExtra = o.fields || [];
+  const T = { title: "بيانات التوصيل", namePh: "الاسم بالكامل", notesPh: "أي حاجة عايزة تقوليها لنا" };
+  // the friend's code only matters for the Secret box
+  const fieldsExtra = [{ id: "code", label: "كود صاحبتك", ph: "لو صاحبتك بعتتلك كود", col: "secret" }];
   document.body.insertAdjacentHTML("beforeend", `
 <div class="lc-co" role="dialog" aria-modal="true" aria-label="بيانات الطلب">
   <div class="lc-bg"></div>
@@ -130,35 +153,50 @@ function makeCart(o) {
         <label><span>رقم تاني <small>(اختياري)</small></span><input name="phone2" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
       </div>
       <div class="lc-two">
-        <label>المحافظة<select name="gov" required><option value="">اختار…</option>${GOVS.map(g => `<option>${g}</option>`).join("")}</select></label>
+        <label>المحافظة<select name="gov" required><option value="">اختاري…</option>${GOVS.map(g => `<option>${g}</option>`).join("")}</select></label>
         <label>المنطقة / المدينة<input name="area" required placeholder="مثلًا: مدينة نصر"></label>
       </div>
       <label>العنوان بالتفصيل<textarea name="addr" rows="2" required placeholder="الشارع، رقم العمارة، الدور، الشقة"></textarea></label>
       <label><span>علامة مميزة <small>(اختياري)</small></span><input name="mark" placeholder="جنب إيه؟"></label>
-      ${fieldsExtra.map(f => `<label><span>${f.label} <small>(اختياري)</small></span><input name="x_${f.id}" placeholder="${f.ph || ""}"></label>`).join("")}
+      ${fieldsExtra.map(f => `<label data-col="${f.col}"><span>${f.label} <small>(اختياري)</small></span><input name="x_${f.id}" placeholder="${f.ph || ""}"></label>`).join("")}
       <fieldset class="lc-pay"><legend>طريقة الدفع</legend>${PAY.map((p, i) => `<label><input type="radio" name="pay" value="${p}" ${i ? "" : "checked"}><span>${p}</span></label>`).join("")}</fieldset>
       <label><span>ملاحظات <small>(اختياري)</small></span><textarea name="notes" rows="2" placeholder="${T.notesPh || "أي حاجة عايز تقولها لنا"}"></textarea></label>
       <p class="lc-err" role="alert"></p>
     </div>
-    <div class="lc-foot"><button type="submit" class="lc-wa">${WA}ابعت الطلب على الواتساب</button></div>
+    <div class="lc-foot"><button type="submit" class="lc-wa">${WA}ابعتي الطلب على الواتساب</button></div>
   </form>
+</div>
+<div class="lc-co lc-thanks" role="dialog" aria-modal="true" aria-label="الطلب اتبعت">
+  <div class="lc-bg"></div>
+  <div class="lc-sheet lc-ty">
+    <div class="lc-ty__icon" aria-hidden="true">✨</div>
+    <h2>طلبك جاهز على الواتساب</h2>
+    <p>دوسي «إرسال» في الواتساب عشان يوصلنا، وهنرد عليكي نأكد الطلب والتوصيل في أقرب وقت.</p>
+    <p class="lc-ref">رقم الطلب <b dir="ltr"></b></p>
+    <a class="lc-wa lc-again" href="#" target="_blank" rel="noopener">${WA}الواتساب ما اتفتحش؟ افتحيه تاني</a>
+    <button type="button" class="lc-done">تمام</button>
+  </div>
 </div>`);
-  const co = q(".lc-co"), form = co.querySelector("form"), err = co.querySelector(".lc-err");
+  const co = q(".lc-co"), form = co.querySelector("form"), err = co.querySelector(".lc-err"), ty = q(".lc-thanks");
+  const closeTy = () => ty.classList.remove("on");
+  ty.querySelector(".lc-done").onclick = closeTy; ty.querySelector(".lc-bg").onclick = closeTy;
   const KEY = "lonera-customer";
   let pending = null;
   const en = v => String(v || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d+]/g, "");
   function checkout(list, done) {
+    list = list.map(it => it.sig && it.col ? it : view(it));
     pending = { list, done };
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
     ["name","phone","phone2","gov","area","addr","mark"].forEach(k => { if (saved[k]) form.elements[k].value = saved[k]; });
     if (saved.pay) [...form.elements.pay].forEach(r => r.checked = r.value === saved.pay);
-    co.querySelector(".lc-sum").textContent = "طلبك: " + o.total(list);
+    co.querySelector(".lc-sum").textContent = "طلبك: " + total(list);
+    co.querySelectorAll("[data-col]").forEach(l => l.hidden = !list.some(it => it.col === l.dataset.col));
     err.textContent = ""; co.classList.add("on"); drawer.classList.remove("on");
     setTimeout(() => (form.elements.name.value ? form.elements.phone : form.elements.name).focus(), 50);
   }
   const closeCo = () => co.classList.remove("on");
   co.querySelector(".lc-x").onclick = closeCo; co.querySelector(".lc-bg").onclick = closeCo;
-  addEventListener("keydown", e => { if (e.key === "Escape") closeCo(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") { closeCo(); closeTy(); } });
   form.addEventListener("submit", e => {
     e.preventDefault();
     const v = k => (form.elements[k].value || "").trim();
@@ -172,15 +210,18 @@ function makeCart(o) {
     if (d.addr.length < 5) bad.push("العنوان");
     if (bad.length) { err.textContent = "ناقص: " + bad.join("، "); return; }
     try { localStorage.setItem(KEY, JSON.stringify({ ...d, notes: "" })); } catch (e2) {}
-    const ex = fieldsExtra.map(f => ({ label: f.label, val: v("x_" + f.id) })).filter(x => x.val);
-    const L = pending.list, lines = [];
+    const L = pending.list;
+    const ex = fieldsExtra.filter(f => L.some(it => it.col === f.col)).map(f => ({ label: f.label, val: v("x_" + f.id) })).filter(x => x.val);
+    const ref = "LN-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const lines = [];
     lines.push("✨ *طلب جديد من موقع لونيرا* ✨");
-    lines.push("⭐ " + (o.collection || o.title));
+    lines.push("رقم الطلب: " + ref);
     lines.push("");
     lines.push("✅ *الطلب*");
-    L.forEach((it, i) => lines.push(o.itemText(it, L.length > 1 ? i + 1 : 0)));
-    lines.push("➕ الإجمالي: " + o.total(L));
-    const more = o.extra ? o.extra().trim() : ""; if (more) lines.push(more);
+    const cols = [...new Set(L.map(it => it.colName))]; let k = 0;
+    cols.forEach(c => { lines.push("⭐ " + c); L.filter(it => it.colName === c).forEach(it => lines.push(itemText(it, L.length > 1 ? ++k : 0))); });
+    lines.push("➕ الإجمالي: " + total(L));
+    const nt = notes(); Object.keys(nt).forEach(key => { if (L.some(it => key.startsWith(it.col + ":"))) lines.push(nt[key]); });
     ex.forEach(x => lines.push("⭐ " + x.label + ": " + x.val));
     lines.push("");
     lines.push("✍️ *بيانات العميل*");
@@ -193,18 +234,22 @@ function makeCart(o) {
     if (d.notes) lines.push("✏️ ملاحظات: " + d.notes);
     lines.push("");
     lines.push("❤️ شكرًا");
-    window.open(waLink(lines.join("\n")), "_blank", "noopener");
+    const link = waLink(lines.join("\n"));
+    window.open(link, "_blank", "noopener");
+    ty.querySelector(".lc-ref b").textContent = ref; ty.querySelector(".lc-again").href = link;
+    ty.classList.add("on");
     closeCo(); const cb = pending.done; pending = null; if (cb) cb();
   });
   render();
   return {
-    add(it) {
-      const same = items.find(x => o.same(x, it));
+    add(raw) {
+      const it = view(raw);
+      const same = items.find(x => x.col === it.col && x.sig === it.sig);
       if (same) same.q = Math.min(20, same.q + it.q); else items.push(it);
       save(); render();
       btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
-      toast(o.added || "اتضاف للعربة");
+      toast("اتضافت للعربة");
     },
-    render, open, waLink, toast, checkout, get items() { return items; }
+    render, open, waLink, toast, checkout, setNote, get items() { return items; }
   };
 }

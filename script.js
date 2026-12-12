@@ -395,7 +395,9 @@ pre.addEventListener("animationend", e => {
   /* the gift opens on the exact frame the shake ends — no waiting for slow networks */
   if (e.target === pre && e.animationName === "preshake") openGift();
 });
-if (RM){ pre.classList.add("quick"); setTimeout(() => { sizePetals(); buildRibbon(); openGift(); }, 0); }
+// the gift intro plays on the first visit only
+let SEEN = false; try { SEEN = localStorage.getItem("lonera-seen") === "1"; localStorage.setItem("lonera-seen", "1"); } catch (e) {}
+if (RM || SEEN){ pre.classList.add("quick"); setTimeout(() => { sizePetals(); buildRibbon(); openGift(); }, 0); }
 setTimeout(openGift, 5000);
 pre.addEventListener("click", openGift);
 

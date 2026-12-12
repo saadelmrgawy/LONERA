@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b2a6b">
 <title>كولكشن الأطفال · عالم اللونيز | Lonéra Kids</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lonéra · عالم اللونيز">
+<meta property="og:description" content="كل شهر ٦ حلقات جديدة من حكاية اللونيز. بوكس ٣ أو ٦ قطع، قطن مصري.">
+<meta property="og:image" content="https://lonera-egypt.vercel.app/assets/og-kids.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lonera-egypt.vercel.app/kids">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="كل شهر ٦ حلقات جديدة من حكاية اللونيز: بوكس ٣ أو ٦ قطع، كل قطعة عليها مشهد من الحلقة، والطلب على الواتساب.">
-<meta property="og:title" content="كولكشن الأطفال · عالم اللونيز">
-<meta property="og:image" content="https://lonera-egypt.vercel.app/og-image.jpg">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -117,6 +123,8 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .tale .lock{display:block;margin-top:8px;color:var(--star);font-size:.9em;opacity:.9}
 .eps button[disabled]{opacity:.5;cursor:not-allowed}
 .pick,.box{min-width:0}
+.pick .what{font-size:12.5px;color:var(--muted);margin:-4px 0 8px;line-height:1.6}
+.pick h3{display:block!important}
 .pick .eps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:100%;overflow:visible!important;margin:0 0 8px!important;padding:0!important}
 .pick .eps button{flex:none;padding:5px 8px;border-radius:14px;min-width:0}
 .pick .eps button small{font-size:11px}.pick .eps button strong{font-size:12px;display:block;line-height:1.35;white-space:normal}
@@ -223,7 +231,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     <a href="/#collections">كل الكولكشنز</a>
   </div>
   <h1>عالم اللونيز</h1>
-  <p>كل شهر ٦ حلقات جديدة من حكاية اللونيز في وادي القطن، وكل بوكس من حلقة فيهم. كل صاحب بلونه، وكل قطعة مشهد من الحكاية.</p>
+  <p>اللونيز ستة صحاب عايشين في وادي القطن، وحكايتهم بتنزل حلقات. <b>كل حلقة</b> فيها رسومات جديدة للصحاب، وكل قطعة عليها مشهد من حلقة، وكل شهر بينزل ٦ حلقات جديدة. والكارت اللي في البوكس بيفتح الحلقات كارتون متحرك بالصوت.</p>
   <div class="parade" id="parade" aria-hidden="true"></div>
   <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 70 C200 20 360 30 520 60 C700 95 860 30 1040 40 C1220 50 1320 80 1440 60 V110 H0Z" fill="#c9b8ef" opacity=".5"/>
@@ -234,7 +242,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 <main>
   <section class="step" aria-labelledby="h2s">
     <h2 id="h2s"><b>1</b>املا البوكس من حلقات الشهر</h2>
-    <p class="hint">اختار حجم البوكس، وبعدين اختار لكل شباك التصميم اللي بتحبه من أي حلقة. البوكس الـ٣ بيختار من أول ٣ حلقات، والـ٦ من الست حلقات.</p>
+    <p class="hint">اختاري حجم البوكس، وبعدين اختاري لكل شباك التصميم اللي بتحبيه من أي حلقة. البوكس الـ٣ بيختار من أول ٣ حلقات، والـ٦ من الست حلقات.</p>
     <div class="packs" id="packs" role="group" aria-label="حجم البوكس">
       <button type="button" data-n="3" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i></span><span><strong>٣ قطع</strong><small>من ٣ حلقات، وبيفتح ٣ حلقات متحركة 🔓</small></span></button>
       <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>من ٦ حلقات، وبيفتح ٦ حلقات متحركة 🔓</small></span></button>
@@ -247,7 +255,8 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
         <div class="wins" id="wins"></div>
       </div>
       <div class="pick">
-        <h3>اختار الحلقة، وبعدين التصميم</h3>
+        <h3>اختاري الحلقة، وبعدين التصميم</h3>
+        <p class="what">كل حلقة ليها رسومات مختلفة للصحاب الستة. اتفرجي عليهم وحطي اللي يعجبك.</p>
         <div class="eps" id="eps" role="group" aria-label="الحلقات"></div>
         <div class="friends" id="friends"></div>
         <div class="tools"><button type="button" id="reset">رجّع الاختيار الأول</button><button type="button" id="clear">فضّي البوكس</button></div>
@@ -264,22 +273,22 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     <h2 id="h3s"><b>2</b>المقاس والعدد</h2>
     <p class="hint"><span id="sizeFor">كل القطع في البوكس بنفس المقاس.</span> قطن ٩٥٪ وليكرا ٥٪.</p>
     <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
-    <div class="qty"><span>عدد البوكسات <small id="qhint">كل بوكس تقدر تشكّله براحتك</small></span><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
+    <div class="qty"><span>عدد البوكسات <small id="qhint">كل بوكس تقدري تشكّليه براحتك</small></span><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
     <h2 id="h4s" class="h-sub"><b>3</b>لِمّ اللونيز</h2>
     <div class="loyal">
       <div class="row6" id="row6" aria-hidden="true"></div>
-      <p>مع كل أوردر بتاخد ستيكر صاحب تلزّقه في الكارت. <b>كمّل الستة وخد باكدج ٣ قطع هدية.</b></p>
+      <p>مع كل أوردر بتاخدي ستيكر صاحب تلزّقيه في الكارت. <b>كمّلي الستة وخدي بوكس ٣ قطع هدية.</b></p>
     </div>
-    <label class="check"><input type="checkbox" id="gift"> معايا كارت كامل وعايز هديتي مع الأوردر</label>
+    <label class="check"><input type="checkbox" id="gift"> معايا كارت كامل وعايزة هديتي مع الأوردر</label>
   </section>
 </main>
 
 <div class="bar">
   <div class="bar__in">
-    <p id="sum">اختار المقاس<bdi id="sumSize"></bdi><small id="sum2"></small></p>
+    <p id="sum">اختاري المقاس<bdi id="sumSize"></bdi><small id="sum2"></small></p>
     <div class="acts">
-      <button type="button" class="addc" id="add" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>أضف للعربة</button>
-      <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>اطلب دايركت</a>
+      <button type="button" class="addc" id="add" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>أضيفي للعربة</button>
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>اطلبي دايركت</a>
     </div>
   </div>
 </div>
@@ -342,7 +351,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
   function drawBox() {
     const box = B().box;
-    if (!openEps(st.n).length) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>حلقات الشهر خلصت… استنّى حلقات الشهر الجاي</li>"; return; }
+    if (!openEps(st.n).length) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>حلقات الشهر خلصت… استنّي حلقات الشهر الجاي</li>"; return; }
     $("wins").innerHTML = Array.from({length: st.n}, (_, i) => {
       const p = box[i];
       if (!p) return `<div class="win empty${i === box.length ? " next" : ""}"></div>`;
@@ -350,14 +359,14 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     }).join("");
     $("boxName").textContent = (st.boxes.length > 1 ? `بوكس ${ar(st.cur + 1)} · ` : "") + `${ar(st.n)} قطع من حلقات الشهر`;
     const left = st.n - box.length;
-    $("count").textContent = left ? `فاضل ${ar(left)} ${left === 1 ? "شباك" : "شبابيك"}، اختار تصميم يدخل` : "البوكس كامل. عايز تبدّل؟ دوس على أي شباك تشيله";
+    $("count").textContent = left ? `فاضل ${ar(left)} ${left === 1 ? "شباك" : "شبابيك"}، اختاري تصميم يدخل` : "البوكس كامل. عايزة تبدّلي؟ دوسي على أي شباك تشيليه";
     const ep = st.pickEp;
     $("friends").innerHTML = ALL.map(f => { const fr = FRIENDS[f];
-      return `<button type="button" data-f="${f}" ${left && ep ? "" : "disabled"} aria-label="ضيف ${fr.ar} من حلقة ${ar(ep)}"><span class="sw" style="background:${fr.hex}">${ep ? art(ep, f) : friend(f)}</span><strong>${fr.ar}</strong><small>${fr.color}</small></button>`; }).join("");
+      return `<button type="button" data-f="${f}" ${left && ep ? "" : "disabled"} aria-label="ضيفي ${fr.ar} من حلقة ${ar(ep)}"><span class="sw" style="background:${fr.hex}">${ep ? art(ep, f) : friend(f)}</span><strong>${fr.ar}</strong><small>${fr.color}</small></button>`; }).join("");
     $("inside").innerHTML = box.map(p => `<li><i style="background:${FRIENDS[p.f].hex}"></i><span>${pieceName(p)}<small>${EPS[p.ep - 1]}</small></span></li>`).join("");
     const t = ep && TALES[ep]; $("tale").hidden = !t;
     if (t) { const m = t.match(/^[^.!؟?…]+[.!؟?…]/); const tease = m ? m[0] : t.split(" ").slice(0, 6).join(" ") + "…";
-      $("tale").innerHTML = `<b>حلقة ${ar(ep)}:</b> ${tease} وبعدين؟ <span class="lock">🔒 الباقي مستخبّي جوه البوكس… افتحه وهتعرف.</span>`; }
+      $("tale").innerHTML = `<b>حلقة ${ar(ep)}:</b> ${tease} وبعدين؟ <span class="lock">🔒 الباقي مستخبّي جوه البوكس… افتحيه وهتعرفي.</span>`; }
   }
   const removeAt = i => { B().box.splice(i, 1); draw(); };
   $("wins").addEventListener("click", e => { const w = e.target.closest(".win[data-i]"); if (w) removeAt(+w.dataset.i); });
@@ -372,13 +381,11 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   $("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; B().size = b.dataset.v; draw(); });
   $("plus").onclick = () => { if (st.boxes.length >= 20) return; const c = B(); st.boxes.push({ box: c.box.map(p => ({ ...p })), size: c.size }); st.cur = st.boxes.length - 1; draw(); };
   $("minus").onclick = () => { if (st.boxes.length < 2) return; st.boxes.splice(st.cur, 1); st.cur = Math.min(st.cur, st.boxes.length - 1); draw(); };
-  $("gift").onchange = e => { st.gift = e.target.checked; draw(); SHOP.render(); };
+  $("gift").onchange = e => { st.gift = e.target.checked; SHOP.setNote("kids:gift", st.gift ? "⭐ معايا كارت «لِمّ اللونيز» كامل وعايزة الهدية (هبعت صورته)" : ""); draw(); };
 
   // messages
   const listLine = box => { const c = new Map(); box.forEach(p => { const k = p.ep + "|" + p.f; c.set(k, (c.get(k) || 0) + 1); });
     return [...c].map(([k, v]) => { const [ep, f] = k.split("|"); return pieceName({ ep: +ep, f }) + (v > 1 ? " × " + ar(v) : ""); }).join("، "); };
-  const itemText = (it, i) => `${i ? ar(i) + ") " : "• "}بوكس ${ar(it.n)} قطع، مقاس ${it.size}${it.q > 1 ? `، عدد ${ar(it.q)}` : ""}\n   ◦ ${listLine(it.box)}\n   ◦ الكارت: حلقة ${ar(it.card)} (ضهر ${ar(it.n)} قطع)`;
-  const giftLine = () => st.gift ? `\n⭐ معايا كارت «لِمّ اللونيز» كامل وعايز الهدية (هبعت صورته)` : "";
   const items = () => st.boxes.map(x => ({ n: st.n, size: x.size, q: 1, card: cardOf(st.n), box: x.box.map(p => ({ ...p })) }));
   const boxes = k => k === 1 ? "بوكس" : k === 2 ? "بوكسين" : `${ar(k)} ${k > 10 ? "بوكس" : "بوكسات"}`;
   const isReady = x => x.box.length === st.n && !!x.size;
@@ -399,16 +406,13 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
   // cart (shared with the other collection pages, see cart.js)
   const SHOP = makeCart({
-    key: "lonera-kids-cart-v3", title: "العربة",
-    hello: "", collection: "كولكشن الأطفال (عالم اللونيز)",
-    empty: "العربة فاضية. املا البوكس واختار المقاس واضغط «أضف للعربة».",
-    same: (a, b) => a.n === b.n && a.size === b.size && JSON.stringify(a.box.map(p => p.ep + p.f).sort()) === JSON.stringify(b.box.map(p => p.ep + p.f).sort()),
-    itemHtml: it => `<h4>بوكس ${ar(it.n)} قطع</h4><p class="meta">مقاس <bdi dir="ltr">${it.size}</bdi></p>
-      <div class="dots">${it.box.map(p => `<span><i style="background:${FRIENDS[p.f].hex}"></i>ح${ar(p.ep)} ${FRIENDS[p.f].ar}</span>`).join("")}</div>`,
-    itemText: (it, i) => itemText(it, i),
-    total: list => { const b = list.reduce((a, it) => a + it.q, 0); const pc = list.reduce((a, it) => a + it.q * it.n, 0); return `${boxes(b)}، ${ar(pc)} ${pc > 10 ? "قطعة" : "قطع"}`; },
-    extra: () => giftLine()
+    col: "kids", collection: "كولكشن الأطفال (عالم اللونيز)",
+    toItem: it => ({ sig: [it.n, it.size, it.box.map(p => p.ep + p.f).sort().join()].join("|"),
+      title: `بوكس ${ar(it.n)} قطع`, meta: `مقاس ${it.size}`, n: it.n,
+      chips: it.box.map(p => ({ hex: FRIENDS[p.f].hex, label: `ح${ar(p.ep)} ${FRIENDS[p.f].ar}` })),
+      lines: [listLine(it.box), `الكارت: حلقة ${ar(it.card)} (ضهر ${ar(it.n)} قطع)`] })
   });
+  SHOP.setNote("kids:gift", "");
   $("add").onclick = () => { items().forEach(it => SHOP.add(it)); st.boxes = [{ box: defBox(st.n), size: B().size }]; st.cur = 0; draw(); };
   $("wa").addEventListener("click", e => { e.preventDefault(); if ($("wa").getAttribute("aria-disabled") === "true") return; SHOP.checkout(items()); });
 
