@@ -160,6 +160,46 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   .sizes{grid-template-columns:repeat(2,1fr)}
   .bar p small{display:none}
 }
+.h-sub{margin-top:26px}
+.eps{margin-bottom:14px}
+/* phone: the opening fills the screen; the two steps (episode + box, size + collect the Lunies) follow at their own height */
+@media (max-width:760px){
+  .sky{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:70px 16px 110px;box-sizing:border-box}
+  .sky__bar{position:absolute;top:14px;inset-inline:16px;margin:0}
+  main{margin-top:0;padding:10px 10px 120px}
+  .step{padding:16px 12px 18px;border-radius:22px;margin-bottom:10px}
+  .step h2{font-size:19px;gap:8px}
+  .step h2 b{width:26px;height:26px;font-size:14px}
+  .step .hint{font-size:11.5px;line-height:1.55;margin:2px 0 8px}
+  .eps{display:flex;overflow-x:auto;gap:6px;margin:0 -12px 10px;padding:2px 12px 4px;scrollbar-width:none}
+  .eps button{flex:none;min-width:132px;padding:6px 10px;border-radius:14px}
+  .eps button small{font-size:11px} .eps button strong{font-size:13.5px}
+  .packs{gap:8px}
+  .packs button{flex:1 1 0;padding:7px 10px;gap:8px;border-radius:16px}
+  .packs strong{font-size:15px}.packs small{font-size:10.5px}
+  .packs .mini i{width:9px;height:9px}
+  .build{gap:10px;margin-top:10px!important}
+  .box{padding:40px 10px 12px;border-radius:20px}
+  .box::before{height:30px}
+  .box__name{top:4px;font-size:12px}
+  .wins{gap:8px}
+  .pick h3{display:none}
+  .friends{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .friends button{padding:4px 2px;border-radius:12px}
+  .friends .sw{width:40px;height:40px;border-radius:10px;padding:2px}
+  .friends strong{font-size:10.5px}.friends small{display:none}
+  .tools{margin-top:6px;justify-content:center}.tools button{font-size:11.5px;padding:2px 10px}
+  .count{margin-top:6px;font-size:12px}
+  .inside{margin-top:6px!important}
+  #inside{display:none}
+  .tale{font-size:11px;line-height:1.55;padding:8px 12px;margin-top:4px}
+  .tale .watch{margin-top:6px;padding:2px 12px;font-size:12px}
+  .sizes{gap:6px}.sizes button{padding:6px 4px;border-radius:14px}.sizes button strong{font-size:16px}.sizes button small{font-size:10.5px}
+  .qty{margin-top:10px}
+  .h-sub{margin-top:22px}
+  .loyal{gap:8px}.loyal .row6 span{width:36px;height:36px}.loyal p{font-size:12.5px}
+  .check{font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -181,15 +221,10 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 </header>
 
 <main>
-  <section class="step" aria-labelledby="h1s">
-    <h2 id="h1s"><b>1</b>اختار الحلقة</h2>
-    <p class="hint">كل شهر بتنزل حلقة جديدة من حكاية اللونيز. كل قطعة عليها مشهد من الحلقة، وجملة ورا على الأستك.</p>
-    <div class="eps" id="eps" role="group" aria-label="الحلقات"></div>
-  </section>
-
   <section class="step" aria-labelledby="h2s">
-    <h2 id="h2s"><b>2</b>كام قطعة؟</h2>
-    <p class="hint">البوكس جاي فيه صحاب الحلقة، وتقدر تغيّرهم: دوس على أي شباك تشيل الصاحب اللي فيه، ودوس على أي صاحب تحطه. وينفع تكرر نفس اللون.</p>
+    <h2 id="h2s"><b>1</b>اختار الحلقة واملا البوكس</h2>
+    <p class="hint">كل شهر حلقة جديدة، وكل قطعة عليها مشهد منها. البوكس جاي فيه صحاب الحلقة: دوس على الشباك تشيل الصاحب، ودوس على صاحب تحطه، وينفع تكرر نفس اللون.</p>
+    <div class="eps" id="eps" role="group" aria-label="الحلقات"></div>
     <div class="packs" id="packs" role="group" aria-label="حجم الباكدج">
       <button type="button" data-n="3" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i></span><span><strong>٣ قطع</strong><small>بوكس بـ ٣ شبابيك</small></span></button>
       <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>بوكس بـ ٦ شبابيك</small></span></button>
@@ -213,15 +248,12 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     </div>
   </section>
 
-  <section class="step" aria-labelledby="h3s">
-    <h2 id="h3s"><b>3</b>المقاس</h2>
+  <section class="step" aria-labelledby="h3s h4s">
+    <h2 id="h3s"><b>2</b>المقاس والعدد</h2>
     <p class="hint">كل القطع في البوكس بنفس المقاس. قطن ٩٥٪ وليكرا ٥٪.</p>
     <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
     <div class="qty"><span>عدد البوكسات</span><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
-  </section>
-
-  <section class="step" aria-labelledby="h4s">
-    <h2 id="h4s"><b>4</b>لِمّ اللونيز</h2>
+    <h2 id="h4s" class="h-sub"><b>3</b>لِمّ اللونيز</h2>
     <div class="loyal">
       <div class="row6" id="row6" aria-hidden="true"></div>
       <p>مع كل أوردر بتاخد ستيكر صاحب تلزّقه في الكارت. <b>كمّل الستة وخد باكدج ٣ قطع هدية.</b></p>

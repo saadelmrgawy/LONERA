@@ -639,3 +639,106 @@ body:not(.opened) .pre.quick *{animation:none!important}
   .lulu-rider{width:36px;height:28px}
 }
 .lu-slot{display:block;width:100%;height:100%}
+
+/* ===== Phone: smaller elements; the hero fills the screen, the other sections follow at their own height ===== */
+@media (max-width:760px){
+  .section{padding:46px 14px 34px}
+  .section > .wrap{width:100%}
+  .title{font-size:1.5rem;margin-bottom:2px;line-height:1.3}
+  .title small{font-size:1.05rem}
+  .sub{font-size:.8rem;margin:0 auto 10px;line-height:1.55}
+  /* about */
+  .manifesto{padding-block:46px 30px}
+  .seal{width:120px}
+  .manifesto__kicker{font-size:1.15rem}
+  .manifesto__big{font-size:1.35rem;margin:4px 0 8px}
+  .manifesto__body{font-size:.85rem;line-height:1.7}
+  /* collections */
+  .cards{margin-top:6px;gap:12px}
+  .card{padding-bottom:14px}
+  .card__home{height:118px}
+  .card__home .lu-wrap{width:84px}
+  .card img,.card .card__logo{max-height:48px;width:auto}
+  .card h3{font-size:1.02rem;margin-top:2px}
+  .card p{font-size:.76rem;line-height:1.6;padding:0 12px}
+  .card .range{font-size:.72rem;margin-bottom:8px}
+  .card__cta{font-size:.82rem;padding:7px 16px}
+  .dots{margin-top:8px}
+  /* secret */
+  .secret__grid{grid-template-columns:1fr;gap:4px}
+  .secret__art{max-width:170px}
+  .secret__copy .title{text-align:center}
+  .secret__lead{font-size:.82rem;margin-bottom:8px;text-align:center}
+  .secret__list{gap:4px;margin-bottom:12px}
+  .secret__list li{font-size:.74rem;line-height:1.55;padding-inline-start:22px}
+  .secret__list li::before{width:12px;height:11px}
+  .secret__cta{justify-content:center;gap:8px}
+  .secret__cta .btn{font-size:.86rem;padding:9px 18px}
+  .secret__age{font-size:.7rem}
+  /* sizes */
+  .fit{gap:10px}
+  .fit__stage{height:150px}
+  .fit__lu{width:120px;bottom:12px}
+  .fit__ruler{top:10px;bottom:20px}
+  .fit__floor{height:20px}
+  .tabs{gap:6px;margin-bottom:8px;justify-content:center}
+  .tabs button{font-size:.76rem;padding:6px 12px}
+  .chips{gap:6px;margin-bottom:8px;justify-content:center}
+  .chips button{font-size:.8rem;min-width:46px;padding:6px 10px}
+  .size-card{padding:10px;gap:10px}
+  .size-card__badge{flex-basis:62px;height:62px;border-width:3px;border-radius:16px}
+  .size-card__badge span{font-size:1rem}.size-card__badge b{font-size:1.15rem}
+  .size-card__info h3{font-size:.92rem}
+  .size-card__info p{font-size:.78rem}
+  .fit-table{margin-top:10px;padding:10px}
+  .fit-table h3{font-size:.88rem;margin-bottom:6px}
+  .fit-rows{grid-template-columns:1fr 1fr;gap:6px}
+  .fit-row{padding:5px 8px;gap:6px;border-radius:12px}
+  .fit-row b{min-width:40px;font-size:.78rem;padding:2px 6px}
+  .fit-row span{font-size:.7rem;line-height:1.4}
+  .fit-note{font-size:.68rem;margin-top:6px;line-height:1.5}
+  /* fabric */
+  .fabric{grid-template-columns:1fr 1fr;gap:10px;margin:4px auto 10px;align-items:start}
+  .tag{width:100%;margin-top:22px}
+  .tag__inner{padding:10px 10px 10px}
+  .tag__brand{font-size:1rem}.tag__big{font-size:1.15rem;margin:2px 0 4px}
+  .tag__row{font-size:.66rem;padding:3px 0;gap:4px}
+  .tag__made{font-size:.68rem;padding:2px 6px;margin-top:4px}
+  .tag__syms{gap:2px;margin-top:6px}.sym--mini{width:18px;height:18px}
+  .stretch{padding:8px 8px 10px}
+  .stretch h3{font-size:.8rem;line-height:1.4}
+  .stretch p{font-size:.68rem;line-height:1.5}
+  .features{grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .feature{padding:6px 8px 10px}
+  .scene{max-width:84px}
+  .feature h3{font-size:.82rem}
+  .feature p{font-size:.66rem;line-height:1.5}
+  /* care */
+  .symbols{grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .symbol{padding:8px;gap:8px;border-radius:14px;align-items:center}
+  .symbol .sym{flex-basis:38px;height:38px;padding:3px;border-radius:10px}
+  .symbol h3{font-size:.76rem;line-height:1.35}
+  .symbol p{font-size:.64rem;line-height:1.45}
+  .tips{margin-top:8px;padding:10px 12px}
+  .tips h3{font-size:.88rem;margin-bottom:4px}
+  .tips ul{gap:3px}
+  .tips li{font-size:.7rem;line-height:1.5;padding-inline-start:14px}
+  .tips li::before{width:7px;height:7px}
+  /* contact + footer */
+  .contact{padding-bottom:40px}
+  .contact__lulu,.contact__bow{width:110px}
+  .social{gap:8px}
+  .social a{font-size:.85rem}
+  .footer__grid{padding:26px 0 14px;gap:14px;grid-template-columns:1fr 1fr}
+  .footer__grid > :first-child{grid-column:1 / -1}
+  .footer__word{font-size:2rem}.footer__script{font-size:1.1rem;margin:0 0 4px}
+  .footer__about{font-size:.78rem;margin-bottom:8px}
+  .footer__col h3{font-size:.82rem;margin-bottom:6px;padding-bottom:4px}
+  .footer__col > a,.footer__social a{font-size:.78rem;padding:2px 0;min-height:30px}
+  .footer__social .ic{width:28px;height:28px}
+  .footer__base{font-size:.72rem;padding-top:10px}
+}
+@media (max-width:760px){
+  .fit__stage{height:122px}
+  .fit__lu{width:100px}
+}
