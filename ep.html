@@ -109,12 +109,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="/episodes.js"></script>
 <script src="/scenes.js"></script>
 <script src="/cartoon.js"></script>
+<script src="/lookup.js"></script>
 <script>
-(() => {
+(async () => {
   const ar = x => String(x).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-  const raw = (location.pathname.split("/e/")[1] || new URLSearchParams(location.search).get("n") || "1").replace(/\/$/, "");
-  const N = Math.min(Math.max(1, parseInt(raw, 10) || 1), EP_DATA.eps.length), D = EP_DATA.eps[N - 1];
   const $ = id => document.getElementById(id);
+  const raw = (location.pathname.split("/e/")[1] || "").replace(/\/$/, "");
+  const hit = (await loneraLookup("e", raw)) || (await loneraLookup("k", raw));
+  if (!hit || !EP_DATA.eps[hit.n - 1]) {
+    document.title = "عالم اللونيز";
+    $("cv-s").textContent = "الحلقة دي مقفولة 🔒";
+    $("cv-t").textContent = "بتتفتح بالباركود";
+    $("cv-n").textContent = "صوّر الباركود اللي على الكارت جوه البوكس أو على القطعة.";
+    $("go").outerHTML = '<a class="play" href="/kids" style="color:#fff;text-decoration:none">اطلب بوكس الشهر</a>';
+    document.querySelector(".cover .hint").remove();
+    return;
+  }
+  const N = hit.n, D = EP_DATA.eps[N - 1];
   document.title = `حلقة ${ar(N)}: ${D.t} | عالم اللونيز`;
   $("cv-s").textContent = `الموسم ${ar(D.s)}: ${EP_DATA.seasons[D.s - 1]}`;
   $("cv-t").textContent = D.t; $("cv-n").textContent = `حلقة ${ar(N)}`;
