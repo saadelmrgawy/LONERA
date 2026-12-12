@@ -802,3 +802,20 @@ body:not(.opened) .pre.quick *{animation:none!important}
   #why .tag__row{padding:3px 2px}
   #why .tag__syms{margin-top:5px}
 }
+
+/* ===== Phone: contact + footer joined neatly ===== */
+@media (max-width:760px){
+  .contact,#contact{padding-bottom:18px}
+  #social{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:340px;margin:12px auto 0}
+  #social .soc{min-height:0;height:40px;padding:0 12px;justify-content:center;font-size:.85rem;border-width:1.5px;gap:6px}
+  #social .soc svg{width:17px;height:17px}
+  .peek{height:62px;align-items:start;display:grid;grid-template-columns:60px 60px 1fr 60px 60px;gap:0 14px;padding:0 22px;margin-top:0}
+  .peek span:nth-child(3){grid-column:4}.peek span:nth-child(4){grid-column:5}
+  .peek span{width:60px}
+  .footer__ribbon{height:18px}
+  .footer__bow{width:62px}
+  .footer__grid{padding:30px 0 22px;gap:18px}
+  .footer__word{font-size:2.2rem}
+  .footer__script{font-size:1.1rem;margin:0 0 6px}
+  .footer__about{font-size:.8rem;margin:0 auto 10px}
+}
