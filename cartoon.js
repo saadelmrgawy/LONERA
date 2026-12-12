@@ -1,4 +1,4 @@
-/* Bonnie's world · the cartoon player.
+/* The Lunies world · the cartoon player.
    Turns one episode (EP_DATA) into a short film: a moving season set with parallax and weather,
    rigged friends who walk, hop, blink and talk, a narrator, music and sound effects.
    Needs lunies.js, bonnie.js, episodes.js, scenes.js loaded first.
@@ -432,7 +432,7 @@ const CARTOON = (() => {
       for (let i = 0; i < 6; i++) { const a = ST.actors[order[i]]; Wk(a, cx + (i - 2.5) * gap, 900).catch(() => {}); SFX.pop(); await Wt(260); }
       await Wt(900);
       for (const f of order) { ST.actors[f].face = 1; }
-      await Ln("narrator", `عالم بوني… حلقة ${ar(n)}: ${d.t}`, tok, `e${n}/l00`);
+      await Ln("narrator", `عالم اللونيز… حلقة ${ar(n)}: ${d.t}`, tok, `e${n}/l00`);
       UI.title.classList.remove("on");
       for (const f of order) { jump(ST.actors[f]); await Ln(f, HELLO[f], tok, null); }
       for (let i = 0; i < 6; i++) { jump(ST.actors[order[i]]); await Wt(140); }
@@ -503,7 +503,7 @@ const CARTOON = (() => {
       ST.fx.burst(); SFX.tada();
       for (let k = 0; k < 4; k++) for (let i = 0; i < 6; i++) { jump(ST.actors[FR[(k % 2 ? 5 - i : i)]]); await Wt(150); }
       await Ln("bonnie", "مع السلامة يا صحابنا!", tok, `e${n}/bye`);
-      await Ln("narrator", "متنساش تلم صحاب بوني… ستيكر مع كل أوردر!", tok, `e${n}/loyal`);
+      await Ln("narrator", "متنساش تلم اللونيز… ستيكر مع كل أوردر!", tok, `e${n}/loyal`);
       UI.end.classList.add("on");
       return;
     }

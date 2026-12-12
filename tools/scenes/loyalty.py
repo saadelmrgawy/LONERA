@@ -47,7 +47,7 @@ function cardFront(){{
     <rect width="1000" height="1500" fill="#fdf6fb"/>
     <path d="M0 0 H1000 V250 C820 300 640 230 500 260 C340 294 160 240 0 270Z" fill="#2b2a6b"/>
     ${{[[80,60,14],[920,50,12],[860,180,9],[50,215,8],[600,40,8],[380,70,6]].map(([x,y,r],i)=>twinkle(x,y,r,i%2?"#fff":"#ffd166",.8)).join("")}}
-    <text x="500" y="150" text-anchor="middle" font-family="Lalezar" font-size="100" fill="#fff">لِمّ صحاب بوني</text>
+    <text x="500" y="150" text-anchor="middle" font-family="Lalezar" font-size="100" fill="#fff">لِمّ اللونيز</text>
     <text x="500" y="200" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="36" fill="#d9d6ff">مع كل أوردر هتاخد ستيكر صاحب… لزّقه في مكانه</text>
     ${{spots}}</svg>`;
 }}

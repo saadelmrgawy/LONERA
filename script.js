@@ -55,8 +55,9 @@ function burstAt(el, n=10){
    ========================================================= */
 const cards = $("#cards");
 Object.entries(LINES).forEach(([key, l]) => {
-  const a = document.createElement("button");
-  a.type = "button";
+  const a = document.createElement("article");
+  a.tabIndex = 0;
+  a.setAttribute("role", "group"); a.setAttribute("aria-label", l.ar);
   a.className = `card reveal card--${key}`;
   a.dataset.line = key;
   a.innerHTML = `<div class="card__home" style="--c1:${l.c1};--c2:${l.c2}">
@@ -65,9 +66,11 @@ Object.entries(LINES).forEach(([key, l]) => {
         <svg class="lu-hearts" style="top:4%;right:4%" viewBox="0 0 24 24"><use href="#heart"/></svg>
       </div></div>
     <img src="${l.logo}" alt="Lonéra ${l.name}" loading="lazy">
-    <h3>${l.ar}</h3><p>${l.desc}</p><span class="range">${l.sizes[0]} → ${l.sizes[l.sizes.length-1]}</span>`;
+    <h3>${l.ar}</h3><p>${l.desc}</p><span class="range">${l.sizes[0]} → ${l.sizes[l.sizes.length-1]}</span>
+    ${l.shop ? `<a class="card__cta" href="${l.shop}">${key === "secret" ? "ادخلي السيكريت بوكس" : "تسوّقي الكولكشن"}</a>` : `<span class="card__cta card__cta--soon">قريبًا</span>`}`;
   a.addEventListener("mouseenter", () => hop($(".lu", a)));
-  a.addEventListener("click", () => { hop($(".lu", a)); burstAt($(".lu", a), 8); selectLine(key); setTimeout(() => $(key === "secret" ? "#secret" : "#sizes").scrollIntoView({behavior:"smooth"}), 350); });
+  a.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === a) { e.preventDefault(); a.click(); } });
+  a.addEventListener("click", e => { if (e.target.closest(".card__cta")) return; hop($(".lu", a)); burstAt($(".lu", a), 8); selectLine(key); setTimeout(() => $(key === "secret" ? "#secret" : "#sizes").scrollIntoView({behavior:"smooth"}), 350); });
   cards.appendChild(a);
 });
 lazyLunies(cards);
@@ -487,8 +490,7 @@ $("#footSocial").innerHTML = links.map(({k, href}) => `<a href="${esc(href)}" ta
 const wa = CONFIG.whatsapp && CONFIG.whatsapp.trim();
 if (wa){
   $("#fab").href = wa;
-  $("#secretOrder").href = wa + (wa.includes("?") ? "&" : "?") + "text=" + encodeURIComponent("أهلاً، عاوزة أطلب السيكريت بوكس");
-} else { $("#fab").remove(); $("#secretOrder").remove(); }
+} else { $("#fab").remove(); }
 
 /* Mobile menu */
 const burger = $("#burger"), mmenu = $("#mmenu");

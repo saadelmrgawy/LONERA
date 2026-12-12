@@ -1,4 +1,4 @@
-"""Build the print pack for Bonnie's world episodes.
+"""Build the print pack for the Lunies world episodes (kids collection).
 usage: python3 build_all.py <first> <last> <outdir>
 
 Per episode folder:

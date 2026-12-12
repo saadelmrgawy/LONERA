@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1a4f">
-<title>عالم بوني · الحلقة | Lonéra Kids</title>
-<meta name="description" content="شاهد حلقة من حكاية بوني وصحابه في وادي القطن، كارتون بالصوت.">
+<title>عالم اللونيز · الحلقة | Lonéra Kids</title>
+<meta name="description" content="شاهد حلقة من حكاية اللونيز في وادي القطن، كارتون بالصوت.">
 <meta property="og:image" content="https://lonera-egypt.vercel.app/og-image.jpg">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,8 +83,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="title" aria-live="polite"></div>
 <div id="bub"></div>
 <div id="sub" aria-live="polite"></div>
-<div id="end"><a class="pri" href="/bonnie">اطلب حلقة الشهر</a><button type="button" id="again">شوفها تاني</button></div>
-<a class="home" href="/bonnie">عالم بوني</a>
+<div id="end"><a class="pri" href="/kids">اطلب حلقة الشهر</a><button type="button" id="again">شوفها تاني</button></div>
+<a class="home" href="/kids">عالم اللونيز</a>
 
 <div class="cover" id="cover">
   <img src="/assets/logo-kids-hd-white.png" alt="Lonéra Kids">
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   const raw = (location.pathname.split("/e/")[1] || new URLSearchParams(location.search).get("n") || "1").replace(/\/$/, "");
   const N = Math.min(Math.max(1, parseInt(raw, 10) || 1), EP_DATA.eps.length), D = EP_DATA.eps[N - 1];
   const $ = id => document.getElementById(id);
-  document.title = `حلقة ${ar(N)}: ${D.t} | عالم بوني`;
+  document.title = `حلقة ${ar(N)}: ${D.t} | عالم اللونيز`;
   $("cv-s").textContent = `الموسم ${ar(D.s)}: ${EP_DATA.seasons[D.s - 1]}`;
   $("cv-t").textContent = D.t; $("cv-n").textContent = `حلقة ${ar(N)}`;
   $("cv-p").innerHTML = FR.map(f => `<span>${CARTOON.rig(f, {})}</span>`).join("").replace(/<svg x="0" y="0" width="200" height="232"/g, "<svg");

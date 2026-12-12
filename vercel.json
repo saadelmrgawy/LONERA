@@ -20,5 +20,17 @@
       "source": "/e/:n",
       "destination": "/ep"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/bonnie",
+      "destination": "/kids",
+      "permanent": true
+    },
+    {
+      "source": "/bonnie.html",
+      "destination": "/kids",
+      "permanent": true
+    }
   ]
 }

@@ -96,7 +96,7 @@ main{max-width:520px;margin:-56px auto 0;padding:0 16px 40px;position:relative}
 
   <section class="card">
     <div class="rows">
-      <div><span>الكولكشن</span><b>الأطفال، عالم بوني</b></div>
+      <div><span>الكولكشن</span><b>الأطفال، عالم اللونيز</b></div>
       <div><span>الحلقة</span><b id="ep">—</b></div>
       <div><span>المقاس</span><b id="size" dir="ltr">—</b></div>
       <div><span>الخامة</span><b>قطن سنجل ليكرا، ليكرا ٥٪</b></div>
@@ -108,7 +108,7 @@ main{max-width:520px;margin:-56px auto 0;padding:0 16px 40px;position:relative}
 
   <div class="sub">
     <a id="claim" href="#" target="_blank" rel="noopener">عندك مشكلة؟ كلّمنا</a>
-    <a href="/bonnie">حلقة الشهر</a>
+    <a href="/kids">حلقة الشهر</a>
   </div>
 
   <section class="card terms" style="margin-top:14px">
@@ -194,7 +194,7 @@ main{max-width:520px;margin:-56px auto 0;padding:0 16px 40px;position:relative}
     (navigator.clipboard ? navigator.clipboard.writeText(ref) : Promise.reject()).then(() => e.target.textContent = "اتنسخ ✓", () => e.target.textContent = ref);
   };
   const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
-  const msg = `أهلًا لونيرا، عندي مشكلة في قطعة من عالم بوني\nالرقم المرجعي: ${ref}\nالحلقة: ${n} · ${EP_DATA.eps[n - 1].t}\nالمقاس: ${size}\nالمشكلة: `;
+  const msg = `أهلًا لونيرا، عندي مشكلة في قطعة من كولكشن الأطفال (عالم اللونيز)\nالرقم المرجعي: ${ref}\nالحلقة: ${n} · ${EP_DATA.eps[n - 1].t}\nالمقاس: ${size}\nالمشكلة: `;
   const wa = base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
   document.getElementById("claim").href = wa; document.getElementById("claim2").href = wa;
 })();

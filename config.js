@@ -16,18 +16,19 @@ const CONFIG = {
 
 /* ===== الكولكشنز والمقاسات =====
    fit = المقاس ده يناسب مين (عدّلي الأرقام لو جدول مقاساتكم مختلف) */
+/* shop: the collection's own page where people buy. Leave it "" while a collection is not ready (the card shows «قريبًا»). */
 const LINES = {
-  women:  { name:"Women's Collection", ar:"كولكشن الحريمي", desc:"قصّات بتليق على طلّة الست وبتديها راحة طول اليوم، بمقاسات لحد 3XL.", sizes:["L","XL","2XL","3XL"], logo:"assets/logo-women.webp", c1:"#ffd6e4", c2:"#ff9fc0",
+  women:  { name:"Women's Collection", ar:"كولكشن الحريمي", desc:"قصّات بتليق على طلّة الست وبتديها راحة طول اليوم، بمقاسات لحد 3XL.", sizes:["L","XL","2XL","3XL"], logo:"assets/logo-women.webp", c1:"#ffd6e4", c2:"#ff9fc0", shop:"",
             fit:{ L:"لوزن تقريبي من 65 لـ 75 كيلو", XL:"لوزن تقريبي من 75 لـ 85 كيلو", "2XL":"لوزن تقريبي من 85 لـ 95 كيلو", "3XL":"لوزن تقريبي من 95 لـ 110 كيلو" } },
-  kids:   { name:"Kids Collection", ar:"كولكشن الأطفال", desc:"رسومات أميرات وكولكشنز مختلفة، بقطن ناعم على جلد الصغيرين.", sizes:["5-6Y","7-8Y","9-10Y","11-12Y"], logo:"assets/logo-kids.webp", c1:"#fff4f8", c2:"#ffc7d9",
+  kids:   { name:"Kids Collection", ar:"كولكشن الأطفال", desc:"عالم اللونيز: كل شهر حلقة جديدة، وكل قطعة عليها مشهد من الحكاية، بقطن ناعم على جلد الصغيرين.", sizes:["5-6Y","7-8Y","9-10Y","11-12Y"], logo:"assets/logo-kids.webp", c1:"#fff4f8", c2:"#ffc7d9", shop:"/kids",
             fit:{ "5-6Y":"للأطفال من 5 لـ 6 سنين", "7-8Y":"للأطفال من 7 لـ 8 سنين", "9-10Y":"للأطفال من 9 لـ 10 سنين", "11-12Y":"للأطفال من 11 لـ 12 سنة" } },
-  girls:  { name:"Girls Collection", ar:"كولكشن البنات", desc:"تصميمات تناسب كل الأذواق، من البسيط الهادي للملوّن المبهج.", sizes:["2XS","XS","S","M"], logo:"assets/logo-girls.webp", c1:"#ffe9f0", c2:"#ffb3cd",
+  girls:  { name:"Girls Collection", ar:"كولكشن البنات", desc:"تصميمات تناسب كل الأذواق، من البسيط الهادي للملوّن المبهج.", sizes:["2XS","XS","S","M"], logo:"assets/logo-girls.webp", c1:"#ffe9f0", c2:"#ffb3cd", shop:"",
             fit:{ "2XS":"للبنات من 8 لـ 10 سنين (أول مقاس)", XS:"للبنات من 10 لـ 12 سنة", S:"للبنات من 12 لـ 14 سنة", M:"للبنات من 14 لـ 16 سنة" } },
-  secret: { name:"Secret Collection", ar:"السيكريت بوكس", desc:"للمتجوزين والمقبلين على الجواز: جمل حميمية جريئة بتصميم عصري، وسرّية تامة.", sizes:["S","M","L","XL"], logo:"assets/logo-secret.webp", c1:"#7d0028", c2:"#3a0014",
+  secret: { name:"Secret Collection", ar:"السيكريت بوكس", desc:"للمتجوزين والمقبلين على الجواز: جمل حميمية جريئة بتصميم عصري، وسرّية تامة.", sizes:["S","M","L","XL"], logo:"assets/logo-secret.webp", c1:"#7d0028", c2:"#3a0014", shop:"/secret",
             fit:{ S:"لوزن تقريبي من 50 لـ 58 كيلو", M:"لوزن تقريبي من 58 لـ 66 كيلو", L:"لوزن تقريبي من 66 لـ 75 كيلو", XL:"لوزن تقريبي من 75 لـ 85 كيلو" } }
 };
 
-/* ===== عالم بوني: حلقة الشهر =====
+/* ===== عالم اللونيز (كولكشن الأطفال): حلقة الشهر =====
    current = رقم الحلقة اللي نازلة الشهر ده (غيّريه أول كل شهر)
    soldOut = أرقام الحلقات اللي خلصت، عشان تظهر «خلصت» ومحدش يطلبها
    مثال: current: 3, soldOut: [1] */

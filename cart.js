@@ -1,0 +1,97 @@
+/* Lonéra cart: one small cart per collection page, kept on the phone, sent as one WhatsApp message.
+   Each page calls makeCart({...}) with how to show and write its items.
+   Colours come from CSS variables the page can set: --cart-ink, --cart-bg, --cart-card, --cart-line,
+   --cart-accent, --cart-accent-ink, --cart-head, --cart-head-ink, --cart-muted. */
+function makeCart(o) {
+  const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>';
+  const css = `
+.lc-btn{position:fixed;top:14px;inset-inline-end:14px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--cart-card,#fff);color:var(--cart-ink,#2a1640);border:1px solid var(--cart-line,transparent);border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lc-btn svg{width:22px;height:22px}
+.lc-btn b{min-width:22px;height:22px;border-radius:999px;background:var(--cart-accent,#dc0050);color:var(--cart-accent-ink,#fff);font-size:13px;display:grid;place-items:center;padding:0 6px}
+.lc-btn.bump{animation:lc-bump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lc-bump{40%{transform:scale(1.2)}}
+.lc-drawer{position:fixed;inset:0;z-index:40;display:none;font:inherit}
+.lc-drawer.on{display:block}
+.lc-bg{position:absolute;inset:0;background:rgba(10,5,30,.5)}
+.lc-panel{position:absolute;top:0;bottom:0;right:0;width:min(440px,100%);background:var(--cart-bg,#fdf6fb);color:var(--cart-ink,#2a1640);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.35);animation:lc-in .3s ease-out}
+@keyframes lc-in{from{transform:translateX(100%)}}
+.lc-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--cart-head,#2b2a6b);color:var(--cart-head-ink,#fff)}
+.lc-head h2{font-size:22px;font-weight:800;margin:0}
+.lc-head button{border:0;background:rgba(255,255,255,.18);color:inherit;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.lc-list{flex:1;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
+.lc-item{background:var(--cart-card,#fff);border:2px solid var(--cart-line,#e6dcf0);border-radius:20px;padding:12px 14px}
+.lc-item h4{font-size:16px;font-weight:800;line-height:1.3;margin:0}
+.lc-item .meta{color:var(--cart-muted,#6e5d86);font-size:14px;margin:2px 0 0}
+.lc-item .dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.lc-item .dots span{display:inline-flex;align-items:center;gap:4px;background:var(--cart-bg,#fdf6fb);border-radius:999px;padding:1px 10px 1px 6px;font-size:13px}
+.lc-item .dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
+.lc-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.lc-q{display:flex;align-items:center;gap:10px}
+.lc-q button{width:32px;height:32px;border-radius:50%;border:2px solid var(--cart-line,#e6dcf0);background:var(--cart-card,#fff);color:inherit;font-size:18px;font-weight:800;line-height:1;cursor:pointer}
+.lc-q output{font-size:18px;font-weight:800;min-width:2ch;text-align:center}
+.lc-rm{border:0;background:none;color:#e0577a;font:inherit;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
+.lc-empty{text-align:center;color:var(--cart-muted,#6e5d86);padding:40px 10px}
+.lc-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:var(--cart-card,#fff);border-top:2px solid var(--cart-line,#e6dcf0);display:grid;gap:10px}
+.lc-tot{display:flex;justify-content:space-between;font-weight:800}
+.lc-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#08331a;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none;font-size:16px}
+.lc-wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.lc-wa svg{width:20px;height:20px}
+.lc-toast{position:fixed;left:50%;bottom:170px;translate:-50% 20px;z-index:50;background:var(--cart-head,#2a1640);color:var(--cart-head-ink,#fff);font-weight:700;border-radius:999px;padding:10px 20px;opacity:0;transition:all .3s;pointer-events:none}
+.lc-toast.on{opacity:1;translate:-50% 0}`;
+  document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+  document.body.insertAdjacentHTML("beforeend", `
+<button type="button" class="lc-btn" aria-label="${o.title}">${BAG}${o.title} <b>٠</b></button>
+<div class="lc-drawer" role="dialog" aria-modal="true" aria-label="${o.title}">
+  <div class="lc-bg"></div>
+  <div class="lc-panel">
+    <div class="lc-head"><h2>${o.title}</h2><button type="button" aria-label="اقفل">×</button></div>
+    <div class="lc-list"></div>
+    <div class="lc-foot"><div class="lc-tot"><span>الإجمالي</span><span class="lc-total"></span></div>
+      <a class="lc-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">${WA}${o.sendAll || "اطلب كله على الواتساب"}</a></div>
+  </div>
+</div><div class="lc-toast" role="status"></div>`);
+  const q = s => document.querySelector(s);
+  const btn = q(".lc-btn"), drawer = q(".lc-drawer"), list = q(".lc-list"), wa = q(".lc-wa"), toastEl = q(".lc-toast");
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(o.key) || "[]"); } catch (e) {}
+  const save = () => { try { localStorage.setItem(o.key, JSON.stringify(items)); } catch (e) {} };
+  const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
+  const waLink = msg => base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), 1800); }
+  function render() {
+    const n = items.reduce((a, it) => a + it.q, 0);
+    btn.querySelector("b").textContent = ar(n);
+    q(".lc-total").textContent = o.total(items);
+    list.innerHTML = items.length ? items.map((it, i) => `<div class="lc-item">${o.itemHtml(it)}
+        <div class="lc-row"><div class="lc-q"><button type="button" data-a="m" data-i="${i}" aria-label="أقل">−</button><output>${ar(it.q)}</output><button type="button" data-a="p" data-i="${i}" aria-label="أكتر">+</button></div>
+        <button type="button" class="lc-rm" data-a="r" data-i="${i}">شيل</button></div></div>`).join("")
+      : `<p class="lc-empty">${o.empty || "العربة فاضية."}</p>`;
+    wa.href = waLink(o.hello + "\n" + items.map((it, i) => o.itemText(it, i + 1)).join("\n") + `\nالإجمالي: ${o.total(items)}` + (o.extra ? o.extra() : ""));
+    wa.setAttribute("aria-disabled", !items.length);
+  }
+  list.addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (!b) return;
+    const i = +b.dataset.i, it = items[i];
+    if (b.dataset.a === "p") it.q = Math.min(20, it.q + 1);
+    if (b.dataset.a === "m") it.q = Math.max(1, it.q - 1);
+    if (b.dataset.a === "r") items.splice(i, 1);
+    save(); render(); });
+  const open = on => { drawer.classList.toggle("on", on); if (on) q(".lc-head button").focus(); };
+  btn.onclick = () => open(true);
+  q(".lc-head button").onclick = () => open(false);
+  q(".lc-bg").onclick = () => open(false);
+  addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
+  wa.addEventListener("click", () => { if (!items.length) return; setTimeout(() => { items = []; save(); render(); open(false); toast(o.sent || "اتبعت على الواتساب"); }, 400); });
+  render();
+  return {
+    add(it) {
+      const same = items.find(x => o.same(x, it));
+      if (same) same.q = Math.min(20, same.q + it.q); else items.push(it);
+      save(); render();
+      btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+      toast(o.added || "اتضاف للعربة");
+    },
+    render, open, waLink, toast, get items() { return items; }
+  };
+}

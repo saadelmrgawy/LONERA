@@ -66,7 +66,7 @@ function cardBack(n) {
   <text x="1290" y="230" text-anchor="start" direction="rtl" font-family="Lalezar" font-size="104" fill="${c2}">حلقة ${ar(n)}: ${d.t}</text>
   <path d="M150 290 H1290" stroke="${c1}" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
   ${lines.map((l, i) => `<text x="1290" y="${y0 + i * lh + 120}" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="500" font-size="${fs}" fill="#2a1640">${l}</text>`).join("")}
-  <text x="1290" y="1250" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="700" font-size="46" fill="#6e5d86">لِمّ صحاب بوني: ستيكر مع كل أوردر</text>
+  <text x="1290" y="1250" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="700" font-size="46" fill="#6e5d86">لِمّ اللونيز: ستيكر مع كل أوردر</text>
   <text x="1290" y="1320" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="500" font-size="40" fill="#6e5d86">كمّل الستة وخد باكدج ٤ قطع هدية</text>
   <rect x="1480" y="260" width="520" height="520" rx="56" fill="#fff"/>
   <text x="1740" y="880" text-anchor="middle" font-family="Lalezar" font-size="84" fill="#fff">شوف الحلقة متحركة</text>
