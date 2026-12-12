@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b2a6b">
 <title>كولكشن الأطفال · عالم اللونيز | Lonéra Kids</title>
-<meta name="description" content="كل شهر حلقة جديدة من حكاية اللونيز: باكدج ٤ أو ٦ قطع، كل قطعة عليها مشهد من الحلقة، والطلب على الواتساب.">
+<meta name="description" content="كل شهر ٦ حلقات جديدة من حكاية اللونيز: بوكس ٣ أو ٦ قطع، كل قطعة عليها مشهد من الحلقة، والطلب على الواتساب.">
 <meta property="og:title" content="كولكشن الأطفال · عالم اللونيز">
 <meta property="og:image" content="https://lonera-egypt.vercel.app/og-image.jpg">
 <link rel="icon" href="favicon.ico">
@@ -212,7 +212,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     <a href="/#collections">كل الكولكشنز</a>
   </div>
   <h1>عالم اللونيز</h1>
-  <p>كل باكدج حلقة من حكاية اللونيز في وادي القطن، وكل شهر حلقة جديدة. كل صاحب بلونه، وكل قطعة مشهد من الحكاية.</p>
+  <p>كل شهر ٦ حلقات جديدة من حكاية اللونيز في وادي القطن، وكل بوكس من حلقة فيهم. كل صاحب بلونه، وكل قطعة مشهد من الحكاية.</p>
   <div class="parade" id="parade" aria-hidden="true"></div>
   <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 70 C200 20 360 30 520 60 C700 95 860 30 1040 40 C1220 50 1320 80 1440 60 V110 H0Z" fill="#c9b8ef" opacity=".5"/>
@@ -223,7 +223,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 <main>
   <section class="step" aria-labelledby="h2s">
     <h2 id="h2s"><b>1</b>اختار الحلقة واملا البوكس</h2>
-    <p class="hint">كل شهر حلقة جديدة، وكل قطعة عليها مشهد منها. البوكس جاي فيه صحاب الحلقة: دوس على الشباك تشيل الصاحب، ودوس على صاحب تحطه، وينفع تكرر نفس اللون.</p>
+    <p class="hint">اختار حلقة من حلقات الشهر، وكل قطعة عليها مشهد منها. البوكس جاي فيه صحاب الحلقة: دوس على الشباك تشيل الصاحب، ودوس على صاحب تحطه، وينفع تكرر نفس اللون.</p>
     <div class="eps" id="eps" role="group" aria-label="الحلقات"></div>
     <div class="packs" id="packs" role="group" aria-label="حجم الباكدج">
       <button type="button" data-n="3" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i></span><span><strong>٣ قطع</strong><small>بيفتح ٣ حلقات متحركة 🔓</small></span></button>
@@ -290,24 +290,27 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   const packOf = (ep, n) => n === 6 ? ALL : THREE[(ep - 1) % 2];
 
   const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-  const cfg = (typeof BONNIE !== "undefined" && BONNIE) || { current: 1, soldOut: [] };
-  const CUR = Math.min(Math.max(1, cfg.current | 0), EPS.length);
+  const cfg = (typeof BONNIE !== "undefined" && BONNIE) || { month: 1, soldOut: [] };
+  // 6 episodes a month: month 1 = 1..6, month 2 = 7..12 …
+  const MONTH = Math.max(1, (cfg.month | 0) || Math.ceil((cfg.current | 0 || 1) / 6));
+  const CUR = Math.min(MONTH * 6, EPS.length), FIRST = Math.min((MONTH - 1) * 6 + 1, CUR);
   const SOLD = new Set(cfg.soldOut || []);
   const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
   const $ = id => document.getElementById(id);
-  const firstOpen = (() => { for (let e = CUR; e >= 1; e--) if (!SOLD.has(e)) return e; return null; })();
+  const firstOpen = (() => { for (let e = FIRST; e <= CUR; e++) if (!SOLD.has(e)) return e; for (let e = FIRST - 1; e >= 1; e--) if (!SOLD.has(e)) return e; return null; })();
   const st = { ep: firstOpen, n: 3, size: null, q: 1, gift: false, box: [] };
   $("stars").innerHTML = Array.from({length: 40}, (_, i) =>
     `<i style="top:${(i * 37) % 70}%;left:${(i * 61) % 100}%;opacity:${.3 + (i % 5) / 8}"></i>`).join("");
   $("parade").innerHTML = ALL.map(n => `<span>${friend(n)}</span>`).join("");
   $("row6").innerHTML = ALL.map(n => `<span>${friend(n)}</span>`).join("");
 
-  // 1. released episodes, newest first
+  // 1. this month's six episodes first, then the earlier ones that are still in stock
   const drawEps = () => {
     const list = [];
-    for (let e = CUR; e >= 1; e--) list.push(e);
+    for (let e = FIRST; e <= CUR; e++) list.push(e);
+    for (let e = FIRST - 1; e >= 1; e--) if (!SOLD.has(e)) list.push(e);
     $("eps").innerHTML = list.map(e => {
-      const out = SOLD.has(e), tag = out ? "خلصت" : e === CUR ? "جديد" : "";
+      const out = SOLD.has(e), tag = out ? "خلصت" : e >= FIRST ? "جديد" : "";
       return `<button type="button" data-n="${e}" aria-pressed="${st.ep === e}" ${out ? "disabled" : ""}>
         <small>حلقة ${ar(e)}${tag ? `<span class="tag">${tag}</span>` : ""}</small><strong>${EPS[e - 1]}</strong></button>`;
     }).join("");
@@ -321,7 +324,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     st.box = packOf(st.ep || 1, st.n).slice(); drawBox(); upd(); });
   const art = (ep, f) => (typeof EPISODES !== "undefined" && EPISODES[ep] && EPISODES[ep][f]) ? EPISODES[ep][f].svg : friend(f);
   function drawBox(){
-    if (!st.ep) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>كل الحلقات خلصت… استنّى حلقة الشهر الجاي</li>"; return; }
+    if (!st.ep) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>كل الحلقات خلصت… استنّى حلقات الشهر الجاي</li>"; return; }
     $("wins").className = "wins";
     $("wins").innerHTML = Array.from({length: st.n}, (_, i) => {
       const f = st.box[i];
