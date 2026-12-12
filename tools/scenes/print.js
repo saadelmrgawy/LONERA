@@ -52,26 +52,37 @@ function wrapText(t, max) {
   return lines;
 }
 
-/* back: the story, the QR to the animated episode (left blank here, the builder stamps it), and the loyalty line */
+/* back = the one card in the box: the story, the six sticker spots of «لِمّ اللونيز», and the QR to the animated episode.
+   The QR square is left white here (x 90, y 990, size 400); the builder stamps the code into it. */
+const QR_BOX = { x: 90, y: 990, s: 400 };
 function cardBack(n) {
   const d = EP_DATA.eps[n - 1], [c1, c2] = SEASON_BG[d.s];
-  const lines = wrapText(d.c, 34);
-  const fs = lines.length > 6 ? 58 : 66, lh = fs * 1.62;
+  const lines = wrapText(d.c, 27);
+  const fs = lines.length > 8 ? 50 : lines.length > 6 ? 56 : 62, lh = fs * 1.6;
   const ar = x => String(x).replace(/\d/g, k => "٠١٢٣٤٥٦٧٨٩"[k]);
-  const y0 = 560 - (lines.length - 1) * lh / 2;
+  const y0 = 330 + Math.max(0, (900 - lines.length * lh) / 2);
+  const cx = [840, 540, 240], cy = [382, 726];
+  const spots = FR.map((f, i) => {
+    const x = cx[i % 3], y = cy[Math.floor(i / 3)], ring = FRIENDS[f].hex === "#fafaf8" ? "#ffbfd4" : FRIENDS[f].hex;
+    const ghost = pose(f, { at: [x - 92, y - 112, 184] }).replace("<svg ", '<svg opacity=".17" style="filter:grayscale(1)" ');
+    return `<circle cx="${x}" cy="${y}" r="140" fill="${TINT[f]}"/><circle cx="${x}" cy="${y}" r="140" fill="none" stroke="${ring}" stroke-width="7" stroke-dasharray="2 20" stroke-linecap="round"/>${ghost}
+      <text x="${x}" y="${y + 180}" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="38" fill="#2a1640">${FRIENDS[f].ar}</text>`;
+  }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 1480" width="2100" height="1480">
   <defs>${BOW_DEFS}<linearGradient id="bb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs>
   <rect width="2100" height="1480" fill="url(#bb)"/>
-  <rect x="70" y="70" width="1300" height="1340" rx="70" fill="#fffaf5"/>
-  <text x="1290" y="230" text-anchor="start" direction="rtl" font-family="Lalezar" font-size="104" fill="${c2}">حلقة ${ar(n)}: ${d.t}</text>
-  <path d="M150 290 H1290" stroke="${c1}" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
-  ${lines.map((l, i) => `<text x="1290" y="${y0 + i * lh + 120}" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="500" font-size="${fs}" fill="#2a1640">${l}</text>`).join("")}
-  <text x="1290" y="1250" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="700" font-size="46" fill="#6e5d86">لِمّ اللونيز: ستيكر مع كل أوردر</text>
-  <text x="1290" y="1320" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="500" font-size="40" fill="#6e5d86">كمّل الستة وخد باكدج ٤ قطع هدية</text>
-  <rect x="1480" y="260" width="520" height="520" rx="56" fill="#fff"/>
-  <text x="1740" y="880" text-anchor="middle" font-family="Lalezar" font-size="84" fill="#fff">شوف الحلقة متحركة</text>
-  <text x="1740" y="970" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="48" fill="#fff" opacity=".9">صوّر الكود بالموبايل</text>
-  <image href="${LOGO.white}" x="1500" y="1130" width="480" height="198" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="1060" y="70" width="970" height="1340" rx="60" fill="#fffaf5"/>
+  <text x="1960" y="215" text-anchor="start" direction="rtl" font-family="Lalezar" font-size="92" fill="${c2}">حلقة ${ar(n)}: ${d.t}</text>
+  <path d="M1130 270 H1960" stroke="${c1}" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+  ${lines.map((l, i) => `<text x="1960" y="${y0 + i * lh}" text-anchor="start" direction="rtl" font-family="Marhey" font-weight="500" font-size="${fs}" fill="#2a1640">${l}</text>`).join("")}
+  <rect x="70" y="70" width="940" height="870" rx="60" fill="#fffaf5"/>
+  <text x="540" y="158" text-anchor="middle" font-family="Lalezar" font-size="80" fill="${c2}">لِمّ اللونيز</text>
+  <text x="540" y="212" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="34" fill="#6e5d86">ستيكر مع كل أوردر… كمّل الستة وخد باكدج ٣ قطع هدية</text>
+  ${spots}
+  <rect x="${QR_BOX.x}" y="${QR_BOX.y}" width="${QR_BOX.s}" height="${QR_BOX.s}" rx="44" fill="#fff"/>
+  <text x="760" y="1090" text-anchor="middle" font-family="Lalezar" font-size="70" fill="#fff">شوف الحلقة متحركة</text>
+  <text x="760" y="1160" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="40" fill="#fff" opacity=".9">صوّر الكود بالموبايل</text>
+  <image href="${LOGO.white}" x="560" y="1215" width="400" height="165" preserveAspectRatio="xMidYMid meet"/>
 </svg>`;
 }
 

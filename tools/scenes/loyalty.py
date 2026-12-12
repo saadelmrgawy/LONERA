@@ -59,7 +59,7 @@ function cardBack(){{
     <text x="500" y="270" text-anchor="middle" font-family="Lalezar" font-size="96" fill="#ffd166">كمّلت الستة؟</text>
     <g font-family="Marhey" font-weight="500" font-size="44" fill="#fff" text-anchor="middle">
       <text x="500" y="410">صوّر الكارت وابعته لنا على الواتساب</text>
-      <text x="500" y="485">وخد <tspan font-weight="700" fill="#ffd166">باكدج ٤ قطع هدية</tspan></text>
+      <text x="500" y="485">وخد <tspan font-weight="700" fill="#ffd166">باكدج ٣ قطع هدية</tspan></text>
       <text x="500" y="560">من حلقة الشهر، بالمقاس اللي تحبه</text></g>
     <g transform="translate(500 760)"><rect x="-330" y="-56" width="660" height="112" rx="56" fill="#fff"/>
       <text x="290" y="16" font-family="Marhey" font-weight="700" font-size="42" fill="#2a1640">اسم البطل:</text>

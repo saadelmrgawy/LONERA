@@ -74,8 +74,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .box::before{content:"";position:absolute;inset:0 0 auto 0;height:40px;border-radius:26px 26px 10px 10px;background:linear-gradient(#ffd0e0,#f9b3cb);box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)}
 .box__ribbon{position:absolute;top:0;bottom:0;left:50%;width:26px;translate:-50% 0;background:linear-gradient(90deg,#fff 0,#ffe3ec 50%,#fff 100%);opacity:.7;pointer-events:none}
 .box__name{position:absolute;top:7px;left:50%;translate:-50% 0;white-space:nowrap;background:#fff;padding:0 14px;border-radius:999px;font-weight:800;color:#8a1240;font-size:15px;z-index:1}
-.wins{position:relative;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.wins.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wins{position:relative;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .win{aspect-ratio:1;border-radius:18px;background:#fffafd;border:3px solid #fff;box-shadow:inset 0 3px 8px rgba(120,20,70,.18);display:grid;place-items:center;padding:4%;overflow:hidden}
 .win svg{width:100%;height:auto;overflow:visible;animation:pop .45s var(--ease) backwards}
 .win:nth-child(2) svg{animation-delay:.06s}.win:nth-child(3) svg{animation-delay:.12s}.win:nth-child(4) svg{animation-delay:.18s}.win:nth-child(5) svg{animation-delay:.24s}.win:nth-child(6) svg{animation-delay:.3s}
@@ -192,7 +191,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     <h2 id="h2s"><b>2</b>كام قطعة؟</h2>
     <p class="hint">البوكس جاي فيه صحاب الحلقة، وتقدر تغيّرهم: دوس على أي شباك تشيل الصاحب اللي فيه، ودوس على أي صاحب تحطه. وينفع تكرر نفس اللون.</p>
     <div class="packs" id="packs" role="group" aria-label="حجم الباكدج">
-      <button type="button" data-n="4" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(2,13px)"><i></i><i></i><i></i><i></i></span><span><strong>٤ قطع</strong><small>بوكس بـ ٤ شبابيك</small></span></button>
+      <button type="button" data-n="3" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i></span><span><strong>٣ قطع</strong><small>بوكس بـ ٣ شبابيك</small></span></button>
       <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>بوكس بـ ٦ شبابيك</small></span></button>
     </div>
     <div class="build" style="margin-top:20px">
@@ -225,7 +224,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     <h2 id="h4s"><b>4</b>لِمّ اللونيز</h2>
     <div class="loyal">
       <div class="row6" id="row6" aria-hidden="true"></div>
-      <p>مع كل أوردر بتاخد ستيكر صاحب تلزّقه في الكارت. <b>كمّل الستة وخد باكدج ٤ قطع هدية.</b></p>
+      <p>مع كل أوردر بتاخد ستيكر صاحب تلزّقه في الكارت. <b>كمّل الستة وخد باكدج ٣ قطع هدية.</b></p>
     </div>
     <label class="check"><input type="checkbox" id="gift"> معايا كارت كامل وعايز هديتي مع الأوردر</label>
   </section>
@@ -253,10 +252,10 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 (() => {
   const EPS = EP_DATA.eps.map(e => e.t);
   const TALES = Object.fromEntries(EP_DATA.eps.map((e, i) => [i + 1, e.c]));
-  // who rides in the 4-piece box: rotates so every colour sells evenly over 3 episodes
-  const FOUR = [["bonnie","pingo","fulla","tota"], ["fulla","tota","baskota","dido"], ["bonnie","pingo","baskota","dido"]];
+  // who rides in the 3-piece box by default: two sets that take turns, so every colour sells evenly over 2 episodes
+  const THREE = [["bonnie","fulla","baskota"], ["pingo","tota","dido"]];
   const ALL = ["bonnie","pingo","fulla","tota","baskota","dido"];
-  const packOf = (ep, n) => n === 6 ? ALL : FOUR[(ep - 1) % 3];
+  const packOf = (ep, n) => n === 6 ? ALL : THREE[(ep - 1) % 2];
 
   const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
   const cfg = (typeof BONNIE !== "undefined" && BONNIE) || { current: 1, soldOut: [] };
@@ -265,7 +264,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
   const $ = id => document.getElementById(id);
   const firstOpen = (() => { for (let e = CUR; e >= 1; e--) if (!SOLD.has(e)) return e; return null; })();
-  const st = { ep: firstOpen, n: 4, size: null, q: 1, gift: false, box: [] };
+  const st = { ep: firstOpen, n: 3, size: null, q: 1, gift: false, box: [] };
   $("stars").innerHTML = Array.from({length: 40}, (_, i) =>
     `<i style="top:${(i * 37) % 70}%;left:${(i * 61) % 100}%;opacity:${.3 + (i % 5) / 8}"></i>`).join("");
   $("parade").innerHTML = ALL.map(n => `<span>${friend(n)}</span>`).join("");
@@ -291,7 +290,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   const art = (ep, f) => (typeof EPISODES !== "undefined" && EPISODES[ep] && EPISODES[ep][f]) ? EPISODES[ep][f].svg : friend(f);
   function drawBox(){
     if (!st.ep) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>كل الحلقات خلصت… استنّى حلقة الشهر الجاي</li>"; return; }
-    $("wins").className = "wins" + (st.n === 6 ? " six" : "");
+    $("wins").className = "wins";
     $("wins").innerHTML = Array.from({length: st.n}, (_, i) => {
       const f = st.box[i];
       if (!f) return `<div class="win empty${i === st.box.length ? " next" : ""}"></div>`;

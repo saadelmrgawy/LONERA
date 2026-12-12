@@ -6,7 +6,7 @@ Per episode folder:
   2 Back prints    6 transparent PNGs, 1650x260 (14x2.2 cm), the phrase along the waistband
   3 Episode card   front + back, A5 landscape 2480x1748 (21x14.8 cm, 300 dpi), QR on the back opens the animated episode
   4 Size labels    4 labels (5-6Y .. 11-12Y), QR opens this episode's warranty page
-  5 Stickers       6 round stickers 3 cm (709 px, 600 dpi) + one sheet
+  5 Stickers       6 round stickers 2.6 cm (614 px, 600 dpi) + one sheet
   Preview.jpg      every print on its fabric colour
 """
 import asyncio, sys, os, re, json, base64, io, pathlib
@@ -107,7 +107,7 @@ async def main():
             await pg.evaluate("Promise.all([document.fonts.load('700 40px Marhey'),document.fonts.load('500 40px Marhey'),document.fonts.load('40px Lalezar')])")
             await pg.evaluate("([a,b]) => { LOGO.pink = a; LOGO.white = b; }", [pink, white])
             return pg, errs
-        P12, e1 = await page(1.2); PST, e2 = await page(709 / 300); PCD, e3 = await page(2480 / 2100)
+        P12, e1 = await page(1.2); PST, e2 = await page(614 / 300); PCD, e3 = await page(2480 / 2100)
         async def shot(pg, js, path, transparent=True, n=None, f=None):
             await pg.evaluate(f"([n,f]) => document.getElementById('x').innerHTML = {js}", [n, f])
             await pg.locator("#x").screenshot(path=str(path), omit_background=transparent)
@@ -128,9 +128,9 @@ async def main():
                 im = Image.open(pth).convert("RGB")
                 if side == "Back":
                     url = f"{DOMAIN}/e/{n}"; s = 2480 / 2100
-                    box = int(520 * s); x0, y0 = int(1480 * s), int(260 * s)
+                    box = int(400 * s); x0, y0 = int(90 * s), int(990 * s)
                     from qrgen import build
-                    nm_ = len(build(url, "Q")[0]); mod = (box - int(60 * s)) // (nm_ + 4)
+                    nm_ = len(build(url, "Q")[0]); mod = (box - int(40 * s)) // (nm_ + 4)
                     qr = qr_render(url, mod, (42, 22, 64, 255), style="liquid", eye="square", center="heart", ecl="Q", q=2)
                     im.paste(qr, (x0 + (box - qr.width) // 2, y0 + (box - qr.height) // 2), qr)
                     ok, got = check_qr(im.crop((x0, y0, x0 + box, y0 + box)), url)
@@ -145,8 +145,8 @@ async def main():
                 report.append((n, f"label {size}", ok, url))
             # sticker sheet and preview
             st = [Image.open(dirs["5 Stickers"] / f"Sticker {NAME_EN[f]}.png") for f in FR]
-            sheet = Image.new("RGBA", (6 * 709 + 7 * 60, 709 + 120), (255, 255, 255, 255))
-            for i, s_ in enumerate(st): sheet.alpha_composite(s_, (60 + i * 769, 60))
+            sheet = Image.new("RGBA", (6 * 614 + 7 * 60, 614 + 120), (255, 255, 255, 255))
+            for i, s_ in enumerate(st): sheet.alpha_composite(s_, (60 + i * 674, 60))
             sheet.convert("RGB").save(dirs["5 Stickers"] / "Stickers sheet.jpg", quality=92, dpi=(600, 600))
             prev = Image.new("RGB", (3 * 420 + 4 * 20, 2 * 520 + 3 * 20), "#eeeeee")
             for i, f in enumerate(FR):
