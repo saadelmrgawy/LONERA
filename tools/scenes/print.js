@@ -55,7 +55,7 @@ function wrapText(t, max) {
 /* back = the one card in the box: the story, the six sticker spots of «لِمّ اللونيز», and the QR to the animated episode.
    The QR square is left white here (x 90, y 990, size 400); the builder stamps the code into it. */
 const QR_BOX = { x: 90, y: 990, s: 400 };
-function cardBack(n) {
+function cardBack(n, k) {
   const d = EP_DATA.eps[n - 1], [c1, c2] = SEASON_BG[d.s];
   const lines = wrapText(d.c, 27);
   const fs = lines.length > 8 ? 50 : lines.length > 6 ? 56 : 62, lh = fs * 1.6;
@@ -80,7 +80,7 @@ function cardBack(n) {
   <text x="540" y="212" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="34" fill="#6e5d86">ستيكر مع كل أوردر… كمّل الستة وخد باكدج ٣ قطع هدية</text>
   ${spots}
   <rect x="${QR_BOX.x}" y="${QR_BOX.y}" width="${QR_BOX.s}" height="${QR_BOX.s}" rx="44" fill="#fff"/>
-  <text x="760" y="1090" text-anchor="middle" font-family="Lalezar" font-size="70" fill="#fff">شوف الحلقة متحركة</text>
+  <text x="760" y="1090" text-anchor="middle" font-family="Lalezar" font-size="70" fill="#fff">${k ? `افتح ${"٠١٢٣٤٥٦٧٨٩".split("").reduce((t, d, i) => t.split(String(i)).join(d), String(k))} حلقات متحركة` : "شوف الحلقة متحركة"}</text>
   <text x="760" y="1160" text-anchor="middle" font-family="Marhey" font-weight="500" font-size="40" fill="#fff" opacity=".9">صوّر الكود بالموبايل</text>
   <image href="${LOGO.white}" x="560" y="1215" width="400" height="165" preserveAspectRatio="xMidYMid meet"/>
 </svg>`;

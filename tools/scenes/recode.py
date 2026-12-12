@@ -1,9 +1,11 @@
 """Stamp the random codes into the print pack: card backs (episode QR) and all size labels (warranty QR), normal and white ink.
-usage: python3 recode.py <first> <last> <pack dir>   — codes come from /home/claude/lonera-private/codes.json (kept out of the repo)"""
+usage: python3 recode.py <first> <last> <pack dir> [--cards-only]   — codes come from /home/claude/lonera-private/codes.json (kept out of the repo)"""
 import asyncio, sys, glob, json, pathlib, re
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 F0, F1, PACK = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+CARDS_ONLY = "--cards-only" in sys.argv
+BOX_SIZES = [3, 6]   # add 9 and 12 here when those boxes start
 CODES = json.load(open("/home/claude/lonera-private/codes.json"))
 HERE = pathlib.Path(__file__).parent
 src = open(HERE / "build_all.py").read().split("async def main():")[0]
@@ -30,17 +32,21 @@ async def run():
         await pg.evaluate("([a,b]) => { LOGO.pink = a; LOGO.white = b; }", [pink, white])
         for n in range(F0, F1 + 1):
             ep = glob.glob(f"{PACK}/Episode {n:03d} -*")[0]
-            # card back
-            await pg.evaluate("n => document.getElementById('x').innerHTML = cardBack(n)", n)
-            await pg.locator("#x").screenshot(path="/tmp/_rb.png")
-            im = Image.open("/tmp/_rb.png").convert("RGB")
-            url = f"{DOMAIN}/e/{CODES['ep'][str(n)]}"; s_ = 2480 / 2100; box = int(400 * s_); x0, y0 = int(90 * s_), int(990 * s_)
-            nm_ = len(build(url, "Q")[0]); mod = (box - int(40 * s_)) // (nm_ + 4)
-            qr = qr_render(url, mod, (42, 22, 64, 255), style="liquid", eye="square", center="heart", ecl="Q", q=2)
-            im.paste(qr, (x0 + (box - qr.width) // 2, y0 + (box - qr.height) // 2), qr)
-            crop = im.crop((x0, y0, x0 + box, y0 + box))
-            if not (check_qr(crop, url)[0] or wechat_ok(crop, url)): bad.append((n, "card"))
-            im.save(f"{ep}/3 Episode card/Card Back.jpg", quality=93, dpi=(300, 300))
+            # card backs: one per box size; its code opens this episode and the ones before it
+            old = pathlib.Path(f"{ep}/3 Episode card/Card Back.jpg")
+            if old.exists(): old.unlink()
+            for k in BOX_SIZES:
+                await pg.evaluate("([n,k]) => document.getElementById('x').innerHTML = cardBack(n, k)", [n, k])
+                await pg.locator("#x").screenshot(path="/tmp/_rb.png")
+                im = Image.open("/tmp/_rb.png").convert("RGB")
+                url = f"{DOMAIN}/e/{CODES['card'][f'{n}-{k}']}"; s_ = 2480 / 2100; box = int(400 * s_); x0, y0 = int(90 * s_), int(990 * s_)
+                nm_ = len(build(url, "Q")[0]); mod = (box - int(40 * s_)) // (nm_ + 4)
+                qr = qr_render(url, mod, (42, 22, 64, 255), style="liquid", eye="square", center="heart", ecl="Q", q=2)
+                im.paste(qr, (x0 + (box - qr.width) // 2, y0 + (box - qr.height) // 2), qr)
+                crop = im.crop((x0, y0, x0 + box, y0 + box))
+                if not (check_qr(crop, url)[0] or wechat_ok(crop, url)): bad.append((n, "card", k))
+                im.save(f"{ep}/3 Episode card/Card Back - {k} pieces box.jpg", quality=93, dpi=(300, 300))
+            if CARDS_ONLY: continue
             # labels
             for i, (size, code) in enumerate(SIZES):
                 pth = f"{ep}/4 Size labels/Label {size}.png"

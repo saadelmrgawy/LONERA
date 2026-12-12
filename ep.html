@@ -57,6 +57,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .play svg{width:20px;height:20px;margin-inline-start:-3px}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .cover .hint{font-size:14px;opacity:.8}
+.cover .eps-t{font-size:14px;font-weight:700;color:#ffd166;margin-top:4px}
+.cover .eps{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:2px 4px 6px;scrollbar-width:none}
+.cover .eps a{flex:none;display:grid;gap:1px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:800;font-size:13px;border:1.5px solid rgba(255,255,255,.2)}
+.cover .eps a small{font-weight:500;font-size:11px;opacity:.8;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover .eps a[aria-current]{background:#ffd166;color:#2a1640;border-color:#ffd166}
 .cover .parade{display:flex;gap:6px;margin-top:6px}
 .cover .parade span{width:min(13vw,86px);animation:hop 1.4s ease-in-out infinite}
 .cover .parade span:nth-child(2n){animation-delay:-.7s}
@@ -125,7 +130,15 @@ button{font:inherit;color:inherit;cursor:pointer}
     document.querySelector(".cover .hint").remove();
     return;
   }
-  const N = hit.n, D = EP_DATA.eps[N - 1];
+  // a box card opens its episode and the ones before it (3, 6, 9 or 12); a size label opens its own episode
+  const OPEN = Array.from({length: hit.k || 1}, (_, i) => hit.n - i).filter(m => m >= 1);
+  const want = parseInt(new URLSearchParams(location.search).get("n"), 10);
+  const N = OPEN.includes(want) ? want : hit.n, D = EP_DATA.eps[N - 1];
+  if (OPEN.length > 1) {
+    $("cv-p").insertAdjacentHTML("afterend", `<p class="eps-t">البوكس بتاعك فاتحلك ${ar(OPEN.length)} حلقات 🔓</p><nav class="eps" aria-label="حلقاتك">${OPEN.map(m =>
+      `<a href="?n=${m}"${m === N ? ' aria-current="true"' : ""}>حلقة ${ar(m)}<small>${EP_DATA.eps[m - 1].t}</small></a>`).join("")}</nav>`);
+    const cur = document.querySelector('.eps [aria-current]'); if (cur) cur.scrollIntoView({inline: "center", block: "nearest"});
+  }
   document.title = `حلقة ${ar(N)}: ${D.t} | عالم اللونيز`;
   $("cv-s").textContent = `الموسم ${ar(D.s)}: ${EP_DATA.seasons[D.s - 1]}`;
   $("cv-t").textContent = D.t; $("cv-n").textContent = `حلقة ${ar(N)}`;
