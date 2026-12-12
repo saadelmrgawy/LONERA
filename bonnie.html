@@ -31,7 +31,7 @@ a{color:inherit}
 
 /* top: night over the valley */
 .sky{position:relative;background:radial-gradient(120% 90% at 50% 0%,var(--night2),var(--night) 70%);color:#fff;text-align:center;padding:22px 20px 120px;overflow:hidden}
-.sky__bar{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:0 auto 26px;font-size:15px}
+.sky__bar{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:0 auto 26px;font-size:15px;padding-inline-end:150px}
 .sky__bar a{text-decoration:none;opacity:.85}.sky__bar a:hover{opacity:1}
 .sky__logo{font-weight:800;font-size:22px;letter-spacing:.02em;direction:ltr}
 .sky h1{font-size:clamp(38px,8vw,72px);font-weight:800;line-height:1.1}
@@ -78,6 +78,66 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .win svg{width:100%;height:auto;overflow:visible;animation:pop .45s var(--ease) backwards}
 .win:nth-child(2) svg{animation-delay:.06s}.win:nth-child(3) svg{animation-delay:.12s}.win:nth-child(4) svg{animation-delay:.18s}.win:nth-child(5) svg{animation-delay:.24s}.win:nth-child(6) svg{animation-delay:.3s}
 @keyframes pop{from{transform:scale(.3) translateY(30px);opacity:0}}
+.win{position:relative;cursor:pointer;transition:transform .15s}
+.win:hover{transform:scale(1.03)}
+.win .x{position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border-radius:50%;background:rgba(43,42,107,.85);color:#fff;font-size:15px;line-height:24px;text-align:center;opacity:0;transition:opacity .15s}
+.win:hover .x,.win:focus-visible .x{opacity:1}
+.win.empty{background:#fffafd!important;border-style:dashed;border-color:#e9b6cb;cursor:default}
+.win.empty::after{content:"+";font-size:34px;font-weight:800;color:#e9b6cb}
+.win.next{border-color:var(--star);box-shadow:inset 0 3px 8px rgba(120,20,70,.18),0 0 0 3px rgba(255,209,102,.55)}
+.count{text-align:center;margin-top:12px;color:var(--muted);font-weight:700}
+.pick h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.friends{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.friends button{border:2px solid var(--line);background:#fff;border-radius:18px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .2s var(--ease),border-color .2s}
+.friends button:hover{transform:translateY(-3px);border-color:var(--box-d)}
+.friends button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.friends .sw{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;padding:4px;overflow:hidden}
+.friends .sw svg{width:100%;height:auto;overflow:visible}
+.friends strong{font-size:15px;font-weight:800;line-height:1.2}
+.friends small{color:var(--muted);font-size:12px}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tools button{border:2px dashed var(--line);background:none;border-radius:999px;padding:4px 14px;font-size:14px;color:var(--muted)}
+.tools button:hover{border-color:var(--box-d);color:var(--ink)}
+
+/* cart */
+.cartbtn{position:fixed;top:14px;inset-inline-end:14px;z-index:12;display:flex;align-items:center;gap:8px;background:#fff;color:var(--night);border:0;border-radius:999px;padding:8px 16px 8px 12px;font-weight:800;box-shadow:0 8px 24px rgba(20,10,60,.25)}
+.cartbtn svg{width:22px;height:22px}
+.cartbtn b{min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.cartbtn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.2)}}
+.drawer{position:fixed;inset:0;z-index:20;display:none}
+.drawer.on{display:block}
+.drawer__bg{position:absolute;inset:0;background:rgba(20,10,60,.45)}
+.drawer__panel{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(440px,100%);background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.3);animation:slide .3s ease-out}
+@keyframes slide{from{transform:translateX(-100%)}}
+[dir=rtl] .drawer__panel{animation-name:slider}
+@keyframes slider{from{transform:translateX(100%)}}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--night);color:#fff}
+.drawer__head h2{font-size:22px;font-weight:800}
+.drawer__head button{border:0;background:rgba(255,255,255,.18);width:36px;height:36px;border-radius:50%;font-size:20px}
+.drawer__list{flex:1;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
+.item{background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 14px}
+.item h4{font-size:16px;font-weight:800;line-height:1.3}
+.item .meta{color:var(--muted);font-size:14px}
+.item .dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.item .dots span{display:inline-flex;align-items:center;gap:4px;background:var(--paper);border-radius:999px;padding:1px 10px 1px 6px;font-size:13px}
+.item .dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.item .qty{margin:0;gap:10px}
+.item .qty button{width:32px;height:32px;font-size:18px}
+.item .qty output{font-size:18px}
+.item .rm{border:0;background:none;color:#c0395a;font-weight:700;font-size:14px;text-decoration:underline}
+.empty-cart{text-align:center;color:var(--muted);padding:40px 10px}
+.drawer__foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--line);display:grid;gap:10px}
+.drawer__foot .tot{display:flex;justify-content:space-between;font-weight:800}
+.drawer__foot .wa{justify-content:center}
+.acts{display:flex;gap:8px;flex:none}
+.addc{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;background:transparent;color:#fff;font-weight:800;border-radius:999px;padding:9px 18px;font-size:16px}
+.addc:disabled{opacity:.45;cursor:not-allowed}
+.addc svg{width:20px;height:20px;flex:none}
+.addc,.wa{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:170px;translate:-50% 20px;z-index:15;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;translate:-50% 0}
 .inside h3{font-size:20px;font-weight:800;margin-bottom:8px}
 .inside ul{list-style:none;display:grid;gap:8px}
 .inside li{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:14px;padding:6px 12px;line-height:1.35}
@@ -123,6 +183,10 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
 @media (max-width:760px){
   .build{grid-template-columns:1fr}
+  .bar__in{flex-wrap:wrap}
+  .bar p{flex-basis:100%}
+  .acts{width:100%}
+  .acts>*{flex:1;justify-content:center}
   .step .hint{padding-inline-start:0}
   .sizes{grid-template-columns:repeat(2,1fr)}
   .bar p small{display:none}
@@ -156,10 +220,10 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
   <section class="step" aria-labelledby="h2s">
     <h2 id="h2s"><b>2</b>كام قطعة؟</h2>
-    <p class="hint">البوكس فيه شبابيك بتبيّن الصحاب اللي جوّه، ومعاه كارت كبير بيحكي الحلقة.</p>
+    <p class="hint">البوكس جاي فيه صحاب الحلقة، وتقدر تغيّرهم: دوس على أي شباك تشيل الصاحب اللي فيه، ودوس على أي صاحب تحطه. وينفع تكرر نفس اللون.</p>
     <div class="packs" id="packs" role="group" aria-label="حجم الباكدج">
-      <button type="button" data-n="4" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(2,13px)"><i></i><i></i><i></i><i></i></span><span><strong>٤ قطع</strong><small>٤ صحاب من الحلقة</small></span></button>
-      <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>الستة صحاب كلهم</small></span></button>
+      <button type="button" data-n="4" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(2,13px)"><i></i><i></i><i></i><i></i></span><span><strong>٤ قطع</strong><small>بوكس بـ ٤ شبابيك</small></span></button>
+      <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>بوكس بـ ٦ شبابيك</small></span></button>
     </div>
     <div class="build" style="margin-top:20px">
       <div class="box">
@@ -167,11 +231,16 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
         <div class="box__name" id="boxName"></div>
         <div class="wins" id="wins"></div>
       </div>
-      <div class="inside">
-        <h3>اللي في البوكس</h3>
-        <ul id="inside"></ul>
-        <p class="tale" id="tale" hidden></p>
+      <div class="pick">
+        <h3>اختار الصحاب اللي يدخلوا البوكس</h3>
+        <div class="friends" id="friends"></div>
+        <div class="tools"><button type="button" id="reset">رجّع اختيار الحلقة</button><button type="button" id="clear">فضّي البوكس</button></div>
       </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="inside" style="margin-top:14px">
+      <ul id="inside"></ul>
+      <p class="tale" id="tale" hidden></p>
     </div>
   </section>
 
@@ -188,19 +257,33 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
       <div class="row6" id="row6" aria-hidden="true"></div>
       <p>مع كل أوردر بتاخد ستيكر صاحب تلزّقه في الكارت. <b>كمّل الستة وخد باكدج ٤ قطع هدية.</b></p>
     </div>
-    <label class="check"><input type="checkbox" id="gift"> معايا كارت كامل وعايز هديتي مع الأوردر ده</label>
+    <label class="check"><input type="checkbox" id="gift"> معايا كارت كامل وعايز هديتي مع الأوردر</label>
   </section>
 </main>
 
 <div class="bar">
   <div class="bar__in">
     <p id="sum">اختار المقاس<bdi id="sumSize"></bdi><small id="sum2"></small></p>
-    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>
-      اطلب على الواتساب
-    </a>
+    <div class="acts">
+      <button type="button" class="addc" id="add" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>أضف للعربة</button>
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>اطلب دايركت</a>
+    </div>
   </div>
 </div>
+
+<button type="button" class="cartbtn" id="cartBtn" aria-label="العربة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>العربة <b id="cartN">٠</b></button>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartH">
+  <div class="drawer__bg" id="drawerBg"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head"><h2 id="cartH">العربة</h2><button type="button" id="closeCart" aria-label="اقفل">×</button></div>
+    <div class="drawer__list" id="cartList"></div>
+    <div class="drawer__foot">
+      <div class="tot"><span>الإجمالي</span><span id="cartTot"></span></div>
+      <a class="wa" id="waCart" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>اطلب كله على الواتساب</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
 <script src="lunies.js"></script>
@@ -223,7 +306,10 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
   const $ = id => document.getElementById(id);
   const firstOpen = (() => { for (let e = CUR; e >= 1; e--) if (!SOLD.has(e)) return e; return null; })();
-  const st = { ep: firstOpen, n: 4, size: null, q: 1, gift: false };
+  const st = { ep: firstOpen, n: 4, size: null, q: 1, gift: false, box: [] };
+  const cart = (() => { try { return JSON.parse(localStorage.getItem("lonera-kids-cart") || "[]"); } catch (e) { return []; } })();
+  const saveCart = () => { try { localStorage.setItem("lonera-kids-cart", JSON.stringify(cart)); } catch (e) {} };
+  const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("on"), 1800); };
 
   $("stars").innerHTML = Array.from({length: 40}, (_, i) =>
     `<i style="top:${(i * 37) % 70}%;left:${(i * 61) % 100}%;opacity:${.3 + (i % 5) / 8}"></i>`).join("");
@@ -241,22 +327,38 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     }).join("");
   };
   $("eps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return;
-    st.ep = +b.dataset.n; drawEps(); drawBox(); upd(); });
+    st.ep = +b.dataset.n; st.box = packOf(st.ep, st.n).slice(); drawEps(); drawBox(); upd(); });
 
-  // 2. the box shows the actual prints of the chosen episode
+  // 2. the box: starts with the episode's friends, the customer swaps them freely
   $("packs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    st.n = +b.dataset.n; $("packs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBox(); upd(); });
+    st.n = +b.dataset.n; $("packs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    st.box = packOf(st.ep || 1, st.n).slice(); drawBox(); upd(); });
   const art = (ep, f) => (typeof EPISODES !== "undefined" && EPISODES[ep] && EPISODES[ep][f]) ? EPISODES[ep][f].svg : friend(f);
   function drawBox(){
     if (!st.ep) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>كل الحلقات خلصت… استنّى حلقة الشهر الجاي</li>"; return; }
-    const who = packOf(st.ep, st.n);
     $("wins").className = "wins" + (st.n === 6 ? " six" : "");
-    $("wins").innerHTML = who.map(f => `<div class="win" title="${FRIENDS[f].ar}" style="background:${FRIENDS[f].hex}">${art(st.ep, f)}</div>`).join("");
+    $("wins").innerHTML = Array.from({length: st.n}, (_, i) => {
+      const f = st.box[i];
+      if (!f) return `<div class="win empty${i === st.box.length ? " next" : ""}"></div>`;
+      return `<div class="win" role="button" tabindex="0" data-i="${i}" aria-label="شيل ${FRIENDS[f].ar}" style="background:${FRIENDS[f].hex}">${art(st.ep, f)}<span class="x" aria-hidden="true">×</span></div>`;
+    }).join("");
     $("boxName").textContent = `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]}`;
-    $("inside").innerHTML = who.map(f => { const p = EPISODES[st.ep] && EPISODES[st.ep][f];
-      return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar} · ${FRIENDS[f].color}${p ? `<small>ورا: «${p.phrase}»</small>` : ""}</span></li>`; }).join("");
+    const left = st.n - st.box.length;
+    $("count").textContent = left ? `فاضل ${ar(left)} ${left === 1 ? "شباك" : "شبابيك"}، اختار صحاب يدخلوا` : "البوكس كامل. عايز تبدّل؟ دوس على أي شباك تشيله";
+    $("friends").innerHTML = ALL.map(f => { const fr = FRIENDS[f];
+      return `<button type="button" data-f="${f}" ${left ? "" : "disabled"} aria-label="ضيف ${fr.ar}، لون ${fr.color}"><span class="sw" style="background:${fr.hex}">${friend(f)}</span><strong>${fr.ar}</strong><small>${fr.color}</small></button>`; }).join("");
+    const tally = {}; st.box.forEach(f => tally[f] = (tally[f] || 0) + 1);
+    $("inside").innerHTML = Object.entries(tally).map(([f, k]) => { const p = EPISODES[st.ep] && EPISODES[st.ep][f];
+      return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar}، ${FRIENDS[f].color}${k > 1 ? ` × ${ar(k)}` : ""}${p ? `<small>ورا: «${p.phrase}»</small>` : ""}</span></li>`; }).join("");
     const t = TALES[st.ep]; $("tale").hidden = !t; if (t) $("tale").innerHTML = `<b>الكارت:</b> ${t}<a class="watch" href="/e/${st.ep}">▶ شوف الحلقة متحركة</a>`;
   }
+  const removeAt = i => { st.box.splice(i, 1); drawBox(); upd(); };
+  $("wins").addEventListener("click", e => { const w = e.target.closest(".win[data-i]"); if (w) removeAt(+w.dataset.i); });
+  $("wins").addEventListener("keydown", e => { const w = e.target.closest(".win[data-i]"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); removeAt(+w.dataset.i); } });
+  $("friends").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || st.box.length >= st.n) return;
+    st.box.push(b.dataset.f); drawBox(); upd(); });
+  $("reset").onclick = () => { st.box = packOf(st.ep || 1, st.n).slice(); drawBox(); upd(); };
+  $("clear").onclick = () => { st.box = []; drawBox(); upd(); };
 
   // 3. size and quantity
   $("sizes").innerHTML = Object.keys(fit).map(k => `<button type="button" data-v="${k}" aria-pressed="false"><strong>${k}</strong><small>${fit[k].replace("للأطفال ", "")}</small></button>`).join("");
@@ -264,27 +366,72 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     st.size = b.dataset.v; $("sizes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
   $("plus").onclick = () => { st.q = Math.min(20, st.q + 1); upd(); };
   $("minus").onclick = () => { st.q = Math.max(1, st.q - 1); upd(); };
-  $("gift").onchange = e => { st.gift = e.target.checked; upd(); };
+  $("gift").onchange = e => { st.gift = e.target.checked; upd(); drawCart(); };
 
-  // order summary and WhatsApp message
+  // messages
+  const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
+  const waLink = msg => base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
+  const whoLine = box => { const c = {}; box.forEach(f => c[f] = (c[f] || 0) + 1);
+    return Object.entries(c).map(([f, k]) => `${FRIENDS[f].ar} (${FRIENDS[f].color})${k > 1 ? " × " + ar(k) : ""}`).join("، "); };
+  const itemText = (it, i) => `${i ? ar(i) + ") " : ""}حلقة ${ar(it.ep)}: ${EPS[it.ep - 1]}\n   ${ar(it.n)} قطع، مقاس ${it.size}، عدد ${ar(it.q)} ${it.q === 1 ? "بوكس" : "بوكسات"}\n   الصحاب: ${whoLine(it.box)}`;
+  const giftLine = () => st.gift ? `\nمعايا كارت «لمّ صحاب بوني» كامل وعايز الهدية (هبعت صورته)` : "";
+  const current = () => ({ ep: st.ep, n: st.n, size: st.size, q: st.q, box: st.box.slice() });
+
   function upd(){
     $("q").textContent = ar(st.q);
-    const ready = !!(st.ep && st.size);
-    $("sum").firstChild.textContent = st.ep ? `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]} · ${ar(st.n)} قطع` : "مفيش حلقات متاحة دلوقتي";
-    $("sumSize").innerHTML = st.size ? ` · مقاس <bdi dir="ltr">${st.size}</bdi>` : "";
-    $("sum2").textContent = ready ? `${ar(st.q)} ${st.q === 1 ? "بوكس" : "بوكسات"}${st.gift ? " + هدية الكارت" : ""}` : "فاضل: المقاس";
-    const who = st.ep ? packOf(st.ep, st.n).map(f => FRIENDS[f].ar).join("، ") : "";
-    const msg = `أهلًا لونيرا، عايز أطلب باكدج من عالم بوني 🐰\n` +
-      `الحلقة: ${st.ep ? ar(st.ep) + " · " + EPS[st.ep - 1] : "لسه"}\n` +
-      `الباكدج: ${ar(st.n)} قطع (${who})\n` +
-      `المقاس: ${st.size || "لسه"}\n` +
-      `عدد البوكسات: ${ar(st.q)}` +
-      (st.gift ? `\nمعايا كارت «لمّ صحاب بوني» كامل وعايز الهدية (هبعت صورته)` : "");
-    const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
-    $("wa").href = base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
+    const missing = [];
+    if (!st.ep) missing.push("الحلقة");
+    if (st.box.length < st.n) missing.push(`${ar(st.n - st.box.length)} في البوكس`);
+    if (!st.size) missing.push("المقاس");
+    const ready = !missing.length;
+    $("sum").firstChild.textContent = st.ep ? `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]}، ${ar(st.n)} قطع` : "مفيش حلقات متاحة دلوقتي";
+    $("sumSize").innerHTML = st.size ? `، مقاس <bdi dir="ltr">${st.size}</bdi>` : "";
+    $("sum2").textContent = ready ? `${ar(st.q)} ${st.q === 1 ? "بوكس" : "بوكسات"}: ${whoLine(st.box)}` : "فاضل: " + missing.join("، ");
+    $("wa").href = waLink(`أهلًا لونيرا، عايز أطلب من عالم بوني 🐰\n${itemText(current(), 0)}${giftLine()}`);
     $("wa").setAttribute("aria-disabled", !ready);
+    $("add").disabled = !ready;
   }
-  drawEps(); drawBox(); upd();
+
+  // cart
+  function drawCart(){
+    const boxes = cart.reduce((a, it) => a + it.q, 0);
+    $("cartN").textContent = ar(boxes);
+    $("cartTot").textContent = `${ar(boxes)} ${boxes === 1 ? "بوكس" : "بوكسات"}، ${ar(cart.reduce((a, it) => a + it.q * it.n, 0))} قطعة`;
+    $("cartList").innerHTML = cart.length ? cart.map((it, i) => `<div class="item">
+        <h4>حلقة ${ar(it.ep)}: ${EPS[it.ep - 1]}</h4>
+        <p class="meta">${ar(it.n)} قطع، مقاس <bdi dir="ltr">${it.size}</bdi></p>
+        <div class="dots">${it.box.map(f => `<span><i style="background:${FRIENDS[f].hex}"></i>${FRIENDS[f].ar}</span>`).join("")}</div>
+        <div class="row"><div class="qty"><button type="button" data-a="m" data-i="${i}" aria-label="أقل">−</button><output>${ar(it.q)}</output><button type="button" data-a="p" data-i="${i}" aria-label="أكتر">+</button></div>
+        <button type="button" class="rm" data-a="r" data-i="${i}">شيل</button></div></div>`).join("")
+      : `<p class="empty-cart">العربة فاضية. اختار حلقة واملا البوكس واضغط «أضف للعربة».</p>`;
+    const msg = `أهلًا لونيرا، عايز أطلب من عالم بوني 🐰\n` + cart.map((it, i) => itemText(it, i + 1)).join("\n") +
+      `\nالإجمالي: ${$("cartTot").textContent}` + giftLine();
+    $("waCart").href = waLink(msg);
+    $("waCart").setAttribute("aria-disabled", !cart.length);
+  }
+  $("cartList").addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (!b) return;
+    const it = cart[+b.dataset.i];
+    if (b.dataset.a === "p") it.q = Math.min(20, it.q + 1);
+    if (b.dataset.a === "m") it.q = Math.max(1, it.q - 1);
+    if (b.dataset.a === "r") cart.splice(+b.dataset.i, 1);
+    saveCart(); drawCart(); });
+  $("add").onclick = () => {
+    const it = current();
+    const same = cart.find(c => c.ep === it.ep && c.n === it.n && c.size === it.size && c.box.slice().sort().join() === it.box.slice().sort().join());
+    if (same) same.q = Math.min(20, same.q + it.q); else cart.push(it);
+    saveCart(); drawCart();
+    $("cartBtn").classList.remove("bump"); void $("cartBtn").offsetWidth; $("cartBtn").classList.add("bump");
+    toast("اتضاف للعربة"); st.q = 1; upd();
+  };
+  const openCart = on => { $("drawer").classList.toggle("on", on); if (on) $("closeCart").focus(); };
+  $("cartBtn").onclick = () => openCart(true);
+  $("closeCart").onclick = () => openCart(false);
+  $("drawerBg").onclick = () => openCart(false);
+  addEventListener("keydown", e => { if (e.key === "Escape") openCart(false); });
+  $("waCart").addEventListener("click", () => { if (!cart.length) return; setTimeout(() => { cart.length = 0; saveCart(); drawCart(); openCart(false); toast("اتبعت على الواتساب"); }, 400); });
+
+  st.box = packOf(st.ep || 1, st.n).slice();
+  drawEps(); drawBox(); upd(); drawCart();
 })();
 </script>
 </body>
