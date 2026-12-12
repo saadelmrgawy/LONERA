@@ -834,3 +834,10 @@ body:not(.opened) .pre.quick *{animation:none!important}
 /* the ribbon and the flying bow pass behind the contact buttons */
 #contact .social{position:relative;z-index:50}
 #contact .soc:not(.soc--whatsapp){background:#fff}
+
+/* nav: a chat icon next to the menu button instead of the "contact us" pill */
+.nav__end{display:flex;align-items:center;gap:8px}
+.nav__chat{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--pink);background:#fff;border:1.5px solid #f6c2d4;transition:transform .25s var(--spring),background .25s,color .25s}
+.nav__chat svg{width:21px;height:21px}
+.nav__chat:hover{background:var(--pink);color:#fff;transform:translateY(-2px)}
+@media (max-width:760px){.nav__chat{width:40px;height:40px}.burger{width:42px;height:42px}.burger span{left:12px;right:12px}.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px;right:16px}.burger span:nth-child(3){top:26px}}
