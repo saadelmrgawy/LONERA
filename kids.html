@@ -114,7 +114,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .inside li small{display:block;color:var(--muted);font-size:13px}
 .tale{margin-top:14px;background:var(--night);color:#fff;border-radius:18px;padding:14px 18px;font-size:15px;line-height:1.7}
 .tale b{color:var(--star)}
-.tale .watch{display:inline-block;margin-top:10px;background:var(--star);color:var(--night);font-weight:800;border-radius:999px;padding:4px 16px;text-decoration:none}
+.tale .lock{display:block;margin-top:8px;color:var(--star);font-size:.9em;opacity:.9}
 .eps button[disabled]{opacity:.5;cursor:not-allowed}
 .eps button .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;margin-inline-start:6px;background:var(--star);color:var(--night)}
 .eps button[disabled] .tag{background:#ddd;color:#666}
@@ -193,7 +193,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   .inside{margin-top:6px!important}
   #inside{display:none}
   .tale{font-size:11px;line-height:1.55;padding:8px 12px;margin-top:4px}
-  .tale .watch{margin-top:6px;padding:2px 12px;font-size:12px}
+  .tale .lock{margin-top:4px}
   .sizes{gap:6px}.sizes button{padding:6px 4px;border-radius:14px}.sizes button strong{font-size:16px}.sizes button small{font-size:10.5px}
   .qty{margin-top:10px}
   .h-sub{margin-top:22px}
@@ -335,8 +335,10 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
       return `<button type="button" data-f="${f}" ${left ? "" : "disabled"} aria-label="ضيف ${fr.ar}، لون ${fr.color}"><span class="sw" style="background:${fr.hex}">${friend(f)}</span><strong>${fr.ar}</strong><small>${fr.color}</small></button>`; }).join("");
     const tally = {}; st.box.forEach(f => tally[f] = (tally[f] || 0) + 1);
     $("inside").innerHTML = Object.entries(tally).map(([f, k]) => { const p = EPISODES[st.ep] && EPISODES[st.ep][f];
-      return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar}، ${FRIENDS[f].color}${k > 1 ? ` × ${ar(k)}` : ""}${p ? `<small>ورا: «${p.phrase}»</small>` : ""}</span></li>`; }).join("");
-    const t = TALES[st.ep]; $("tale").hidden = !t; if (t) $("tale").innerHTML = `<b>الكارت:</b> ${t}<a class="watch" href="/e/${st.ep}">▶ شوف الحلقة متحركة</a>`;
+      return `<li><i style="background:${FRIENDS[f].hex}"></i><span>${FRIENDS[f].ar}، ${FRIENDS[f].color}${k > 1 ? ` × ${ar(k)}` : ""}</span></li>`; }).join("");
+    const t = TALES[st.ep]; $("tale").hidden = !t;
+    if (t) { const m = t.match(/^[^.!؟?…]+[.!؟?…]/); const tease = m ? m[0] : t.split(" ").slice(0, 6).join(" ") + "…";
+      $("tale").innerHTML = `<b>الحكاية:</b> ${tease} وبعدين؟ <span class="lock">🔒 باقي الحكاية على الكارت جوه البوكس، والحلقة المتحركة بتتفتح بالباركود اللي على القطعة.</span>`; }
   }
   const removeAt = i => { st.box.splice(i, 1); drawBox(); upd(); };
   $("wins").addEventListener("click", e => { const w = e.target.closest(".win[data-i]"); if (w) removeAt(+w.dataset.i); });
