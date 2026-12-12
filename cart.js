@@ -7,9 +7,10 @@ function makeCart(o) {
   const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>';
   const css = `
-.lc-btn{position:fixed;top:14px;inset-inline-end:14px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--cart-card,#fff);color:var(--cart-ink,#2a1640);border:1px solid var(--cart-line,transparent);border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.lc-btn svg{width:22px;height:22px}
-.lc-btn b{min-width:22px;height:22px;border-radius:999px;background:var(--cart-accent,#dc0050);color:var(--cart-accent-ink,#fff);font-size:13px;display:grid;place-items:center;padding:0 6px}
+.lc-btn{position:fixed;top:12px;inset-inline-end:12px;z-index:30;display:flex;align-items:center;gap:6px;background:var(--cart-card,#fff);color:var(--cart-ink,#2a1640);border:1px solid var(--cart-line,transparent);border-radius:999px;padding:5px 12px 5px 8px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.lc-btn svg{width:17px;height:17px}
+.lc-btn b{min-width:18px;height:18px;border-radius:999px;background:var(--cart-accent,#dc0050);color:var(--cart-accent-ink,#fff);font-size:11px;display:grid;place-items:center;padding:0 5px}
+@media (max-width:760px){.lc-btn{padding:4px 10px 4px 6px;font-size:12px;gap:6px}.lc-btn svg{width:15px;height:15px}.lc-btn b{min-width:16px;height:16px;font-size:10px}}
 .lc-btn.bump{animation:lc-bump .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lc-bump{40%{transform:scale(1.2)}}
 .lc-drawer{position:fixed;inset:0;z-index:40;display:none;font:inherit}
