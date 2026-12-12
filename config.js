@@ -5,7 +5,7 @@
 /* ===== لينكات التواصل =====
    أي لينك تسيبيه فاضي "" الزرار بتاعه بيختفي لوحده من الموقع */
 const CONFIG = {
-  whatsapp:  "https://wa.me/20XXXXXXXXXX",   // ← رقمك بصيغة دولية بدون + (مثال: 201012345678)
+  whatsapp:  "https://wa.me/201270580064",   // temporary test number (01270580064)
   instagram: "https://instagram.com/",       // ← لينك الانستجرام
   facebook:  "https://facebook.com/",        // ← لينك الفيسبوك
   tiktok:    "https://tiktok.com/@",         // ← لينك التيك توك
