@@ -361,8 +361,8 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   const waLink = msg => base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
   const whoLine = box => { const c = {}; box.forEach(f => c[f] = (c[f] || 0) + 1);
     return Object.entries(c).map(([f, k]) => `${FRIENDS[f].ar} (${FRIENDS[f].color})${k > 1 ? " × " + ar(k) : ""}`).join("، "); };
-  const itemText = (it, i) => `${i ? ar(i) + ") " : ""}حلقة ${ar(it.ep)}: ${EPS[it.ep - 1]}\n   ${ar(it.n)} قطع، مقاس ${it.size}، عدد ${ar(it.q)} ${it.q === 1 ? "بوكس" : "بوكسات"}\n   الصحاب: ${whoLine(it.box)}`;
-  const giftLine = () => st.gift ? `\nمعايا كارت «لِمّ اللونيز» كامل وعايز الهدية (هبعت صورته)` : "";
+  const itemText = (it, i) => `${i ? ar(i) + ") " : "• "}حلقة ${ar(it.ep)}: ${EPS[it.ep - 1]}\n   ◦ ${ar(it.n)} قطع، مقاس ${it.size}، عدد ${ar(it.q)} ${it.q === 1 ? "بوكس" : "بوكسات"}\n   ◦ الصحاب: ${whoLine(it.box)}`;
+  const giftLine = () => st.gift ? `\n⭐ معايا كارت «لِمّ اللونيز» كامل وعايز الهدية (هبعت صورته)` : "";
   const current = () => ({ ep: st.ep, n: st.n, size: st.size, q: st.q, box: st.box.slice() });
 
   function upd(){
@@ -375,7 +375,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     $("sum").firstChild.textContent = st.ep ? `حلقة ${ar(st.ep)}: ${EPS[st.ep - 1]}، ${ar(st.n)} قطع` : "مفيش حلقات متاحة دلوقتي";
     $("sumSize").innerHTML = st.size ? `، مقاس <bdi dir="ltr">${st.size}</bdi>` : "";
     $("sum2").textContent = ready ? `${ar(st.q)} ${st.q === 1 ? "بوكس" : "بوكسات"}: ${whoLine(st.box)}` : "فاضل: " + missing.join("، ");
-    $("wa").href = waLink(`أهلًا لونيرا، عايز أطلب من كولكشن الأطفال (عالم اللونيز) 🐰\n${itemText(current(), 0)}${giftLine()}`);
+    $("wa").href = "#";
     $("wa").setAttribute("aria-disabled", !ready);
     $("add").disabled = !ready;
   }
@@ -383,7 +383,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   // cart (shared with the other collection pages, see cart.js)
   const SHOP = makeCart({
     key: "lonera-kids-cart", title: "العربة",
-    hello: "أهلًا لونيرا، عايز أطلب من كولكشن الأطفال (عالم اللونيز) 🐰",
+    hello: "", collection: "كولكشن الأطفال (عالم اللونيز)",
     empty: "العربة فاضية. اختار حلقة واملا البوكس واضغط «أضف للعربة».",
     same: (a, b) => a.ep === b.ep && a.n === b.n && a.size === b.size && a.box.slice().sort().join() === b.box.slice().sort().join(),
     itemHtml: it => `<h4>حلقة ${ar(it.ep)}: ${EPS[it.ep - 1]}</h4><p class="meta">${ar(it.n)} قطع، مقاس <bdi dir="ltr">${it.size}</bdi></p>
@@ -394,6 +394,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   });
   const drawCart = () => SHOP.render();
   $("add").onclick = () => { SHOP.add(current()); st.q = 1; upd(); };
+  $("wa").addEventListener("click", e => { e.preventDefault(); if ($("wa").getAttribute("aria-disabled") === "true") return; SHOP.checkout([current()]); });
 
   st.box = packOf(st.ep || 1, st.n).slice();
   drawEps(); drawBox(); upd(); drawCart();

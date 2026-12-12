@@ -2,6 +2,11 @@
    Each page calls makeCart({...}) with how to show and write its items.
    Colours come from CSS variables the page can set: --cart-ink, --cart-bg, --cart-card, --cart-line,
    --cart-accent, --cart-accent-ink, --cart-head, --cart-head-ink, --cart-muted. */
+function loneraWaLink(msg) {
+  const raw = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "";
+  const num = (raw.match(/\d{8,}/) || [""])[0];
+  return "https://api.whatsapp.com/send?" + (num ? "phone=" + num + "&" : "") + "text=" + encodeURIComponent(msg);
+}
 function makeCart(o) {
   const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
   const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -40,7 +45,29 @@ function makeCart(o) {
 .lc-wa[aria-disabled=true]{opacity:.45;pointer-events:none}
 .lc-wa svg{width:20px;height:20px}
 .lc-toast{position:fixed;left:50%;bottom:170px;translate:-50% 20px;z-index:50;background:var(--cart-head,#2a1640);color:var(--cart-head-ink,#fff);font-weight:700;border-radius:999px;padding:10px 20px;opacity:0;transition:all .3s;pointer-events:none}
-.lc-toast.on{opacity:1;translate:-50% 0}`;
+.lc-toast.on{opacity:1;translate:-50% 0}
+.lc-co{position:fixed;inset:0;z-index:60;display:none;font:inherit}
+.lc-co.on{display:block}
+.lc-sheet{position:absolute;inset:auto 0 0 0;margin:auto;max-width:480px;max-height:94svh;display:flex;flex-direction:column;background:var(--cart-bg,#fdf6fb);color:var(--cart-ink,#2a1640);border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:lc-up .3s ease-out}
+@media (min-width:761px){.lc-sheet{inset:0;height:fit-content;border-radius:22px}}
+@keyframes lc-up{from{transform:translateY(40px);opacity:0}}
+.lc-head h2{font-size:18px}
+.lc-fields{overflow:auto;padding:12px 16px;display:grid;gap:9px}
+.lc-sum{margin:0;font-size:13px;font-weight:700;color:var(--cart-muted,#6e5d86)}
+.lc-fields label{display:grid;gap:3px;font-size:13px;font-weight:700}
+.lc-fields small{font-weight:400;opacity:.7}
+.lc-fields input,.lc-fields select,.lc-fields textarea{font:inherit;font-size:15px;font-weight:400;color:var(--cart-ink,#2a1640);background:var(--cart-card,#fff);border:1.5px solid var(--cart-line,#e6dcf0);border-radius:12px;padding:8px 11px;width:100%;box-sizing:border-box;resize:none}
+.lc-fields input:focus,.lc-fields select:focus,.lc-fields textarea:focus{outline:2px solid var(--cart-accent,#dc0050);outline-offset:0;border-color:transparent}
+.lc-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lc-pay{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.lc-pay legend{font-size:13px;font-weight:700;margin-bottom:4px;padding:0}
+.lc-pay label{display:block}
+.lc-pay input{position:absolute;opacity:0;width:1px;height:1px}
+.lc-pay span{display:block;padding:6px 12px;border-radius:999px;border:1.5px solid var(--cart-line,#e6dcf0);background:var(--cart-card,#fff);font-weight:700;font-size:13px;cursor:pointer}
+.lc-pay input:checked+span{background:var(--cart-accent,#dc0050);color:var(--cart-accent-ink,#fff);border-color:transparent}
+.lc-pay input:focus-visible+span{outline:2px solid var(--cart-accent,#dc0050);outline-offset:2px}
+.lc-err{margin:0;color:#e0577a;font-weight:700;font-size:13px;min-height:1em}
+.lc-sheet .lc-wa{border:0;width:100%;font:inherit;font-weight:800;font-size:16px;cursor:pointer}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
   document.body.insertAdjacentHTML("beforeend", `
 <button type="button" class="lc-btn" aria-label="${o.title}">${BAG}${o.title} <b>٠</b></button>
@@ -58,8 +85,7 @@ function makeCart(o) {
   let items = [];
   try { items = JSON.parse(localStorage.getItem(o.key) || "[]"); } catch (e) {}
   const save = () => { try { localStorage.setItem(o.key, JSON.stringify(items)); } catch (e) {} };
-  const base = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) || "https://wa.me/";
-  const waLink = msg => base + (base.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(msg);
+  const waLink = msg => loneraWaLink(msg);
   function toast(t) { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), 1800); }
   function render() {
     const n = items.reduce((a, it) => a + it.q, 0);
@@ -69,7 +95,7 @@ function makeCart(o) {
         <div class="lc-row"><div class="lc-q"><button type="button" data-a="m" data-i="${i}" aria-label="أقل">−</button><output>${ar(it.q)}</output><button type="button" data-a="p" data-i="${i}" aria-label="أكتر">+</button></div>
         <button type="button" class="lc-rm" data-a="r" data-i="${i}">شيل</button></div></div>`).join("")
       : `<p class="lc-empty">${o.empty || "العربة فاضية."}</p>`;
-    wa.href = waLink(o.hello + "\n" + items.map((it, i) => o.itemText(it, i + 1)).join("\n") + `\nالإجمالي: ${o.total(items)}` + (o.extra ? o.extra() : ""));
+    wa.href = "#";
     wa.setAttribute("aria-disabled", !items.length);
   }
   list.addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (!b) return;
@@ -83,7 +109,93 @@ function makeCart(o) {
   q(".lc-head button").onclick = () => open(false);
   q(".lc-bg").onclick = () => open(false);
   addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
-  wa.addEventListener("click", () => { if (!items.length) return; setTimeout(() => { items = []; save(); render(); open(false); toast(o.sent || "اتبعت على الواتساب"); }, 400); });
+  wa.addEventListener("click", e => { e.preventDefault(); if (!items.length) return;
+    checkout(items.slice(), () => { items = []; save(); render(); open(false); toast(o.sent || "اتبعت على الواتساب"); }); });
+
+  /* checkout: the customer fills her details once (kept on the phone), then one detailed WhatsApp message goes out */
+  const GOVS = ["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","مطروح","الوادي الجديد","شمال سيناء","جنوب سيناء"];
+  const PAY = ["كاش عند الاستلام","إنستاباي","فودافون كاش"];
+  const T = o.words || {};
+  const fieldsExtra = o.fields || [];
+  document.body.insertAdjacentHTML("beforeend", `
+<div class="lc-co" role="dialog" aria-modal="true" aria-label="بيانات الطلب">
+  <div class="lc-bg"></div>
+  <form class="lc-sheet" novalidate>
+    <div class="lc-head"><h2>${T.title || "بيانات التوصيل"}</h2><button type="button" class="lc-x" aria-label="اقفل">×</button></div>
+    <div class="lc-fields">
+      <p class="lc-sum"></p>
+      <label>الاسم<input name="name" autocomplete="name" required placeholder="${T.namePh || "الاسم بالكامل"}"></label>
+      <div class="lc-two">
+        <label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
+        <label><span>رقم تاني <small>(اختياري)</small></span><input name="phone2" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      </div>
+      <div class="lc-two">
+        <label>المحافظة<select name="gov" required><option value="">اختار…</option>${GOVS.map(g => `<option>${g}</option>`).join("")}</select></label>
+        <label>المنطقة / المدينة<input name="area" required placeholder="مثلًا: مدينة نصر"></label>
+      </div>
+      <label>العنوان بالتفصيل<textarea name="addr" rows="2" required placeholder="الشارع، رقم العمارة، الدور، الشقة"></textarea></label>
+      <label><span>علامة مميزة <small>(اختياري)</small></span><input name="mark" placeholder="جنب إيه؟"></label>
+      ${fieldsExtra.map(f => `<label><span>${f.label} <small>(اختياري)</small></span><input name="x_${f.id}" placeholder="${f.ph || ""}"></label>`).join("")}
+      <fieldset class="lc-pay"><legend>طريقة الدفع</legend>${PAY.map((p, i) => `<label><input type="radio" name="pay" value="${p}" ${i ? "" : "checked"}><span>${p}</span></label>`).join("")}</fieldset>
+      <label><span>ملاحظات <small>(اختياري)</small></span><textarea name="notes" rows="2" placeholder="${T.notesPh || "أي حاجة عايز تقولها لنا"}"></textarea></label>
+      <p class="lc-err" role="alert"></p>
+    </div>
+    <div class="lc-foot"><button type="submit" class="lc-wa">${WA}ابعت الطلب على الواتساب</button></div>
+  </form>
+</div>`);
+  const co = q(".lc-co"), form = co.querySelector("form"), err = co.querySelector(".lc-err");
+  const KEY = "lonera-customer";
+  let pending = null;
+  const en = v => String(v || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d+]/g, "");
+  function checkout(list, done) {
+    pending = { list, done };
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    ["name","phone","phone2","gov","area","addr","mark"].forEach(k => { if (saved[k]) form.elements[k].value = saved[k]; });
+    if (saved.pay) [...form.elements.pay].forEach(r => r.checked = r.value === saved.pay);
+    co.querySelector(".lc-sum").textContent = "طلبك: " + o.total(list);
+    err.textContent = ""; co.classList.add("on"); drawer.classList.remove("on");
+    setTimeout(() => (form.elements.name.value ? form.elements.phone : form.elements.name).focus(), 50);
+  }
+  const closeCo = () => co.classList.remove("on");
+  co.querySelector(".lc-x").onclick = closeCo; co.querySelector(".lc-bg").onclick = closeCo;
+  addEventListener("keydown", e => { if (e.key === "Escape") closeCo(); });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = k => (form.elements[k].value || "").trim();
+    const d = { name: v("name"), phone: en(v("phone")), phone2: en(v("phone2")), gov: v("gov"), area: v("area"), addr: v("addr"), mark: v("mark"), notes: v("notes"),
+      pay: (form.elements.pay.value || PAY[0]) };
+    const bad = [];
+    if (d.name.length < 2) bad.push("الاسم");
+    if (!/^(\+?20)?0?1[0125]\d{8}$/.test(d.phone)) bad.push("رقم موبايل صحيح");
+    if (!d.gov) bad.push("المحافظة");
+    if (!d.area) bad.push("المنطقة");
+    if (d.addr.length < 5) bad.push("العنوان");
+    if (bad.length) { err.textContent = "ناقص: " + bad.join("، "); return; }
+    try { localStorage.setItem(KEY, JSON.stringify({ ...d, notes: "" })); } catch (e2) {}
+    const ex = fieldsExtra.map(f => ({ label: f.label, val: v("x_" + f.id) })).filter(x => x.val);
+    const L = pending.list, lines = [];
+    lines.push("✨ *طلب جديد من موقع لونيرا* ✨");
+    lines.push("⭐ " + (o.collection || o.title));
+    lines.push("");
+    lines.push("✅ *الطلب*");
+    L.forEach((it, i) => lines.push(o.itemText(it, L.length > 1 ? i + 1 : 0)));
+    lines.push("➕ الإجمالي: " + o.total(L));
+    const more = o.extra ? o.extra().trim() : ""; if (more) lines.push(more);
+    ex.forEach(x => lines.push("⭐ " + x.label + ": " + x.val));
+    lines.push("");
+    lines.push("✍️ *بيانات العميل*");
+    lines.push("• الاسم: " + d.name);
+    lines.push("☎️ الموبايل: " + d.phone + (d.phone2 ? " / " + d.phone2 : ""));
+    lines.push("• المحافظة: " + d.gov + "، " + d.area);
+    lines.push("• العنوان: " + d.addr);
+    if (d.mark) lines.push("• علامة مميزة: " + d.mark);
+    lines.push("✔️ الدفع: " + d.pay);
+    if (d.notes) lines.push("✏️ ملاحظات: " + d.notes);
+    lines.push("");
+    lines.push("❤️ شكرًا");
+    window.open(waLink(lines.join("\n")), "_blank", "noopener");
+    closeCo(); const cb = pending.done; pending = null; if (cb) cb();
+  });
   render();
   return {
     add(it) {
@@ -93,6 +205,6 @@ function makeCart(o) {
       btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
       toast(o.added || "اتضاف للعربة");
     },
-    render, open, waLink, toast, get items() { return items; }
+    render, open, waLink, toast, checkout, get items() { return items; }
   };
 }
