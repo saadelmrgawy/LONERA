@@ -805,7 +805,7 @@ body:not(.opened) .pre.quick *{animation:none!important}
 
 /* ===== Phone: contact + footer joined neatly ===== */
 @media (max-width:760px){
-  .contact,#contact{padding-bottom:18px}
+  .contact,#contact{padding-bottom:40px}
   #social{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:340px;margin:12px auto 0}
   #social .soc{min-height:0;height:40px;padding:0 12px;justify-content:center;font-size:.85rem;border-width:1.5px;gap:6px}
   #social .soc svg{width:17px;height:17px}
@@ -831,3 +831,6 @@ body:not(.opened) .pre.quick *{animation:none!important}
 .mmenu__social a{width:42px;height:42px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:#fff;color:var(--pink);border:1px solid #f6d3df;font-size:0;gap:0}
 .mmenu__social a svg{width:18px!important;height:18px!important}
 .mmenu__made{margin:16px auto 0;font-size:.78rem;font-weight:700;color:var(--pink);opacity:.7}
+/* the ribbon and the flying bow pass behind the contact buttons */
+#contact .social{position:relative;z-index:50}
+#contact .soc:not(.soc--whatsapp){background:#fff}

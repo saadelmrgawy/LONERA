@@ -274,7 +274,7 @@ function buildRibbon(){
   let side = Rx;
   C(Rx, heroH*.2, Rx, heroH*.3, Rx, heroH*.5);
   const tops = $$("main > section").slice(1).map(sec => sec.offsetTop);
-  const last = $("#contact"), endY = last.offsetTop + last.offsetHeight - (W < 760 ? 44 : 60);
+  const last = $("#contact"), soc = $("#social"), endY = W < 760 ? last.offsetTop + soc.offsetTop + soc.offsetHeight + 26 : last.offsetTop + last.offsetHeight - 60;
   tops.forEach(top => {
     const other = side === Rx ? Lx : Rx;
     L(side, top - 70); C(side, top + 10, other, top - 30, other, top + 60);
