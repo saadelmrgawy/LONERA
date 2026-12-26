@@ -377,7 +377,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
   function drawBox() {
     const box = B().box;
-    if (!openEps(st.n).length) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>حلقات الشهر خلصت… استنّي حلقات الشهر الجاي</li>"; return; }
+    if (!openEps(st.n).length) { $("wins").innerHTML = ""; $("inside").innerHTML = "<li>الحلقات المتاحة خلصت… استنّي الدفعة الجاية</li>"; return; }
     $("wins").innerHTML = Array.from({length: st.n}, (_, i) => {
       const p = box[i];
       if (!p) return `<div class="win empty${i === box.length ? " next" : ""}"></div>`;
