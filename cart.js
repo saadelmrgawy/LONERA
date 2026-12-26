@@ -96,6 +96,11 @@ function makeCart(o) {
   const q = s => document.querySelector(s);
   const btn = q(".lc-btn"), drawer = q(".lc-drawer"), list = q(".lc-list"), wa = q(".lc-wa"), toastEl = q(".lc-toast");
   const STORE = "lonera-cart", NOTES = "lonera-cart-notes";
+  const FR_AR = { bonnie: "بوني", pingo: "بينجو", fulla: "فُلّة", tota: "توتة", baskota: "بسكوتة", dido: "ديدو" };
+  const skuName = sku => { const p = String(sku).split(":");
+    if (p[0] === "kids") return `حلقة ${ar(p[1])} ${FR_AR[p[2]] || p[2]} مقاس ${p[3]}`;
+    if (p[0] === "secret") return `سيكريت ${p[1]} مقاس ${p[2]}`;
+    return sku; };
   let items = [];
   try { items = JSON.parse(localStorage.getItem(STORE) || "[]").filter(x => x && x.sig && x.col); } catch (e) {}
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(items)); } catch (e) {} };
@@ -197,8 +202,9 @@ function makeCart(o) {
   const closeCo = () => co.classList.remove("on");
   co.querySelector(".lc-x").onclick = closeCo; co.querySelector(".lc-bg").onclick = closeCo;
   addEventListener("keydown", e => { if (e.key === "Escape") { closeCo(); closeTy(); } });
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (form.dataset.busy) return;
     const v = k => (form.elements[k].value || "").trim();
     const d = { name: v("name"), phone: en(v("phone")), phone2: en(v("phone2")), gov: v("gov"), area: v("area"), addr: v("addr"), mark: v("mark"), notes: v("notes"),
       pay: (form.elements.pay.value || PAY[0]) };
@@ -235,7 +241,25 @@ function makeCart(o) {
     lines.push("");
     lines.push("❤️ شكرًا");
     const link = waLink(lines.join("\n"));
-    window.open(link, "_blank", "noopener");
+    // hold the pieces in the stock database first (when it's set up), then open WhatsApp
+    if (typeof LoneraDB !== "undefined" && LoneraDB.on) {
+      const win = window.open("", "_blank");   // opened now, while the tap still counts, so phones don't block it
+      const sku = new Map(); L.forEach(it => (it.skus || []).forEach(x => sku.set(x.sku, (sku.get(x.sku) || 0) + x.qty * it.q)));
+      const btn = form.querySelector("[type=submit]"); form.dataset.busy = "1"; btn.disabled = true; err.textContent = "لحظة، بنحجز القطع…";
+      let res = null;
+      try { res = await LoneraDB.rpc("place_order", { p_ref: ref, p_customer: d, p_summary: lines.join("\n"), p_total: total(L), p_lines: [...sku].map(([k, q]) => ({ sku: k, qty: q })) }); }
+      catch (e3) { res = { ok: true, offline: true }; }   // database down: the order still goes out on WhatsApp
+      delete form.dataset.busy; btn.disabled = false; err.textContent = "";
+      if (!res.ok) {
+        if (win) win.close();
+        const names = (res.short || []).map(x => skuName(x.sku) + (x.available ? ` (فاضل ${ar(x.available)})` : " (خلصت)"));
+        err.textContent = "للأسف في قطع خلصت دلوقتي: " + names.join("، ") + ". غيّريها وجربي تاني.";
+        if (o.onShort) o.onShort(res.short || []);
+        return;
+      }
+      if (win) win.location.href = link; else location.href = link;
+    } else window.open(link, "_blank", "noopener");
+    if (o.onPlaced) o.onPlaced(ref);
     ty.querySelector(".lc-ref b").textContent = ref; ty.querySelector(".lc-again").href = link;
     ty.classList.add("on");
     closeCo(); const cb = pending.done; pending = null; if (cb) cb();

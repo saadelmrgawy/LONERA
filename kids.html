@@ -7,13 +7,13 @@
 <title>كولكشن الأطفال · عالم اللونيز | Lonéra Kids</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lonéra · عالم اللونيز">
-<meta property="og:description" content="كل شهر ٦ حلقات جديدة من حكاية اللونيز. بوكس ٣ أو ٦ قطع، قطن مصري.">
+<meta property="og:description" content="كل دفعة ٦ حلقات جديدة من حكاية اللونيز. بوكس ٣ أو ٦ قطع، قطن مصري.">
 <meta property="og:image" content="https://lonera-egypt.vercel.app/assets/og-kids.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://lonera-egypt.vercel.app/kids">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="كل شهر ٦ حلقات جديدة من حكاية اللونيز: بوكس ٣ أو ٦ قطع، كل قطعة عليها مشهد من الحلقة، والطلب على الواتساب.">
+<meta name="description" content="كل دفعة ٦ حلقات جديدة من حكاية اللونيز: بوكس ٣ أو ٦ قطع، كل قطعة عليها مشهد من الحلقة، والطلب على الواتساب.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -134,6 +134,11 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 .boxtabs button[aria-selected=true]{border-color:var(--pink);background:var(--pink);color:#fff}
 .boxtabs button small{font-weight:500;opacity:.8;margin-inline-start:4px}
 .win .ep{position:absolute;bottom:4px;inset-inline-start:4px;background:rgba(43,42,107,.85);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:0 7px;line-height:18px}
+.subh{font-family:Lalezar,sans-serif;font-weight:400;font-size:18px;margin:14px 0 6px;color:var(--night)}
+.subh small{font-family:inherit;font-size:12px;color:var(--muted);margin-inline-start:6px;font-weight:500}
+.friends button .left{display:block;font-size:10px;font-weight:800;color:var(--pink)}
+.friends button.out{opacity:.35}
+.win.bad{outline:3px solid #e0204f;outline-offset:2px}
 .qty small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .eps button .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;margin-inline-start:6px;background:var(--star);color:var(--night)}
 .eps button[disabled] .tag{background:#ddd;color:#666}
@@ -241,13 +246,15 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
 <main>
   <section class="step" aria-labelledby="h2s">
-    <h2 id="h2s"><b>1</b>املا البوكس من حلقات الشهر</h2>
-    <p class="hint">اختاري حجم البوكس، وبعدين اختاري لكل شباك التصميم اللي بتحبيه من أي حلقة. البوكس الـ٣ بيختار من أول ٣ حلقات، والـ٦ من الست حلقات.</p>
+    <h2 id="h2s"><b>1</b>املي البوكس من حلقات اللونيز</h2>
+    <p class="hint">اختاري حجم البوكس، وبعدين اختاري لكل شباك التصميم اللي بتحبيه من أي حلقة. البوكس الـ٣ بيختار من أول ٣ حلقات في الدفعة الجديدة، والـ٦ من الست حلقات، وكمان من آخر قطع الحلقات اللي قبلها.</p>
     <div class="packs" id="packs" role="group" aria-label="حجم البوكس">
       <button type="button" data-n="3" aria-pressed="true"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i></span><span><strong>٣ قطع</strong><small>من ٣ حلقات، وبيفتح ٣ حلقات متحركة 🔓</small></span></button>
       <button type="button" data-n="6" aria-pressed="false"><span class="mini" style="grid-template-columns:repeat(3,13px)"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>٦ قطع</strong><small>من ٦ حلقات، وبيفتح ٦ حلقات متحركة 🔓</small></span></button>
     </div>
     <div class="boxtabs" id="boxtabs" role="tablist" aria-label="البوكسات"></div>
+    <h3 class="subh">مقاس البوكس <small id="sizeFor">كل القطع في البوكس بنفس المقاس · قطن ٩٥٪ وليكرا ٥٪</small></h3>
+    <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
     <div class="build" style="margin-top:20px">
       <div class="box">
         <div class="box__ribbon"></div>
@@ -270,9 +277,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   </section>
 
   <section class="step" aria-labelledby="h3s h4s">
-    <h2 id="h3s"><b>2</b>المقاس والعدد</h2>
-    <p class="hint"><span id="sizeFor">كل القطع في البوكس بنفس المقاس.</span> قطن ٩٥٪ وليكرا ٥٪.</p>
-    <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
+    <h2 id="h3s"><b>2</b>عدد البوكسات</h2>
     <div class="qty"><span>عدد البوكسات <small id="qhint">كل بوكس تقدري تشكّليه براحتك</small></span><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
     <h2 id="h4s" class="h-sub"><b>3</b>لِمّ اللونيز</h2>
     <div class="loyal">
@@ -300,6 +305,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 <script src="bonnie.js"></script>
 <script src="episodes.js"></script>
 <script src="scenes.js"></script>
+<script src="stock.js"></script>
 <script src="cart.js"></script>
 <script>
 (() => {
@@ -307,21 +313,40 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   const TALES = Object.fromEntries(EP_DATA.eps.map((e, i) => [i + 1, e.c]));
   const ALL = ["bonnie","pingo","fulla","tota","baskota","dido"];
   const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-  const cfg = (typeof BONNIE !== "undefined" && BONNIE) || { month: 1, soldOut: [] };
-  // 6 episodes a month: month 1 = 1..6, month 2 = 7..12 …
-  const MONTH = Math.max(1, (cfg.month | 0) || Math.ceil((cfg.current | 0 || 1) / 6));
-  const CUR = Math.min(MONTH * 6, EPS.length), FIRST = Math.min((MONTH - 1) * 6 + 1, CUR);
+  const cfg = (typeof BONNIE !== "undefined" && BONNIE) || { batch: 1, soldOut: [] };
+  // episodes are printed in batches of 6: batch 1 = 1..6, batch 2 = 7..12 …
+  const BATCH = Math.max(1, (cfg.batch | 0) || (cfg.month | 0) || 1);
+  const CUR = Math.min(BATCH * 6, EPS.length), FIRST = Math.min((BATCH - 1) * 6 + 1, CUR);
+  const SIZES = ["5-6Y", "7-8Y", "9-10Y", "11-12Y"];
+  let STOCK = null;   // Map sku -> pieces left (null = not tracked)
+  const sku = (ep, f, size) => `kids:${ep}:${f}:${size}`;
+  // pieces left of one design: in the chosen size, or the most of any size before a size is picked
+  const left = (ep, f, size) => !STOCK ? Infinity : size ? (STOCK.get(sku(ep, f, size)) || 0) : Math.max(...SIZES.map(z => STOCK.get(sku(ep, f, z)) || 0));
   const SOLD = new Set(cfg.soldOut || []);
   const fit = (typeof LINES !== "undefined" && LINES.kids && LINES.kids.fit) || {"5-6Y":"","7-8Y":"","9-10Y":"","11-12Y":""};
   const $ = id => document.getElementById(id);
   // a 3-piece box picks from the month's first 3 episodes, a 6-piece box from all six
-  const epsFor = n => { const l = []; for (let e = FIRST; e <= Math.min(CUR, FIRST + n - 1); e++) l.push(e); return l; };
-  const openEps = n => epsFor(n).filter(e => !SOLD.has(e));
+  // older batches stay on sale while they still have pieces
+  const older = () => { const l = []; for (let e = FIRST - 1; e >= 1; e--) if (!SOLD.has(e) && STOCK && ALL.some(f => left(e, f, null) > 0)) l.push(e); return l; };
+  const epsFor = n => { const l = []; for (let e = FIRST; e <= Math.min(CUR, FIRST + n - 1); e++) l.push(e); return l.concat(older()); };
+  const openEps = n => epsFor(n).filter(e => !SOLD.has(e) && ALL.some(f => left(e, f, null) > 0));
   // the card that goes in the box: the last episode it can pick from, with the back for its size
-  const cardOf = n => Math.max(...epsFor(n));
-  const defBox = n => { const l = openEps(n); if (!l.length) return []; const order = n === 6 ? ALL : ["bonnie", "fulla", "baskota"];
-    return Array.from({length: n}, (_, i) => ({ ep: l[i % l.length], f: order[i % order.length] })); };
-  const st = { n: 3, boxes: [{ box: [], size: null }], cur: 0, gift: false, pickEp: null };
+  const cardOf = n => Math.min(CUR, FIRST + n - 1);
+  // how many of one design (in one size) the boxes being built already use
+  const usedIn = (ep, f, size, skipBox, skipIdx) => st.boxes.reduce((a, x, bi) => a + (x.size !== size ? 0 : x.box.filter((p, pi) => p.ep === ep && p.f === f && !(bi === skipBox && pi === skipIdx)).length), 0);
+  const free = (ep, f, size) => left(ep, f, size) - (size ? usedIn(ep, f, size) : 0);
+  // the ready-made box: the designs with the most pieces left, every friend and episode once where possible
+  const defBox = (n, size) => {
+    const l = openEps(n); if (!l.length) return [];
+    const pool = []; l.forEach(e => ALL.forEach(f => { const k = left(e, f, size); if (k > 0) pool.push({ ep: e, f, k }); }));
+    const box = [], take = new Map();
+    for (let i = 0; i < n && pool.length; i++) {
+      const best = pool.map(c => ({ c, sc: (c.k === Infinity ? 1e6 : c.k) - (take.get(c.ep + c.f) || 0) * 1000 - (box.some(p => p.f === c.f) ? 1e5 : 0) - (box.some(p => p.ep === c.ep) ? 1e4 : 0) - (c.ep > FIRST + n - 1 ? 50 : 0) + (STOCK ? 0 : -c.ep - ALL.indexOf(c.f) / 10) }))
+        .filter(x => x.c.k - (take.get(x.c.ep + x.c.f) || 0) > 0).sort((a, b) => b.sc - a.sc)[0];
+      if (!best) break; box.push({ ep: best.c.ep, f: best.c.f }); take.set(best.c.ep + best.c.f, (take.get(best.c.ep + best.c.f) || 0) + 1);
+    }
+    return box; };
+  const st = { n: 3, boxes: [{ box: [], size: null, auto: true }], cur: 0, gift: false, pickEp: null };
   const B = () => st.boxes[st.cur];
   $("stars").innerHTML = Array.from({length: 40}, (_, i) =>
     `<i style="top:${(i * 37) % 70}%;left:${(i * 61) % 100}%;opacity:${.3 + (i % 5) / 8}"></i>`).join("");
@@ -333,7 +358,7 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
   // box size
   $("packs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     st.n = +b.dataset.n; $("packs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    st.boxes.forEach(x => x.box = defBox(st.n)); if (!openEps(st.n).includes(st.pickEp)) st.pickEp = openEps(st.n)[0] || null; draw(); });
+    st.boxes.forEach(x => { x.box = defBox(st.n, x.size); x.auto = true; }); if (!openEps(st.n).includes(st.pickEp)) st.pickEp = openEps(st.n)[0] || null; draw(); });
 
   // the boxes the customer is building, one tab each
   const drawTabs = () => {
@@ -344,8 +369,9 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
 
   function drawEps() {
     const l = epsFor(st.n);
-    $("eps").innerHTML = l.map(e => { const out = SOLD.has(e);
-      return `<button type="button" data-n="${e}" aria-pressed="${st.pickEp === e}" ${out ? "disabled" : ""}><small>حلقة ${ar(e)}${out ? '<span class="tag">خلصت</span>' : ""}</small><strong>${EPS[e - 1]}</strong></button>`; }).join("");
+    $("eps").innerHTML = l.map(e => { const out = SOLD.has(e) || !ALL.some(f => left(e, f, B().size) > 0);
+      const tag = out ? "خلصت" : e < FIRST ? "آخر قطع" : "";
+      return `<button type="button" data-n="${e}" aria-pressed="${st.pickEp === e}" ${out ? "disabled" : ""}><small>حلقة ${ar(e)}${tag ? `<span class="tag">${tag}</span>` : ""}</small><strong>${EPS[e - 1]}</strong></button>`; }).join("");
   }
   $("eps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; st.pickEp = +b.dataset.n; draw(); });
 
@@ -355,31 +381,35 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     $("wins").innerHTML = Array.from({length: st.n}, (_, i) => {
       const p = box[i];
       if (!p) return `<div class="win empty${i === box.length ? " next" : ""}"></div>`;
-      return `<div class="win" role="button" tabindex="0" data-i="${i}" aria-label="شيل ${pieceName(p)}" style="background:${FRIENDS[p.f].hex}">${art(p.ep, p.f)}<span class="ep">ح${ar(p.ep)}</span><span class="x" aria-hidden="true">×</span></div>`;
+      const bad = B().size && left(p.ep, p.f, B().size) < usedIn(p.ep, p.f, B().size);
+      return `<div class="win${bad ? " bad" : ""}" role="button" tabindex="0" data-i="${i}" aria-label="شيل ${pieceName(p)}${bad ? "، خلصت في المقاس ده" : ""}" style="background:${FRIENDS[p.f].hex}">${art(p.ep, p.f)}<span class="ep">ح${ar(p.ep)}</span><span class="x" aria-hidden="true">×</span></div>`;
     }).join("");
-    $("boxName").textContent = (st.boxes.length > 1 ? `بوكس ${ar(st.cur + 1)} · ` : "") + `${ar(st.n)} قطع من حلقات الشهر`;
-    const left = st.n - box.length;
-    $("count").textContent = left ? `فاضل ${ar(left)} ${left === 1 ? "شباك" : "شبابيك"}، اختاري تصميم يدخل` : "البوكس كامل. عايزة تبدّلي؟ دوسي على أي شباك تشيليه";
+    $("boxName").textContent = (st.boxes.length > 1 ? `بوكس ${ar(st.cur + 1)} · ` : "") + `${ar(st.n)} قطع`;
+    const gap = st.n - box.length;
+    $("count").textContent = gap ? `فاضل ${ar(gap)} ${gap === 1 ? "شباك" : "شبابيك"}، اختاري تصميم يدخل` : "البوكس كامل. عايزة تبدّلي؟ دوسي على أي شباك تشيليه";
     const ep = st.pickEp;
-    $("friends").innerHTML = ALL.map(f => { const fr = FRIENDS[f];
-      return `<button type="button" data-f="${f}" ${left && ep ? "" : "disabled"} aria-label="ضيفي ${fr.ar} من حلقة ${ar(ep)}"><span class="sw" style="background:${fr.hex}">${ep ? art(ep, f) : friend(f)}</span><strong>${fr.ar}</strong><small>${fr.color}</small></button>`; }).join("");
+    $("friends").innerHTML = ALL.map(f => { const fr = FRIENDS[f], k = ep ? free(ep, f, B().size) : 0, out = !!ep && k <= 0;
+      const note = out ? "خلصت" : (STOCK && k <= 3) ? `فاضل ${ar(k)}` : "";
+      return `<button type="button" data-f="${f}" class="${out ? "out" : ""}" ${gap && ep && !out ? "" : "disabled"} aria-label="ضيفي ${fr.ar} من حلقة ${ar(ep)}${note ? "، " + note : ""}"><span class="sw" style="background:${fr.hex}">${ep ? art(ep, f) : friend(f)}</span><strong>${fr.ar}</strong><small>${fr.color}</small>${note ? `<span class="left">${note}</span>` : ""}</button>`; }).join("");
     $("inside").innerHTML = box.map(p => `<li><i style="background:${FRIENDS[p.f].hex}"></i><span>${pieceName(p)}<small>${EPS[p.ep - 1]}</small></span></li>`).join("");
     const t = ep && TALES[ep]; $("tale").hidden = !t;
     if (t) { const m = t.match(/^[^.!؟?…]+[.!؟?…]/); const tease = m ? m[0] : t.split(" ").slice(0, 6).join(" ") + "…";
       $("tale").innerHTML = `<b>حلقة ${ar(ep)}:</b> ${tease} وبعدين؟ <span class="lock">🔒 الباقي مستخبّي جوه البوكس… افتحيه وهتعرفي.</span>`; }
   }
-  const removeAt = i => { B().box.splice(i, 1); draw(); };
+  const removeAt = i => { B().box.splice(i, 1); B().auto = false; draw(); };
   $("wins").addEventListener("click", e => { const w = e.target.closest(".win[data-i]"); if (w) removeAt(+w.dataset.i); });
   $("wins").addEventListener("keydown", e => { const w = e.target.closest(".win[data-i]"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); removeAt(+w.dataset.i); } });
   $("friends").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || B().box.length >= st.n) return;
-    B().box.push({ ep: st.pickEp, f: b.dataset.f }); draw(); });
-  $("reset").onclick = () => { B().box = defBox(st.n); draw(); };
-  $("clear").onclick = () => { B().box = []; draw(); };
+    B().box.push({ ep: st.pickEp, f: b.dataset.f }); B().auto = false; draw(); });
+  $("reset").onclick = () => { B().box = defBox(st.n, B().size); B().auto = true; draw(); };
+  $("clear").onclick = () => { B().box = []; B().auto = false; draw(); };
 
   // size (per box) and how many boxes
   $("sizes").innerHTML = Object.keys(fit).map(k => `<button type="button" data-v="${k}" aria-pressed="false"><strong>${k}</strong><small>${fit[k].replace("للأطفال ", "")}</small></button>`).join("");
-  $("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; B().size = b.dataset.v; draw(); });
-  $("plus").onclick = () => { if (st.boxes.length >= 20) return; const c = B(); st.boxes.push({ box: c.box.map(p => ({ ...p })), size: c.size }); st.cur = st.boxes.length - 1; draw(); };
+  // picking a size: a box the customer hasn't touched is refilled from what's left in that size
+  $("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; B().size = b.dataset.v;
+    if (B().auto && STOCK) B().box = defBox(st.n, B().size); draw(); });
+  $("plus").onclick = () => { if (st.boxes.length >= 20) return; const c = B(); st.boxes.push({ box: c.box.map(p => ({ ...p })), size: c.size, auto: c.auto }); st.cur = st.boxes.length - 1; draw(); };
   $("minus").onclick = () => { if (st.boxes.length < 2) return; st.boxes.splice(st.cur, 1); st.cur = Math.min(st.cur, st.boxes.length - 1); draw(); };
   $("gift").onchange = e => { st.gift = e.target.checked; SHOP.setNote("kids:gift", st.gift ? "⭐ معايا كارت «لِمّ اللونيز» كامل وعايزة الهدية (هبعت صورته)" : ""); draw(); };
 
@@ -388,19 +418,19 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     return [...c].map(([k, v]) => { const [ep, f] = k.split("|"); return pieceName({ ep: +ep, f }) + (v > 1 ? " × " + ar(v) : ""); }).join("، "); };
   const items = () => st.boxes.map(x => ({ n: st.n, size: x.size, q: 1, card: cardOf(st.n), box: x.box.map(p => ({ ...p })) }));
   const boxes = k => k === 1 ? "بوكس" : k === 2 ? "بوكسين" : `${ar(k)} ${k > 10 ? "بوكس" : "بوكسات"}`;
-  const isReady = x => x.box.length === st.n && !!x.size;
+  const isReady = x => x.box.length === st.n && !!x.size && x.box.every(p => left(p.ep, p.f, x.size) >= usedIn(p.ep, p.f, x.size));
 
   function draw() {
     drawTabs(); drawEps(); drawBox();
-    $("sizes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === B().size));
-    $("sizeFor").textContent = st.boxes.length > 1 ? `المقاس لبوكس ${ar(st.cur + 1)}، وكل قطعه بنفس المقاس.` : "كل القطع في البوكس بنفس المقاس.";
+    $("sizes").querySelectorAll("button").forEach(x => { x.setAttribute("aria-pressed", x.dataset.v === B().size); x.disabled = !!STOCK && !openEps(st.n).some(e => ALL.some(f => left(e, f, x.dataset.v) > 0)); });
+    $("sizeFor").textContent = (st.boxes.length > 1 ? `لبوكس ${ar(st.cur + 1)} · ` : "") + "كل القطع في البوكس بنفس المقاس · قطن ٩٥٪ وليكرا ٥٪";
     $("q").textContent = ar(st.boxes.length);
     const notReady = st.boxes.map((x, i) => [x, i]).filter(([x]) => !isReady(x));
     const ready = openEps(st.n).length && !notReady.length;
     $("sum").firstChild.textContent = `${boxes(st.boxes.length)} × ${ar(st.n)} قطع`;
     $("sumSize").innerHTML = st.boxes.length === 1 && B().size ? `، مقاس <bdi dir="ltr">${B().size}</bdi>` : "";
     $("sum2").textContent = ready ? (st.boxes.length === 1 ? listLine(B().box) : "كل البوكسات جاهزة")
-      : "فاضل: " + notReady.map(([x, i]) => (st.boxes.length > 1 ? `بوكس ${ar(i + 1)}: ` : "") + [x.box.length < st.n ? `${ar(st.n - x.box.length)} في البوكس` : "", !x.size ? "المقاس" : ""].filter(Boolean).join(" و")).join("، ");
+      : "فاضل: " + notReady.map(([x, i]) => (st.boxes.length > 1 ? `بوكس ${ar(i + 1)}: ` : "") + [!x.size ? "المقاس" : "", x.box.length < st.n ? `${ar(st.n - x.box.length)} في البوكس` : "", x.size && x.box.some(p => left(p.ep, p.f, x.size) < usedIn(p.ep, p.f, x.size)) ? "تغيير القطع اللي خلصت في المقاس ده" : ""].filter(Boolean).join(" و")).join("، ");
     $("wa").href = "#"; $("wa").setAttribute("aria-disabled", !ready); $("add").disabled = !ready;
   }
 
@@ -410,14 +440,19 @@ main{max-width:1040px;margin:-40px auto 0;padding:0 18px 140px;position:relative
     toItem: it => ({ sig: [it.n, it.size, it.box.map(p => p.ep + p.f).sort().join()].join("|"),
       title: `بوكس ${ar(it.n)} قطع`, meta: `مقاس ${it.size}`, n: it.n,
       chips: it.box.map(p => ({ hex: FRIENDS[p.f].hex, label: `ح${ar(p.ep)} ${FRIENDS[p.f].ar}` })),
-      lines: [listLine(it.box), `الكارت: حلقة ${ar(it.card)} (ضهر ${ar(it.n)} قطع)`] })
+      lines: [listLine(it.box), `الكارت: حلقة ${ar(it.card)} (ضهر ${ar(it.n)} قطع)`],
+      skus: Object.entries(it.box.reduce((m, p) => (m[sku(p.ep, p.f, it.size)] = (m[sku(p.ep, p.f, it.size)] || 0) + 1, m), {})).map(([k, q]) => ({ sku: k, qty: q })) }),
+    onShort: () => loadStock(),
+    onPlaced: () => loadStock()
   });
+  async function loadStock() { const m = await LoneraDB.stock("kids"); if (m) { STOCK = m; if (!openEps(st.n).includes(st.pickEp)) st.pickEp = openEps(st.n)[0] || null; draw(); } }
   SHOP.setNote("kids:gift", "");
-  $("add").onclick = () => { items().forEach(it => SHOP.add(it)); st.boxes = [{ box: defBox(st.n), size: B().size }]; st.cur = 0; draw(); };
+  $("add").onclick = () => { items().forEach(it => SHOP.add(it)); st.boxes = [{ box: defBox(st.n, B().size), size: B().size, auto: true }]; st.cur = 0; draw(); };
   $("wa").addEventListener("click", e => { e.preventDefault(); if ($("wa").getAttribute("aria-disabled") === "true") return; SHOP.checkout(items()); });
 
-  st.pickEp = openEps(st.n)[0] || null; st.boxes[0].box = defBox(st.n);
+  st.pickEp = openEps(st.n)[0] || null; st.boxes[0].box = defBox(st.n, null);
   draw(); SHOP.render();
+  LoneraDB.stock("kids").then(m => { if (!m) return; STOCK = m; st.pickEp = openEps(st.n)[0] || null; st.boxes.forEach(x => x.box = defBox(st.n, x.size)); draw(); });
 })();
 </script>
 </body>

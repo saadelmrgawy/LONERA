@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لونيرا · الطلبات والمخزون</title>
+<link rel="icon" href="/assets/favicon.png">
+<style>
+:root{--pink:#dc0050;--ink:#2a1640;--muted:#7a6d8e;--line:#ece4f1;--bg:#faf7fc;--ok:#1f8a5c;--warn:#c97a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1}
+nav{display:flex;gap:6px}
+button,.btn{font:inherit;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true],button.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.login{max-width:340px;margin:18vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;text-align:center}
+input,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:24px}
+.stats span{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.order h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st{font-size:12px;border-radius:999px;padding:1px 10px;font-weight:700}
+.st.pending{background:#fff3d6;color:var(--warn)}.st.confirmed{background:#dcf3e8;color:var(--ok)}.st.cancelled{background:#eee;color:#777}
+.order .who{color:var(--muted);font-size:13px;margin:4px 0}
+.order pre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;max-height:260px;overflow:auto}
+.order .acts{display:flex;gap:6px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;font-size:14px}
+th{background:#f4eef8;font-weight:700}
+td:first-child,th:first-child{text-align:start}
+td input{width:64px;text-align:center;padding:4px}
+td input.changed{border-color:var(--pink);background:#fff0f5}
+td small{display:block;color:var(--warn);font-size:11px}
+td.low input{border-color:var(--warn)}
+h2{font-size:18px;margin:18px 0 8px}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.add{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.add label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+.msg{min-height:1.2em;color:var(--pink);font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="/config.js"></script>
+<script src="/stock.js"></script>
+<script>
+(() => {
+  const app = document.getElementById("app");
+  const FR = { bonnie: "بوني (أبيض)", pingo: "بينجو (أسود)", fulla: "فُلّة (روز باودر)", tota: "توتة (بيرجاندي)", baskota: "بسكوتة (بيج)", dido: "ديدو (مينت)" };
+  const FRK = Object.keys(FR), KSZ = ["5-6Y", "7-8Y", "9-10Y", "11-12Y"], SSZ = ["S", "M", "L", "XL"];
+  const SCOL = ["بيرجاندي", "أسود", "روز باودر", "أبيض", "بيج", "مينت جرين"];
+  const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let pass = sessionStorage.getItem("lonera-admin") || "", view = "orders", filter = "pending", stockRows = [], orders = [];
+  const call = (fn, args) => LoneraDB.rpc(fn, { p_pass: pass, ...args });
+
+  function login(msg) {
+    app.innerHTML = `<form class="login"><h1>لونيرا · الإدارة</h1>
+      ${LoneraDB.on ? "" : '<p class="msg">قاعدة البيانات لسه مش متوصلة (config.js).</p>'}
+      <input type="password" placeholder="الباسورد" autocomplete="current-password" required><button class="pri">دخول</button><p class="msg">${esc(msg || "")}</p></form>`;
+    const f = app.querySelector("form");
+    f.onsubmit = async e => { e.preventDefault(); pass = f.querySelector("input").value; try { await call("admin_stock", {}); sessionStorage.setItem("lonera-admin", pass); shell(); } catch (er) { login("الباسورد غلط"); } };
+  }
+  function shell() {
+    app.innerHTML = `<header><h1>لونيرا · الطلبات والمخزون</h1><nav><button data-v="orders">الطلبات</button><button data-v="stock">المخزون</button></nav><button id="out">خروج</button></header><main id="m"></main>`;
+    app.querySelectorAll("nav button").forEach(b => b.onclick = () => { view = b.dataset.v; draw(); });
+    app.querySelector("#out").onclick = () => { sessionStorage.removeItem("lonera-admin"); pass = ""; login(); };
+    draw();
+  }
+  async function draw() {
+    app.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === view));
+    const m = document.getElementById("m"); m.innerHTML = '<p class="empty">بيحمّل…</p>';
+    try { if (view === "orders") await drawOrders(m); else await drawStock(m); }
+    catch (e) { if (/not allowed/.test(e.message)) return login("الباسورد اتغيّر، ادخل تاني"); m.innerHTML = `<p class="empty">حصلت مشكلة: ${esc(e.message)}</p>`; }
+  }
+
+  async function drawOrders(m) {
+    orders = await call("admin_orders", { p_status: null });
+    stockRows = await call("admin_stock", {});
+    const pend = orders.filter(o => o.status === "pending");
+    const left = stockRows.reduce((a, r) => a + r.qty - r.reserved, 0), held = stockRows.reduce((a, r) => a + r.reserved, 0);
+    const list = orders.filter(o => filter === "all" || o.status === filter);
+    m.innerHTML = `<div class="stats"><div><b>${pend.length}</b><span>طلب مستني تأكيد</span></div><div><b>${orders.filter(o => o.status === "confirmed").length}</b><span>طلب متأكد</span></div>
+      <div><b>${held}</b><span>قطعة محجوزة</span></div><div><b>${left}</b><span>قطعة متاحة للبيع</span></div></div>
+      <div class="filters">${[["pending", "مستني تأكيد"], ["confirmed", "متأكد"], ["cancelled", "ملغي"], ["all", "الكل"]].map(([k, t]) => `<button data-f="${k}" aria-pressed="${filter === k}">${t}</button>`).join("")}<button id="rf">تحديث</button></div>
+      ${list.length ? list.map(card).join("") : '<p class="empty">مفيش طلبات هنا.</p>'}`;
+    m.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; draw(); });
+    m.querySelector("#rf").onclick = draw;
+    m.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
+      const [ref, to] = b.dataset.act.split("|");
+      const word = to === "confirmed" ? "تأكيد" : "إلغاء";
+      if (!confirm(`${word} الطلب ${ref}؟`)) return;
+      b.disabled = true;
+      try { await call("admin_set_status", { p_ref: ref, p_status: to }); draw(); } catch (e) { alert("ما اتعملش: " + e.message); b.disabled = false; }
+    });
+  }
+  function card(o) {
+    const c = o.customer || {}, t = new Date(o.created_at);
+    const st = { pending: "مستني تأكيد", confirmed: "متأكد", cancelled: "ملغي" }[o.status];
+    const phone = String(c.phone || "").replace(/^0/, "20");
+    const acts = o.status === "pending" ? `<button class="ok" data-act="${o.ref}|confirmed">تأكيد (يتخصم من المخزون)</button><button data-act="${o.ref}|cancelled">إلغاء (القطع ترجع)</button>`
+      : o.status === "confirmed" ? `<button data-act="${o.ref}|cancelled">إلغاء ورجّع القطع للمخزون</button>` : "";
+    return `<article class="order"><h3>${esc(o.ref)} <span class="st ${o.status}">${st}</span></h3>
+      <p class="who">${esc(c.name)} · <bdi dir="ltr">${esc(c.phone)}</bdi> · ${esc(c.gov)}، ${esc(c.area)} · ${t.toLocaleString("ar-EG")}</p>
+      <pre>${esc(o.summary)}</pre>
+      <div class="acts">${acts}${phone ? `<a class="btn" href="https://api.whatsapp.com/send?phone=${esc(phone)}" target="_blank" rel="noopener">كلّمها واتساب</a>` : ""}</div></article>`;
+  }
+
+  async function drawStock(m) {
+    stockRows = await call("admin_stock", {});
+    const by = new Map(stockRows.map(r => [r.sku, r]));
+    const eps = [...new Set(stockRows.filter(r => r.collection === "kids").map(r => r.ep))].sort((a, b) => a - b);
+    const cell = (sku, meta) => { const r = by.get(sku); const free = r ? r.qty - r.reserved : 0;
+      return `<td class="${r && free <= 3 ? "low" : ""}"><input type="number" min="0" inputmode="numeric" data-sku="${sku}" data-meta='${esc(JSON.stringify(meta))}' value="${r ? r.qty : ""}" placeholder="–">${r && r.reserved ? `<small>محجوز ${r.reserved}</small>` : ""}</td>`; };
+    let h = `<p class="who">الرقم = القطع اللي على الرف. «محجوز» = في طلبات مستنية تأكيد. اللون البرتقالي = فاضل 3 أو أقل.</p>`;
+    h += `<div class="add"><label>ضيف دفعة أطفال: من حلقة<input id="e1" type="number" min="1" max="100" value="${(eps.at(-1) || 0) + 1}"></label><label>لحد حلقة<input id="e2" type="number" min="1" max="100" value="${(eps.at(-1) || 0) + 6}"></label><label>عدد كل رسمة في كل مقاس<input id="eq" type="number" min="0" value="26"></label><button id="addk">ضيف</button></div>`;
+    eps.forEach(ep => {
+      h += `<h2>حلقة ${ep}</h2><table><tr><th>الصاحب</th>${KSZ.map(z => `<th dir="ltr">${z}</th>`).join("")}</tr>`;
+      FRK.forEach(f => h += `<tr><td>${FR[f]}</td>${KSZ.map(z => cell(`kids:${ep}:${f}:${z}`, { collection: "kids", ep, design: f, size: z })).join("")}</tr>`);
+      h += `</table>`;
+    });
+    const hasSecret = stockRows.some(r => r.collection === "secret");
+    h += `<h2>سيكريت بوكس ${hasSecret ? "" : "<small style='font-size:13px;color:var(--muted)'>(لسه مش متتبّع: الموقع بيبيعه من غير حد. اكتب الأعداد واحفظ عشان يبدأ يتتبّع)</small>"}</h2>
+      <table><tr><th>اللون</th>${SSZ.map(z => `<th>${z}</th>`).join("")}</tr>${SCOL.map(c => `<tr><td>${c}</td>${SSZ.map(z => cell(`secret:${c}:${z}`, { collection: "secret", ep: "", design: c, size: z })).join("")}</tr>`).join("")}</table>`;
+    m.innerHTML = h + `<div class="bar"><span class="msg" id="sm"></span><button class="pri" id="save" disabled>احفظ التغييرات</button></div>`;
+    const save = m.querySelector("#save"), sm = m.querySelector("#sm");
+    m.querySelectorAll("td input").forEach(i => i.oninput = () => { i.classList.add("changed"); save.disabled = false; sm.textContent = `${m.querySelectorAll("input.changed").length} تغيير مش محفوظ`; });
+    save.onclick = async () => {
+      const rows = [...m.querySelectorAll("input.changed")].filter(i => i.value !== "").map(i => ({ sku: i.dataset.sku, ...JSON.parse(i.dataset.meta), qty: +i.value }));
+      const bad = rows.find(r => { const o = by.get(r.sku); return o && r.qty < o.reserved; });
+      if (bad) { sm.textContent = `${bad.sku}: الرقم أقل من المحجوز (${by.get(bad.sku).reserved})`; return; }
+      save.disabled = true; sm.textContent = "بيحفظ…";
+      try { await call("admin_save_stock", { p_rows: rows }); sm.textContent = "اتحفظ"; draw(); } catch (e) { sm.textContent = "ما اتحفظش: " + e.message; save.disabled = false; }
+    };
+    m.querySelector("#addk").onclick = async () => {
+      const a = +m.querySelector("#e1").value, b = +m.querySelector("#e2").value, q = +m.querySelector("#eq").value;
+      if (!(a >= 1 && b >= a && b <= 100)) return alert("أرقام الحلقات مش مظبوطة");
+      if (!confirm(`هتضيف حلقات ${a} لـ ${b}، ${q} قطعة من كل رسمة في كل مقاس. موافق؟`)) return;
+      const rows = []; for (let ep = a; ep <= b; ep++) FRK.forEach(f => KSZ.forEach(z => rows.push({ sku: `kids:${ep}:${f}:${z}`, collection: "kids", ep, design: f, size: z, qty: q })));
+      try { await call("admin_save_stock", { p_rows: rows }); draw(); } catch (e) { alert("ما اتضافش: " + e.message); }
+    };
+  }
+
+  pass ? call("admin_stock", {}).then(shell, () => login()) : login();
+})();
+</script>
+</body>
+</html>
