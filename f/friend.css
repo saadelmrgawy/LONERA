@@ -8,7 +8,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0;background:var(--bg)}
-.top__logo{display:block;width:104px;aspect-ratio:2.3;background:var(--ink);-webkit-mask:url(../assets/logo-kids-hd-white.png) center/contain no-repeat;mask:url(../assets/logo-kids-hd-white.png) center/contain no-repeat}
+.top__logo{display:block;width:104px;aspect-ratio:2.3;background:var(--ink);-webkit-mask:url(../assets/logo-kids-full-white.png) center/contain no-repeat;mask:url(../assets/logo-kids-hd-white.png) center/contain no-repeat}
 .top__chip{font-size:.78rem;font-weight:700;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:3px 12px;border-radius:40px}
 
 .hero{background:var(--bg);color:var(--ink);text-align:center;padding:10px 24px 40px;border-radius:0 0 36px 36px;position:relative;overflow:hidden}
