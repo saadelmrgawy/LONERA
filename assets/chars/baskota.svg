@@ -1,0 +1,20 @@
+<svg class="lu fr fr--baskota" viewBox="0 -32 200 232" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="bow" viewBox="0 0 120 80">
+  <path d="M60 40 C40 8 6 4 6 26 C6 48 38 46 60 40 Z" fill="currentColor"/>
+  <path d="M60 40 C80 8 114 4 114 26 C114 48 82 46 60 40 Z" fill="currentColor"/>
+  <rect x="50" y="30" width="20" height="20" rx="6" fill="currentColor"/>
+  <path d="M54 52 C44 66 36 72 28 76 M66 52 C76 66 84 72 92 76" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/></symbol></defs>
+    <ellipse class="lu-shadow" cx="100" cy="192" rx="62" ry="8" fill="#2a0a16" opacity=".14"/>
+    <g class="lu-bod"><circle cx="50" cy="62" r="20" fill="#ead3b2" stroke="#c29d6e" stroke-width="3"/><circle cx="50" cy="62" r="10" fill="#f6dfc4"/>
+      <circle cx="150" cy="62" r="20" fill="#ead3b2" stroke="#c29d6e" stroke-width="3"/><circle cx="150" cy="62" r="10" fill="#f6dfc4"/>
+      <ellipse cx="30" cy="150" rx="11" ry="15" fill="#ead3b2" stroke="#c29d6e" stroke-width="3"/>
+      <ellipse class="arm-r" cx="170" cy="150" rx="11" ry="15" fill="#ead3b2" stroke="#c29d6e" stroke-width="3"/>
+      <path d="M100 48 C152 48 178 92 178 134 C178 172 146 186 100 186 C54 186 22 172 22 134 C22 92 48 48 100 48Z" fill="#ead3b2" stroke="#c29d6e" stroke-width="3"/><ellipse cx="100" cy="150" rx="26" ry="18" fill="#f8e6cf"/><ellipse cx="100" cy="141" rx="8" ry="5.4" fill="#5a3214"/>
+      <ellipse cx="66" cy="82" rx="20" ry="10" fill="#fff" opacity="0.6" transform="rotate(-28 66 82)"/>
+      <ellipse cx="54" cy="144" rx="13" ry="7" fill="#ff6f9f" opacity=".45"/><ellipse cx="146" cy="144" rx="13" ry="7" fill="#ff6f9f" opacity=".45"/>
+      <g class="lu-eyes" transform="translate(0 0)"><ellipse cx="72" cy="118" rx="15" ry="19" fill="#2a0a16"/>
+  <g class="pupil"><ellipse cx="72" cy="125" rx="10" ry="11" fill="#8a4b1e"/>
+  <circle cx="67" cy="110" r="6.5" fill="#fff"/><circle cx="78" cy="129" r="3" fill="#fff"/></g><ellipse cx="128" cy="118" rx="15" ry="19" fill="#2a0a16"/>
+  <g class="pupil"><ellipse cx="128" cy="125" rx="10" ry="11" fill="#8a4b1e"/>
+  <circle cx="123" cy="110" r="6.5" fill="#fff"/><circle cx="134" cy="129" r="3" fill="#fff"/></g></g>
+      <path class="lu-mouth" d="M92 152 q4 6 8 0 q4 6 8 0" fill="none" stroke="#5a3214" stroke-width="3" stroke-linecap="round"/>
+    </g></svg>
