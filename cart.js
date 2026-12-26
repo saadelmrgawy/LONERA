@@ -96,7 +96,7 @@ function makeCart(o) {
   const q = s => document.querySelector(s);
   const btn = q(".lc-btn"), drawer = q(".lc-drawer"), list = q(".lc-list"), wa = q(".lc-wa"), toastEl = q(".lc-toast");
   const STORE = "lonera-cart", NOTES = "lonera-cart-notes";
-  const FR_AR = { bonnie: "بوني", pingo: "بينجو", fulla: "فُلّة", tota: "توتة", baskota: "بسكوتة", dido: "ديدو" };
+  const FR_AR = { bonnie: "بوني", pingo: "بينجو", fulla: "فُلّة", tota: "كوكي", baskota: "بسكوتة", dido: "ديدو" };
   const skuName = sku => { const p = String(sku).split(":");
     if (p[0] === "kids") return `حلقة ${ar(p[1])} ${FR_AR[p[2]] || p[2]} مقاس ${p[3]}`;
     if (p[0] === "secret") return `سيكريت ${p[1]} مقاس ${p[2]}`;

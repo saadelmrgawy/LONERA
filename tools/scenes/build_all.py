@@ -21,7 +21,7 @@ DOMAIN = "https://lonera-egypt.vercel.app"
 first, last, OUT = int(sys.argv[1]), int(sys.argv[2]), pathlib.Path(sys.argv[3])
 FR = ["bonnie", "pingo", "fulla", "tota", "baskota", "dido"]
 COLOR = {"bonnie": "White", "pingo": "Black", "fulla": "Rose Powder", "tota": "Burgundy", "baskota": "Beige", "dido": "Mint Green"}
-NAME_EN = {"bonnie": "Bonnie", "pingo": "Pingo", "fulla": "Fulla", "tota": "Tota", "baskota": "Baskota", "dido": "Dido"}
+NAME_EN = {"bonnie": "Bonnie", "pingo": "Pingo", "fulla": "Fulla", "tota": "Kooki", "baskota": "Baskota", "dido": "Dido"}
 HEX = {"bonnie": "#fafaf8", "pingo": "#1a1a1e", "fulla": "#e8c0c0", "tota": "#70162c", "baskota": "#e2ceb6", "dido": "#bce2ce"}
 SIZES = [("5-6Y", "56"), ("7-8Y", "78"), ("9-10Y", "910"), ("11-12Y", "1112")]
 DATA = json.loads(re.search(r"const EP_DATA = (\{.*\});", (ROOT / "episodes.js").read_text(encoding="utf-8"), re.S).group(1))

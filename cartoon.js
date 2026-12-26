@@ -385,11 +385,11 @@ const CARTOON = (() => {
   }
 
   /* ---------------- the script ---------------- */
-  const NAMES = { "بوني": "bonnie", "بينجو": "pingo", "فُلّة": "fulla", "فلة": "fulla", "توتة": "tota", "بسكوتة": "baskota", "ديدو": "dido" };
+  const NAMES = { "بوني": "bonnie", "بينجو": "pingo", "فُلّة": "fulla", "فلة": "fulla", "كوكي": "tota", "توتة": "tota", "بسكوتة": "baskota", "ديدو": "dido" };
   const mentioned = t => { const out = []; for (const [w, k] of Object.entries(NAMES)) { const i = t.indexOf(w); if (i >= 0 && !out.some(o => o[1] === k)) out.push([i, k]); } return out.sort((a, b) => a[0] - b[0]).map(o => o[1]); };
   const REACT = ["واو!", "حلو أوي!", "هيييه!", "يا سلام!", "إحنا معاك!", "يلا بينا!", "ههههه!", "مش معقول!", "برافو عليك!", "أنا كمان!"];
   const ANSWER = ["يلا نكمّل!", "تعالوا ورايا!", "مع بعض أحلى!", "شكرًا يا صحابي!", "هنعرف إزاي؟", "ده أحلى يوم!"];
-  const HELLO = { bonnie: "أنا بوني!", pingo: "وأنا بينجو!", fulla: "أنا فُلّة!", tota: "وأنا توتة!", baskota: "أنا بسكوتة!", dido: "وأنا ديدو!" };
+  const HELLO = { bonnie: "أنا بوني!", pingo: "وأنا بينجو!", fulla: "أنا فُلّة!", tota: "وأنا كوكي!", baskota: "أنا بسكوتة!", dido: "وأنا ديدو!" };
 
   function buildShots(n) {
     const d = EP_DATA.eps[n - 1];

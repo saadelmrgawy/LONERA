@@ -4,7 +4,7 @@ const FRIENDS = {
   bonnie:  { ar: "بوني",   color: "أبيض",      hex: "#fafaf8", b: "#fff7fa", s: "#ffbfd4", iris: "#ff5c93" },
   pingo:   { ar: "بينجو",  color: "أسود",      hex: "#1a1a1e", b: "#2c2c36", s: "#15151b", iris: "#5aa9ff" },
   fulla:   { ar: "فُلّة",   color: "روز باودر", hex: "#e8c0c0", b: "#f8d4d6", s: "#e0a0a8", iris: "#b04ad6" },
-  tota:    { ar: "توتة",   color: "بيرجاندي",  hex: "#70162c", b: "#8c1a36", s: "#5a0c20", iris: "#ffd166" },
+  tota:    { ar: "كوكي",   color: "بيرجاندي",  hex: "#70162c", b: "#a8324a", s: "#5a0c20", iris: "#3a1408" },
   baskota: { ar: "بسكوتة", color: "بيج",       hex: "#e2ceb6", b: "#ead3b2", s: "#c29d6e", iris: "#8a4b1e" },
   dido:    { ar: "ديدو",   color: "مينت جرين", hex: "#bce2ce", b: "#c4ead6", s: "#6fbf98", iris: "#1f8a5c" }
 };
@@ -26,12 +26,15 @@ function friend(name){
     front = `<path d="M66 60 C60 44 76 36 86 46 C86 34 102 32 104 46 C92 50 80 58 74 72 C70 70 66 66 66 60Z" fill="#c9a7ff" stroke="#8f6fd6" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M74 72 C70 60 80 52 92 54 C86 62 82 70 82 80Z" fill="#a8dcf0" stroke="#5fb3d6" stroke-width="2.4" stroke-linejoin="round"/>`;
   }
-  if (name === "tota") {           // burgundy ladybug: dots, heart antennae
-    face = `<path d="M84 52 C78 34 70 24 62 18" stroke="#2a0a16" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M116 52 C122 34 130 24 138 18" stroke="#2a0a16" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-      <path transform="translate(60 16) scale(.55)" d="M0 9 C-7 4 -11 0 -10 -4 C-9 -8 -3 -9 0 -4 C3 -9 9 -8 10 -4 C11 0 7 4 0 9Z" fill="#ff5c93"/>
-      <path transform="translate(140 16) scale(.55)" d="M0 9 C-7 4 -11 0 -10 -4 C-9 -8 -3 -9 0 -4 C3 -9 9 -8 10 -4 C11 0 7 4 0 9Z" fill="#ff5c93"/>`;
-    front = `<circle cx="44" cy="112" r="9" fill="#1a0008"/><circle cx="156" cy="112" r="9" fill="#1a0008"/><circle cx="62" cy="172" r="8" fill="#1a0008"/><circle cx="138" cy="172" r="8" fill="#1a0008"/><circle cx="100" cy="66" r="8" fill="#1a0008"/>`;
-    mouthPath = `<path class="lu-mouth" d="M90 148 q5 6 10 0 q5 6 10 0" fill="none" stroke="#ffd6e4" stroke-width="3" stroke-linecap="round"/>`;
+  if (name === "tota") {           // Kooki, burgundy red panda: white ear rims, eyebrow spots and muzzle, ringed tail
+    back = `<path d="M166 168 C196 160 206 132 196 116 C190 108 180 112 178 122 C182 138 176 152 164 158Z" fill="${k.b}" stroke="${k.s}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M190 128 C186 130 182 130 179 128 M193 142 C188 144 183 144 178 142 M186 156 C182 156 178 156 174 154" stroke="#f3d9c4" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+    face = `<path d="M44 76 C34 50 48 36 70 50 Z" fill="${k.b}" stroke="${k.s}" stroke-width="3" stroke-linejoin="round"/><path d="M48 70 C44 56 52 50 62 56Z" fill="#fff5ec"/>
+      <path d="M156 76 C166 50 152 36 130 50 Z" fill="${k.b}" stroke="${k.s}" stroke-width="3" stroke-linejoin="round"/><path d="M152 70 C156 56 148 50 138 56Z" fill="#fff5ec"/>`;
+    front = `<ellipse cx="70" cy="90" rx="13" ry="8" fill="#fff5ec"/><ellipse cx="130" cy="90" rx="13" ry="8" fill="#fff5ec"/>
+      <path d="M68 150 C72 132 88 126 100 126 C112 126 128 132 132 150 C128 166 114 172 100 172 C86 172 72 166 68 150Z" fill="#fff5ec"/>
+      <ellipse cx="100" cy="140" rx="7" ry="5" fill="#2a0a16"/>`;
+    mouthPath = `<path class="lu-mouth" d="M92 152 q4 6 8 0 q4 6 8 0" fill="none" stroke="#2a0a16" stroke-width="3" stroke-linecap="round"/>`;
   }
   if (name === "baskota") {        // beige bear cub: round ears, light muzzle
     face = `<circle cx="50" cy="62" r="20" fill="${k.b}" stroke="${k.s}" stroke-width="3"/><circle cx="50" cy="62" r="10" fill="#f6dfc4"/>
@@ -51,7 +54,7 @@ function friend(name){
       <ellipse cx="30" cy="150" rx="11" ry="15" fill="${k.b}" stroke="${k.s}" stroke-width="3"/>
       <ellipse class="arm-r" cx="170" cy="150" rx="11" ry="15" fill="${k.b}" stroke="${k.s}" stroke-width="3"/>
       <path d="${body}" fill="${k.b}" stroke="${k.s}" stroke-width="3"/>${front}
-      <ellipse cx="66" cy="82" rx="20" ry="10" fill="#fff" opacity="${["pingo","tota"].includes(name) ? .22 : .6}" transform="rotate(-28 66 82)"/>
+      <ellipse cx="66" cy="82" rx="20" ry="10" fill="#fff" opacity="${name === "pingo" ? .22 : name === "tota" ? .32 : .6}" transform="rotate(-28 66 82)"/>
       <ellipse cx="54" cy="144" rx="13" ry="7" fill="#ff6f9f" opacity=".45"/><ellipse cx="146" cy="144" rx="13" ry="7" fill="#ff6f9f" opacity=".45"/>
       <g class="lu-eyes" transform="translate(0 ${eyeY})">${eye(72, k.iris)}${eye(128, k.iris)}</g>
       ${mouthPath}

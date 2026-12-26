@@ -4,7 +4,7 @@ import sys, glob, re, pathlib, json
 from PIL import Image, ImageDraw, ImageFont
 SRC, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 DPI = (300, 300); GAP = 118   # 1 cm between prints
-FR = [("Bonnie", "White"), ("Pingo", "Black"), ("Fulla", "Rose Powder"), ("Tota", "Burgundy"), ("Baskota", "Beige"), ("Dido", "Mint Green")]
+FR = [("Bonnie", "White"), ("Pingo", "Black"), ("Fulla", "Rose Powder"), ("Kooki", "Burgundy"), ("Baskota", "Beige"), ("Dido", "Mint Green")]
 SIZES = ["5-6Y", "7-8Y", "9-10Y", "11-12Y"]
 eps = {int(re.search(r"Episode (\d+)", p.name).group(1)): p for p in SRC.glob("Episode *")}
 N = max(eps); months = [list(range(i, min(i + 6, N + 1))) for i in range(1, N + 1, 6)]

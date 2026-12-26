@@ -29,7 +29,7 @@ function pose(name, o = {}) {
   if (o.look) s = s.split('<g class="pupil">').join(`<g class="pupil" transform="translate(${o.look[0]} ${o.look[1]})">`);
   if (o.eyes === "sparkle") s = s.replace(eyesNow, eyesNow +
     [[60, 104], [140, 104]].map(([x, y]) => `<path transform="translate(${x} ${y}) scale(.5)" d="M0 -12 C1 -3 3 -1 12 0 C3 1 1 3 0 12 C-1 3 -3 1 -12 0 C-3 -1 -1 -3 0 -12Z" fill="#fff"/>`).join(""));
-  const mouthCol = name === "tota" ? "#ffd6e4" : name === "baskota" ? "#5a3214" : INK;
+  const mouthCol = name === "baskota" ? "#5a3214" : INK;
   const mouths = {
     o: `<ellipse cx="100" cy="152" rx="6" ry="7" fill="#a30040" stroke="${mouthCol}" stroke-width="2.4"/>`,
     open: `<path d="M89 146 q11 18 22 0z" fill="#a30040" stroke="${mouthCol}" stroke-width="2.4" stroke-linejoin="round"/>`,
@@ -152,14 +152,14 @@ const EP01 = (() => {
        <path d="M318 560 q12 20 0 40 M340 680 q-10 18 0 34" stroke="#5e3a22" stroke-width="5" fill="none" stroke-linecap="round"/>
        <ellipse cx="372" cy="600" rx="24" ry="17" fill="${FRIENDS.dido.b}" stroke="${FRIENDS.dido.s}" stroke-width="6"/>`) },
 
-    tota: { phrase: "توتة صحيت كمان!", svg: stage("tota",
-      `<circle cx="680" cy="280" r="130" fill="${P.tota.ink}" opacity=".14"/><circle cx="680" cy="280" r="86" fill="${P.tota.ink}" opacity=".18"/>` +
-      starFace(680, 280, 66, "happy", 8) +
-      `<path d="M170 640 C120 430 420 250 570 350" fill="none" stroke="${P.tota.ink}" stroke-width="8" stroke-dasharray="4 24" stroke-linecap="round"/>` +
-      sparkles(P.tota, [[570, 350, 16], [180, 560, 12], [880, 520, 18], [860, 150, 14], [480, 140, 12], [140, 240, 16]]) +
-      edged("tota", pose("tota", { eyes: "happy", mouth: "open", arms: "up", at: [170, 330, 440],
-        behind: `<g opacity=".9"><path d="M70 80 C20 10 -40 30 -20 80 C-8 112 40 110 70 96Z" fill="#fff1f5" stroke="#ff9cbc" stroke-width="4"/>
-          <path d="M130 80 C180 10 240 30 220 80 C208 112 160 110 130 96Z" fill="#fff1f5" stroke="#ff9cbc" stroke-width="4"/></g>` }))) },
+    tota: { phrase: "كوكي صحيت كمان!", svg: stage("tota",
+      `<circle cx="690" cy="270" r="130" fill="${P.tota.ink}" opacity=".14"/><circle cx="690" cy="270" r="86" fill="${P.tota.ink}" opacity=".18"/>` +
+      starFace(690, 270, 66, "happy", 8) +
+      sparkles(P.tota, [[600, 430, 16], [880, 540, 18], [880, 130, 14], [480, 120, 12], [120, 200, 16]]) +
+      `<path d="M-20 812 C180 792 400 806 640 780" fill="none" stroke="#6b3a1f" stroke-width="30" stroke-linecap="round"/>
+       <path d="M-20 812 C180 792 400 806 640 780" fill="none" stroke="#8a5230" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+       ${[[560, 770, -30], [610, 758, 20], [80, 796, -150], [330, 788, 160]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 C20 -26 60 -26 72 0 C60 22 20 22 0 0Z" fill="#9ad6a8" stroke="#5c9a72" stroke-width="5"/>`).join("")}` +
+      edged("tota", pose("tota", { eyes: "happy", mouth: "open", arms: "up", look: [6, -6], at: [110, 250, 540] }))) },
 
     baskota: { phrase: "بسكوتة لسه نايم", svg: stage("baskota",
       moon(780, 220, 70, P.baskota) + zzz(640, 420, 1.1, P.baskota.ink) +
@@ -386,8 +386,7 @@ function autoScene(n, name) {
   if (o.wear && o.wear !== "blanket" && o.wear !== "bubble") fr += WEAR[o.wear](C);
   if (o.wear === "bubble") fr += WEAR.bubble();
   if (o.tear) fr += `<path d="M58 132 C54 142 56 150 62 150 C68 150 68 142 58 132Z" fill="#7fd0ff"/>`;
-  if (o.fly && name === "tota") bh += `<g opacity=".9"><path d="M70 80 C20 10 -40 30 -20 80 C-8 112 40 110 70 96Z" fill="#fff1f5" stroke="#ff9cbc" stroke-width="4"/><path d="M130 80 C180 10 240 30 220 80 C208 112 160 110 130 96Z" fill="#fff1f5" stroke="#ff9cbc" stroke-width="4"/></g>`;
-  if (o.fly && name !== "tota") bh += `<path d="M30 196 C10 210 40 226 70 214 C90 230 130 230 140 214 C170 226 196 206 172 194Z" fill="${C.dark ? "#f2f0ff" : "#ffffff"}" stroke="${C.line}" stroke-width="4"/>`;
+  if (o.fly) bh += `<path d="M30 196 C10 210 40 226 70 214 C90 230 130 230 140 214 C170 226 196 206 172 194Z" fill="${C.dark ? "#f2f0ff" : "#ffffff"}" stroke="${C.line}" stroke-width="4"/>`;
   if (o.cast) fr += o.cast === "star" ? CAST.star(has(line, ["بتعيّط", "بتعيط", "زعلانة"]) ? "cry" : has(line, ["نايمة"]) ? "sleep" : "happy") : CAST[o.cast]();
   let friendSvg = pose(name, { eyes: o.eyes, look: o.look, mouth: o.mouth, arms: o.arms, at: [x0, y0, w], behind: bh, inFront, front: fr });
   if (o.tilt) friendSvg = `<g transform="rotate(${(r() < .5 ? -1 : 1) * o.tilt} 500 560)">${friendSvg}</g>`;
