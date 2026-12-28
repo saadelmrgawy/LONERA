@@ -1,8 +1,8 @@
 /* Lonéra creatures: the Lunies (one per collection) and Lulu the bow.
-   Each Lunie holds its collection's symbol: girls = butterfly, women = rose, secret = heart lock.
+   Each Lunie holds its collection's symbol: girls = butterfly, women = Lunie Sima the director (beret, megaphone, clapperboard), secret = heart lock.
    Shared by the main site and the warranty pages. */
 const SKIN = {
-  women:  { b:"#ffc9dc", s:"#f08fb2", iris:"#dc0050" },
+  women:  { b:"#ffedc4", s:"#e2ad5c", iris:"#d11a3c" },
   kids:   { b:"#fff7fa", s:"#ffbfd4", iris:"#ff5c93" },
   girls:  { b:"#ffdce8", s:"#ff9fc0", iris:"#dc0050" },
   secret: { b:"#b3123f", s:"#6d0024", iris:"#ffd166" }
@@ -24,13 +24,28 @@ function lunie(kind){
     <g class="ear-l"><path d="M40 92 L46 14 L98 56Z" fill="${k.b}" stroke="${k.s}" stroke-width="3" stroke-linejoin="round"/><path d="M54 74 L54 34 L82 58Z" fill="#ffd6e4" opacity=".85"/></g>
     <g class="ear-r" style="transform-origin:130px 70px"><path d="M160 92 L154 14 L102 56Z" fill="${k.b}" stroke="${k.s}" stroke-width="3" stroke-linejoin="round"/><path d="M146 74 L146 34 L118 58Z" fill="#ffd6e4" opacity=".85"/></g>`;
   if (kind === "women"){
-    top = `<path d="M68 56 L74 30 L87 46 L100 22 L113 46 L126 30 L132 56Z" fill="#ffd166" stroke="#e6a800" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="100" cy="36" r="5" fill="#dc0050"/><circle cx="74" cy="30" r="3.5" fill="#fff"/><circle cx="126" cy="30" r="3.5" fill="#fff"/>`;
+    /* Lunie Sima, the director: beret with sunglasses, yellow scarf, megaphone and clapperboard */
+    top = `<g class="lu-beret" transform="rotate(-8 100 50)">
+        <circle cx="100" cy="27" r="5" fill="#2b2124"/>
+        <ellipse cx="100" cy="50" rx="60" ry="19" fill="#3a2b30" stroke="#1f1518" stroke-width="3"/>
+        <ellipse cx="82" cy="42" rx="20" ry="5" fill="#fff" opacity=".18"/>
+        <g transform="translate(0 2)"><rect x="70" y="40" width="24" height="14" rx="6" fill="#141012" stroke="#5b4a50" stroke-width="2"/>
+        <rect x="106" y="40" width="24" height="14" rx="6" fill="#141012" stroke="#5b4a50" stroke-width="2"/>
+        <path d="M94 46 q6 -4 12 0" stroke="#5b4a50" stroke-width="2.5" fill="none"/>
+        <path d="M75 44 l5 6 M111 44 l5 6" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/></g></g>`;
     lashes = `<path d="M58 104 l-9 -7 M57 112 l-10 -2 M142 104 l9 -7 M143 112 l10 -2" stroke="#2a0a16" stroke-width="3.4" stroke-linecap="round"/>`;
-    extra = `<g class="lu-rose"><path d="M172 150 C176 132 180 118 184 104" stroke="#3b9a5c" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M178 126 C190 120 196 126 194 132 C186 134 180 132 178 126Z" fill="#5cc98a" stroke="#3b9a5c" stroke-width="2"/>
-      <circle cx="185" cy="96" r="15" fill="#e0204f" stroke="#a30036" stroke-width="2.6"/>
-      <path d="M185 96 c-5 0 -6 -6 -2 -8 c6 -3 11 2 10 8 c-1 7 -10 10 -15 5 c-6 -6 -2 -16 6 -17" fill="none" stroke="#a30036" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    extra = `<path class="lu-scarf" d="M34 164 C62 184 138 184 166 164 L170 176 C140 198 60 198 30 176Z" fill="#f6b928" stroke="#c98a00" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M142 180 l8 14 l11 -5 l-7 -14z" fill="#f6b928" stroke="#c98a00" stroke-width="2.4" stroke-linejoin="round"/>
+      <g class="lu-mega" transform="translate(158 140) rotate(-32) scale(.78)">
+        <rect x="-4" y="-5" width="12" height="10" rx="3" fill="#2b2124"/>
+        <path d="M8 -6 L36 -18 L36 18 L8 6Z" fill="#f6c84a" stroke="#c98a00" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="36" cy="0" rx="4" ry="18" fill="#ffe08a" stroke="#c98a00" stroke-width="2.4"/>
+        <path d="M46 -12 q7 12 0 24 M53 -18 q11 18 0 36" stroke="#f6b928" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g class="lu-clap" transform="translate(4 150) rotate(-10)">
+        <rect x="0" y="8" width="36" height="24" rx="3" fill="#2b2124" stroke="#141012" stroke-width="2"/>
+        <path d="M2 14 H34 M2 21 H34" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+        <g transform="rotate(-16 0 8)"><rect x="0" y="0" width="36" height="8" rx="2" fill="#2b2124" stroke="#141012" stroke-width="2"/>
+        <path d="M6 0 l-4 8 M14 0 l-4 8 M22 0 l-4 8 M30 0 l-4 8" stroke="#fff" stroke-width="3"/></g></g>`;
   }
   if (kind === "girls") top = `<g class="lu-fly" transform="translate(100 42) rotate(-8) scale(.85)">
       <path d="M0 0 C-10 -22 -34 -24 -32 -6 C-31 6 -14 8 0 0Z" fill="#c9a7ff" stroke="#8f6fd6" stroke-width="2.4"/>
