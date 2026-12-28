@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff3f6">
-<title>Lonéra Girls · انتي مودك إيه النهارده؟</title>
-<meta name="description" content="كولكشن البنات من لونيرا: ست مودات، لكل مود وردة ولكل وردة لون. قطن مصري ناعم، مقاسات من 2XS لـ M.">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#fff7f3">
+<title>بوكس المودات · كولكشن البنات | Lonéra Girls</title>
+<meta name="description" content="اطلبي بوكس المودات من لونيرا جيرلز: ست مودات، لكل مود وردة ولكل وردة لون. قطن مصري ناعم، مقاسات 2XS لـ M، والدفع عند الاستلام.">
+<meta property="og:type" content="product">
 <meta property="og:title" content="Lonéra Girls · انتي مودك إيه النهارده؟">
 <meta property="og:description" content="ست مودات، لكل مود وردة ولكل وردة لون. البسي على مودك كل يوم.">
 <meta property="og:image" content="https://lonera-egypt.vercel.app/assets/girls/story-rose.jpg">
@@ -14,137 +14,178 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
 <style>
-:root{--bg:#fff7f3;--soft:#fbe7e6;--ink:#4a1a2a;--muted:#8a5e68;--accent:#8e2346;--line:rgba(142,35,70,.16)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:Marhey,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-.rq{font-family:"Aref Ruqaa",serif;font-weight:700;line-height:1.25}
-section{padding:clamp(60px,9vw,110px) 22px;max-width:1100px;margin:0 auto}
-.home{position:fixed;top:14px;inset-inline-start:14px;z-index:20;color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(255,247,243,.85);backdrop-filter:blur(6px)}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:17px;padding:13px 28px;color:#fff;background:var(--accent);border-radius:999px;text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)} .btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.btn[disabled],.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
-.ghost{background:none;color:var(--accent);border:1.5px solid var(--accent)}
-/* hero */
-.hero{max-width:none;min-height:92svh;display:grid;place-items:center;text-align:center;padding:90px 22px 50px;
-  background:radial-gradient(60% 50% at 50% 35%,#ffe3e8 0%,var(--bg) 70%)}
-.hero img.logo{width:min(220px,58vw);margin:0 auto 10px}
-.hero h1{font-size:clamp(46px,10vw,96px);color:var(--accent)}
-.hero p{max-width:40ch;margin:12px auto 0;font-size:clamp(16px,2.2vw,19px);color:var(--muted)}
-.ring{display:flex;justify-content:center;gap:clamp(5px,2vw,18px);margin:30px auto 0}
-.ring a{width:clamp(44px,12.5vw,86px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(74,26,42,.12);transition:transform .25s}
-.ring a:hover{transform:translateY(-4px) rotate(-6deg)}
-.ring img{width:62%}
-.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-/* titles */
-.ttl{text-align:center;margin-bottom:34px}
-.ttl h2{font-size:clamp(34px,6vw,52px);color:var(--accent)}
-.ttl p{color:var(--muted);max-width:56ch;margin:8px auto 0}
-/* moods */
-.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.mood{border-radius:24px;padding:22px 20px 20px;text-decoration:none;color:inherit;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;transition:transform .25s,box-shadow .25s;box-shadow:0 1px 0 var(--line)}
-.mood:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,26,42,.12)}
-.mood img{width:96px}
-.mood small{font-size:13px;opacity:.8}
-.mood h3{font-family:"Aref Ruqaa",serif;font-size:30px;line-height:1.2}
-.mood p{font-size:14px;opacity:.85}
-/* how */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.how div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
-.how b{display:block;font-family:"Aref Ruqaa",serif;font-size:26px;color:var(--accent)}
-.how span{color:var(--muted);font-size:15px}
-/* builder */
-.pk,.sz,.sw{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.pk button,.sz button{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;cursor:pointer;min-width:94px}
-.pk button b,.sz button b{display:block;font-size:26px;font-weight:600;color:var(--accent);line-height:1.2}
-.sz button b{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:22px}
-.pk button span,.sz small{font-size:13px;color:var(--muted)} .sz small{display:block}
-.pk button[aria-pressed="true"],.sz button[aria-pressed="true"]{border-color:var(--accent);background:#fff0f3;box-shadow:0 0 0 2px rgba(142,35,70,.2)}
-.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 8px;max-width:640px}
-.slot{width:92px;height:112px;border-radius:16px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;cursor:pointer}
-.slot img{width:52px}
-.slot.empty{border:2px dashed var(--line);cursor:default}.slot.empty.next{border-color:var(--accent)}
-.slot .x{position:absolute;top:4px;inset-inline-end:9px;font-size:16px;opacity:.6}
-.left{text-align:center;color:var(--muted);font-size:14px;min-height:1.6em}
-.sw{margin:12px 0 6px}
-.sw button{font:inherit;font-size:13px;color:var(--ink);background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:74px}
-.sw button i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--line)}
-.sw button i img{width:60%}
-.sw button[disabled]{opacity:.35;cursor:default}
-.tools{text-align:center;margin-top:6px}.tools button{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer}
-.subh{text-align:center;font-family:"Aref Ruqaa",serif;font-size:30px;color:var(--accent);margin:34px 0 4px}
-.subp{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
-.qty{display:flex;justify-content:center;align-items:center;gap:18px}
-.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font-size:22px;cursor:pointer}
-.qty output{font-size:26px;font-weight:600;min-width:40px;text-align:center}
-.sum{text-align:center;margin:18px 0}
-.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-footer{text-align:center;padding:40px 22px 60px;color:var(--muted);font-size:14px}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.reveal.on{opacity:1;transform:none}
-@media (max-width:860px){.moods,.how{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--bg:#fff8f5;--surface:#ffffff;--surface2:#fff0f2;--ink:#40182a;--muted:#86606b;--accent:#8e2346;--accent-ink:#fff;--line:rgba(142,35,70,.16);
+  --display:"Aref Ruqaa",serif;--display-w:700;--radius:22px;
+  --cart-bg:#fff8f5;--cart-card:#fff;--cart-ink:#40182a;--cart-line:rgba(142,35,70,.2);--cart-accent:#8e2346;--cart-accent-ink:#fff;--cart-head:#8e2346;--cart-head-ink:#fff;--cart-muted:#86606b}
+.gal__main{background:radial-gradient(70% 70% at 50% 40%,#fff,#fbe9ea)}
+.frame{width:100%;height:100%;display:grid;place-items:center;padding:16%}
+.buy h1{color:var(--accent)}
+.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mood{border-radius:22px;padding:18px;text-decoration:none;display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;transition:transform .2s,box-shadow .2s;box-shadow:inset 0 0 0 1px rgba(64,24,42,.08)}
+.mood:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(64,24,42,.12)}
+.mood img{width:84px}
+.mood small{font-size:12px;opacity:.8}
+.mood h3{font-family:"Aref Ruqaa",serif;font-size:28px;line-height:1.2}
+.mood p{font-size:13.5px;opacity:.85}
+@media (max-width:980px){.moods{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<a class="home" href="/">الرئيسية</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z M8.8 12l2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2v2h-2z M18 18h2v2h-2z M18 14h2 M14 18v2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.4C10 6 10.5 3.5 12 3c1.5.5 2 3 0 6.4z M14.6 12c3.4-2 5.9-1.5 6.4 0-.5 1.5-3 2-6.4 0z M12 14.6c2 3.4 1.5 5.9 0 6.4-1.5-.5-2-3 0-6.4z M9.4 12C6 14 3.5 13.5 3 12c.5-1.5 3-2 6.4 0z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></symbol>
+</svg>
 
-<header class="hero">
-  <div>
-    <img class="logo" src="/assets/logo-girls.webp" alt="Lonéra Girls" width="300" height="130">
-    <h1 class="rq">انتي مودك إيه النهارده؟</h1>
-    <p>ست مودات، لكل مود وردة، ولكل وردة لون. الوردة مرسومة قدّام، وجملة رقيقة ورا بخط الرقعة. البسي على مودك كل يوم.</p>
-    <nav class="ring" id="ring" aria-label="الست مودات"></nav>
-    <div class="cta"><a class="btn" href="#build">اختاري مودّاتك</a><a class="btn ghost" href="#moods">اعرفي المودات</a></div>
+<header class="top">
+  <div class="wrap">
+    <a class="top__logo" href="/" aria-label="لونيرا، الصفحة الرئيسية"><img src="/assets/logo-girls.webp" alt="Lonéra Girls" width="300" height="130"></a>
+    <ol class="crumbs"><li><a href="/">الرئيسية</a></li><li><a href="/#collections">الكولكشنز</a></li><li aria-current="page">البنات</li></ol>
+    <nav aria-label="الكولكشنز"><a href="/women">الحريمي</a><a href="/girls" aria-current="page">البنات</a><a href="/kids">الأطفال</a><a href="/secret">سيكريت</a></nav>
   </div>
 </header>
 
-<section id="moods">
-  <div class="ttl reveal"><h2 class="rq">الست مودات</h2><p>دوسي على أي مود تعرفي حكاية وردته.</p></div>
-  <div class="moods" id="moodsGrid"></div>
-</section>
+<main>
+<section class="wrap pdp" aria-label="المنتج">
+  <div class="gal">
+    <div class="gal__main" id="galMain" aria-live="polite"></div>
+    <div class="thumbs" id="thumbs" aria-label="صور المنتج"></div>
+  </div>
 
-<section>
-  <div class="ttl reveal"><h2 class="rq">علبة لكل وردة</h2></div>
-  <div class="how">
-    <div class="reveal"><b>علبة بلون الوردة</b><span>كل قطعة في علبتها، عليها الوردة والمود بتاعها</span></div>
-    <div class="reveal"><b>امسحي الكود</b><span>الكود على العلبة بيفتح صفحة مودك وحكاية وردتك وكارت تشاركيه مع صحابك</span></div>
-    <div class="reveal"><b>٣ أو ٦ مودات</b><span>بوكس فيه مودات على ذوقك، وتقدري تجمّعي الست ورود</span></div>
+  <div class="buy">
+    <div>
+      <p class="eyebrow">كولكشن البنات · لونيرا جيرلز</p>
+      <h1 class="d">انتي مودك إيه النهارده؟</h1>
+    </div>
+    <p class="tag">ست مودات، لكل مود وردة ولكل وردة لون. الوردة مطبوعة قدّام، وجملة رقيقة ورا بخط الرقعة، وكل قطعة في علبة بلون وردتها.</p>
+    <div class="badges"><span>قطن مصري 100%</span><span>سنجل ليكرا 5%</span><span>6 مودات</span><span><bdi dir="ltr">2XS – M</bdi></span></div>
+    <div class="price" id="price"></div>
+
+    <div class="opt">
+      <div class="opt__h"><h2>١. العدد</h2><span>كل مود = قطعة في علبتها</span></div>
+      <div class="seg" id="seg" role="group" aria-label="العدد"></div>
+    </div>
+
+    <div class="opt" id="optColors">
+      <div class="opt__h"><h2>٢. اختاري المودات</h2><button type="button" class="linkbtn" id="clear">فضّي الاختيار</button></div>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="left" aria-live="polite"></p>
+      <div class="sw" id="sw" aria-label="المودات"></div>
+    </div>
+
+    <div class="opt" id="optSizes">
+      <div class="opt__h"><h2>٣. المقاس</h2><button type="button" class="linkbtn" data-size-guide>دليل المقاسات</button></div>
+      <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
+      <p class="hint">كل القطع في البوكس بنفس المقاس. القطن ناعم بيمط وبيرجع لشكله.</p>
+    </div>
+
+    <div class="cta">
+      <div class="qty"><button type="button" id="plus" aria-label="زوّدي">+</button><output id="q" aria-live="polite">1</output><button type="button" id="minus" aria-label="قلّلي">−</button></div>
+      <button type="button" class="btn" id="add" disabled>أضيفي للعربة</button>
+    </div>
+    <a class="btn btn--line" id="wa" href="#" aria-disabled="true"><svg><use href="#i-wa"/></svg>اطلبي دايركت على الواتساب</a>
+    <p class="summary" id="summary" aria-live="polite"></p>
+
+    <ul class="perks">
+      <li><svg><use href="#i-cash"/></svg><span><b>الدفع عند الاستلام</b>، أو إنستاباي، أو فودافون كاش</span></li>
+      <li><svg><use href="#i-chat"/></svg><span><b>بنأكد معاكي الطلب على الواتساب</b>، ومعاه مصاريف ومدة الشحن لمحافظتك</span></li>
+      <li><svg><use href="#i-shield"/></svg><span><b>ضمان 30 يوم</b> ضد عيوب التصنيع و<b>6 شهور</b> ضد عيوب الخامة</span></li>
+      <li><svg><use href="#i-qr"/></svg><span><b>كود QR على كل علبة</b> بيفتح صفحة المود وحكاية الوردة</span></li>
+    </ul>
   </div>
 </section>
 
-<section id="build">
-  <div class="ttl reveal"><h2 class="rq">اختاري مودّاتك</h2><p>اختاري العدد والمودات والمقاس. دوسي على القطعة تشيليها، وينفع تكرري نفس المود.</p></div>
-  <div class="pk" id="pk" role="group" aria-label="العدد">
-    <button type="button" data-n="1" aria-pressed="false"><b>1</b><span>قطعة</span></button>
-    <button type="button" data-n="3" aria-pressed="true"><b>3</b><span>مودات</span></button>
-    <button type="button" data-n="6" aria-pressed="false"><b>6</b><span>مودات</span></button>
-  </div>
-  <div class="slots" id="slots"></div>
-  <p class="left" id="left" aria-live="polite"></p>
-  <div class="sw" id="sw"></div>
-  <div class="tools"><button type="button" id="clear">فضّي البوكس</button></div>
-  <h3 class="subh">المقاس</h3>
-  <p class="subp">قطن ناعم بيمط وبيرجع لشكله، وكل القطع في البوكس بنفس المقاس</p>
-  <div class="sz" id="sz"></div>
-  <h3 class="subh">العدد</h3>
-  <div class="qty"><button type="button" id="minus" aria-label="أقل">−</button><output id="q">1</output><button type="button" id="plus" aria-label="أكتر">+</button></div>
-  <p class="sum" id="sum">اختاري المودات والمقاس</p>
-  <div class="acts">
-    <button type="button" class="btn" id="add" disabled>أضيفي للعربة</button>
-    <a class="btn ghost" id="wa" href="#" aria-disabled="true">اطلبي دايركت على الواتساب</a>
+<div class="trust"><div class="wrap">
+  <div><svg><use href="#i-leaf"/></svg><span><b>قطن مصري 100%</b><small>ناعم على الجلد طول اليوم</small></span></div>
+  <div><svg><use href="#i-cash"/></svg><span><b>ادفعي لما تستلمي</b><small>كاش أو إنستاباي أو فودافون كاش</small></span></div>
+  <div><svg><use href="#i-shield"/></svg><span><b>ضمان على الخامة</b><small>6 شهور من تاريخ الشراء</small></span></div>
+  <div><svg><use href="#i-flower"/></svg><span><b>علبة لكل وردة</b><small>بلونها وبالمود بتاعها</small></span></div>
+</div></div>
+
+<section class="sec" id="moods">
+  <div class="wrap">
+    <div class="sec__h reveal"><h2 class="d" style="color:var(--accent)">الست مودات</h2><p>لكل مود وردة، ولكل وردة لون. دوسي على أي مود تعرفي حكاية وردته.</p></div>
+    <div class="moods" id="moodsGrid"></div>
   </div>
 </section>
 
-<footer><p class="rq" style="font-size:24px;color:var(--accent)">لونيرا جيرلز</p><p>قطن مصري 100% سنجل ليكرا 5%، صُنع في أم الدنيا.</p></footer>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec__h reveal"><h2 class="d" style="color:var(--accent)">من العلبة لحد الاستوري</h2></div>
+    <div class="cards3">
+      <div class="card reveal"><img src="/assets/girls/box-rose.webp" alt="علبة القطعة بلون الوردة" width="360" height="840" loading="lazy" style="max-height:240px"><h3>علبة بلون الوردة</h3><p>كل قطعة في علبتها، عليها الوردة والمود، وشباك بتشوفي منه الطباعة.</p></div>
+      <div class="card reveal"><img src="/assets/girls/box-lid.webp" alt="غطا بوكس المودات فيه جنينة الورد" width="900" height="683" loading="lazy"><h3>بوكس ٣ و٦ مودات</h3><p>غطا البوكس جنينة ورد، وجوّاه المودات اللي اخترتيها.</p></div>
+      <div class="card reveal"><img src="/assets/girls/story-rose.jpg" alt="كارت مود الجرأة للاستوري" width="540" height="960" loading="lazy" style="max-height:240px"><h3>امسحي الكود… وشاركي مودك</h3><p>الكود على العلبة بيفتح صفحة المود وحكاية الوردة، وكارت تنزّليه وتحطيه استوري.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="det" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec__h"><h2 class="d" id="det" style="color:var(--accent)">تفاصيل المنتج</h2></div>
+    <div class="acc">
+      <details open><summary>الخامة والطباعة</summary><div class="in"><ul><li>قطن مصري 100% سنجل ليكرا 5%: ناعم وبيمط وبيرجع لشكله.</li><li>قدّام: شعار الوردة 4 × 4 سم. ورا: جملة المود بخط الرقعة 10 × 3 سم.</li><li>الألوان: أسود (الهدف)، بيرجاندي (الحلم)، روز باودر (الجرأة)، أبيض (الحنية)، مينت جرين (الثقة)، بيج (الراحة).</li><li>صناعة مصرية.</li></ul></div></details>
+      <details><summary>المقاسات</summary><div class="in"><p>المقاسات من 2XS لـ M حسب السن التقريبي.</p><button type="button" class="linkbtn" data-size-guide>افتحي دليل المقاسات</button></div></details>
+      <details><summary>طريقة الغسيل</summary><div class="in">
+        <div class="care">
+          <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12h30l-4 20H9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 12c4 4 8 4 10 0 2 4 6 4 10 0 2 4 6 4 10 0" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-size="9" fill="currentColor" font-family="system-ui">30</text></svg>غسيل على 30°</span>
+          <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6L36 32H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8l24 26M32 8L8 34" stroke="currentColor" stroke-width="2"/></svg>من غير مبيّض</span>
+          <span><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 6l28 28M34 6L6 34" stroke="currentColor" stroke-width="2"/></svg>من غير نشّافة</span>
+          <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28h28l-3-12H14c-4 0-7 4-8 12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8l24 26M32 8L8 34" stroke="currentColor" stroke-width="2"/></svg>ماتكويش الطباعة</span>
+        </div>
+        <p>اغسليها مقلوبة على دورة هادية مع ألوان قريبة منها، عشان الوردة والجملة يفضلوا زي ما هما.</p></div></details>
+      <details><summary>الدفع والتوصيل</summary><div class="in"><p>اختاري طلبك وابعتيه من العربة على الواتساب. بنأكد معاكي الطلب ومصاريف ومدة الشحن حسب محافظتك. الدفع عند الاستلام أو إنستاباي أو فودافون كاش.</p></div></details>
+      <details><summary>الضمان</summary><div class="in"><p>30 يوم ضد عيوب التصنيع، و6 شهور ضد عيوب الخامة، من تاريخ الشراء. امسحي الكود على العلبة عشان تفعّلي شهادة الضمان.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="faq" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec__h"><h2 class="d" id="faq" style="color:var(--accent)">أسئلة بتتسأل كتير</h2></div>
+    <div class="acc">
+      <details><summary>ينفع أختار المودات بنفسي؟</summary><div class="in"><p>أيوه، كل مود بلونه ووردته، واختاري اللي على ذوقك. وينفع تكرري نفس المود.</p></div></details>
+      <details><summary>أعرف المقاس المناسب إزاي؟</summary><div class="in"><p>افتحي دليل المقاسات. لو البنت بين مقاسين، اختاري الأكبر. ولو محتارة، كلّمينا على الواتساب.</p></div></details>
+      <details><summary>الكود اللي على العلبة بيعمل إيه؟</summary><div class="in"><p>بيفتح صفحة المود على موقعنا: حكاية الوردة، وكارت للاستوري، وشهادة إن المنتج أصلي.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:10px" aria-labelledby="more">
+  <div class="wrap">
+    <div class="sec__h"><h2 class="d" id="more" style="color:var(--accent)">كمان من لونيرا</h2></div>
+    <div class="more">
+      <a href="/kids"><b>عالم اللونيز للأطفال</b><span>كل شهر حلقة جديدة على القطع. من 5 لـ 12 سنة.</span></a>
+      <a href="/women"><b>كولكشن الحريمي</b><span>بطولة: إنتي. ورا كل قطعة فيلم باسم مختلف.</span></a>
+      <a href="/#sizes"><b>اعرفي مقاسك</b><span>دليل المقاسات لكل الكولكشنز.</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><p>قطن مصري 100% سنجل ليكرا 5%، صُنع في أم الدنيا.</p><p style="margin-top:6px"><a href="/">الرئيسية</a><a href="/#sizes">المقاسات</a><a href="/#care">الغسيل</a><a href="/#contact">تواصلي معانا</a></p></footer>
+
+<div class="mbar" id="mbar"><p><b id="mTitle"></b><span id="mSub"></span></p><button type="button" class="btn" id="mAdd">أضيفي للعربة</button></div>
+
+<dialog id="sizeDlg" aria-labelledby="sizeT"><div class="dlg">
+  <header><h2 id="sizeT">دليل المقاسات · البنات</h2><button type="button" data-close aria-label="اقفلي">×</button></header>
+  <table><thead><tr><th>المقاس</th><th>يناسب</th></tr></thead><tbody id="sizeRows"></tbody></table>
+  <ul><li>السن تقريبي، والجسم بيفرق: لو البنت بين مقاسين اختاري الأكبر.</li><li>القطن سنجل ليكرا بيمط وبيرجع لشكله.</li><li>محتارة؟ كلّمينا على الواتساب ونساعدك تختاري.</li></ul>
+</div></dialog>
 
 <script src="config.js"></script>
 <script src="stock.js"></script>
 <script src="cart.js"></script>
+<script src="store.js"></script>
 <script>
 (() => {
-  // mood, flower, fabric colour, fabric hex, light fabric, page key, one line
+  // mood, flower, fabric colour, hex, light fabric, key, one line
   const M = [
     ["الهدف", "نرجس", "أسود", "#151517", false, "narcissus", "عيني على هدفي"],
     ["الحلم", "بنفسج", "بيرجاندي", "#6e1028", false, "violet", "حالمة ومختلفة"],
@@ -153,58 +194,26 @@ footer{text-align:center;padding:40px 22px 60px;color:var(--muted);font-size:14p
     ["الثقة", "لوتس", "مينت جرين", "#bce2ce", true, "lotus", "واثقة وبلمع بهدوء"],
     ["الراحة", "زهرة القطن", "بيج", "#ecdcc6", true, "cotton", "ناعمة وقوية"]
   ];
-  const BY = Object.fromEntries(M.map(m => [m[0], m]));
-  const em = k => `/assets/girls/emblem-${k}.png`, fl = k => `/assets/girls/flower-${k}.png`;
-  document.getElementById("ring").innerHTML = M.map(m => `<a href="#moods" style="background:${m[3]}" aria-label="مود ${m[0]}"><img src="${fl(m[5])}" alt="" width="290" height="320"></a>`).join("");
-  document.getElementById("moodsGrid").innerHTML = M.map(m => `<a class="mood reveal" href="/v/girls-${m[5]}" style="background:${m[3]};color:${m[4] ? "#4a1a2a" : "#fbeee6"}">
-      <img src="${em(m[5])}" alt="شعار وردة ال${m[1]}" width="360" height="420" loading="lazy">
+  document.getElementById("moodsGrid").innerHTML = M.map(m => `<a class="mood reveal" href="/v/girls-${m[5]}" style="background:${m[3]};color:${m[4] ? "#40182a" : "#fbeee6"}">
+      <img src="/assets/girls/emblem-${m[5]}.png" alt="" width="360" height="420" loading="lazy">
       <div><small>مود</small><h3>${m[0]}</h3><p>${m[1]} · ${m[6]}</p></div></a>`).join("");
-  const fit = (typeof LINES !== "undefined" && LINES.girls && LINES.girls.fit) || { "2XS": "", XS: "", S: "", M: "" };
-  const DEF = { 1: ["الجرأة"], 3: ["الهدف", "الجرأة", "الثقة"], 6: M.map(m => m[0]) };
-  const st = { n: 3, box: DEF[3].slice(), size: null, q: 1 };
-  const sw = document.getElementById("sw"), sz = document.getElementById("sz"), slots = document.getElementById("slots");
-  sz.innerHTML = Object.keys(fit).map(k => `<button type="button" aria-pressed="false" data-v="${k}"><b dir="ltr">${k}</b><small>${fit[k]}</small></button>`).join("");
-  sz.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sz.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); st.size = b.dataset.v; upd(); });
-  document.getElementById("pk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    document.querySelectorAll("#pk button").forEach(x => x.setAttribute("aria-pressed", x === b)); st.n = +b.dataset.n; st.box = DEF[st.n].slice(); draw(); });
-  function draw() {
-    const left = st.n - st.box.length;
-    slots.innerHTML = Array.from({ length: st.n }, (_, i) => { const c = st.box[i];
-      if (!c) return `<div class="slot empty${i === st.box.length ? " next" : ""}"></div>`;
-      const m = BY[c];
-      return `<div class="slot" role="button" tabindex="0" data-i="${i}" aria-label="شيلي مود ${c}" style="background:${m[3]};color:${m[4] ? "#4a1a2a" : "#fbeee6"};box-shadow:0 0 0 1.5px rgba(74,26,42,.15)"><img src="${em(m[5])}" alt="" width="360" height="420"><span>${c}</span><span class="x" aria-hidden="true">×</span></div>`; }).join("");
-    document.getElementById("left").textContent = left ? `فاضل ${left}… اختاري ${left === 1 ? "مود" : "مودات"}` : "البوكس كامل. عايزة تبدّلي؟ دوسي على القطعة تشيليها";
-    sw.innerHTML = M.map(m => `<button type="button" data-v="${m[0]}" ${left ? "" : "disabled"} aria-label="ضيفي مود ${m[0]}"><i style="background:${m[3]}"><img src="${fl(m[5])}" alt="" width="290" height="320"></i><span>${m[0]}</span></button>`).join("");
-    upd();
-  }
-  const rm = i => { st.box.splice(i, 1); draw(); };
-  slots.addEventListener("click", e => { const s = e.target.closest(".slot[data-i]"); if (s) rm(+s.dataset.i); });
-  slots.addEventListener("keydown", e => { const s = e.target.closest(".slot[data-i]"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); rm(+s.dataset.i); } });
-  sw.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || st.box.length >= st.n) return; st.box.push(b.dataset.v); draw(); });
-  document.getElementById("clear").onclick = () => { st.box = []; draw(); };
-  const q = document.getElementById("q"), sum = document.getElementById("sum"), wa = document.getElementById("wa");
-  document.getElementById("plus").onclick = () => { st.q = Math.min(20, st.q + 1); upd(); };
-  document.getElementById("minus").onclick = () => { st.q = Math.max(1, st.q - 1); upd(); };
-  const line = box => { const c = {}; box.forEach(x => c[x] = (c[x] || 0) + 1); return Object.entries(c).map(([k, v]) => `${k} (${BY[k][2]})${v > 1 ? " × " + v : ""}`).join("، "); };
-  const kind = n => n === 1 ? "قطعة واحدة في علبتها" : `بوكس ${n} مودات`;
-  function upd() {
-    q.textContent = st.q;
-    const full = st.box.length === st.n, ready = full && !!st.size;
-    sum.textContent = ready ? `${st.q} × ${kind(st.n)}، مقاس ${st.size}: ${line(st.box)}` : !full ? `فاضل ${st.n - st.box.length} في البوكس` : "اختاري المقاس";
-    wa.setAttribute("aria-disabled", !ready); document.getElementById("add").disabled = !ready;
-  }
-  const SHOP = makeCart({
+  loneraStore({
     col: "girls", collection: "البناتي · المودات",
-    toItem: it => ({ sig: [it.n, it.size, it.box.slice().sort().join()].join("|"),
-      title: kind(it.n), meta: `مقاس ${it.size}`, n: it.n,
-      chips: it.box.map(c => ({ hex: BY[c][3], label: c })), lines: [`المودات: ${line(it.box)}`],
-      skus: Object.entries(it.box.reduce((m, c) => (m[`girls:${c}:${it.size}`] = (m[`girls:${c}:${it.size}`] || 0) + 1, m), {})).map(([k, q]) => ({ sku: k, qty: q })) })
+    packs: [{ n: 1, label: "قطعة في علبتها" }, { n: 3, label: "بوكس ٣ مودات" }, { n: 6, label: "بوكس ٦ مودات" }],
+    defN: 3, defaults: { 1: ["الجرأة"], 3: ["الهدف", "الجرأة", "الثقة"], 6: M.map(m => m[0]) },
+    unit: ["قطعة", "قطع"], noun: "المود", lineLabel: "المودات",
+    kind: n => n === 1 ? "قطعة واحدة في علبتها" : `بوكس ${n} مودات`,
+    fit: (typeof LINES !== "undefined" && LINES.girls.fit) || {},
+    options: M.map(m => ({ name: m[0], label: `${m[0]} (${m[2]})`, short: m[0], hex: m[3], light: m[4], key: m[5], flower: m[1], icon: `/assets/girls/flower-${m[5]}.png`, swImg: `/assets/girls/flower-${m[5]}.png` })),
+    slides: (o, panty) => [
+      { cap: `قدّام · مود ${o.short}`, html: panty({ hex: o.hex, light: o.light, view: "front", print: `/assets/girls/print-${o.key}.webp`, pw: 54, ph: 54, py: 96, alt: `القطعة من قدّام بلون ${o.label} وعليها شعار ${o.flower}` }) },
+      { cap: `ورا · جملة المود`, html: panty({ hex: o.hex, light: o.light, view: "back", print: `/assets/girls/phrase-${o.key}.webp`, pw: 126, ph: 38, py: 104, alt: `القطعة من ورا بلون ${o.label} وعليها جملة المود` }) },
+      { cap: `الوردة · ${o.flower}`, html: `<div class="frame" style="background:${o.hex}"><img src="/assets/girls/print-${o.key}.webp" alt="طباعة شعار ${o.flower}" width="317" height="360"></div>` },
+      { cap: `العلبة · ${o.short}`, html: `<img src="/assets/girls/box-${o.key}.webp" alt="علبة مود ${o.short}" width="360" height="840">` },
+      { cap: "بوكس ٣ و٦ مودات", html: `<img src="/assets/girls/box-lid.webp" alt="غطا بوكس المودات" width="900" height="683">` },
+      { cap: `كارت الاستوري · ${o.short}`, html: `<img src="/assets/girls/story-${o.key}.jpg" alt="كارت مود ${o.short}" width="540" height="960">` }
+    ]
   });
-  document.getElementById("add").onclick = () => { SHOP.add({ n: st.n, size: st.size, q: st.q, box: st.box.slice() }); st.q = 1; upd(); };
-  wa.addEventListener("click", e => { e.preventDefault(); if (wa.getAttribute("aria-disabled") === "true") return; SHOP.checkout([{ n: st.n, size: st.size, q: st.q, box: st.box.slice() }]); });
-  draw();
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("on"), io.unobserve(e.target))), { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 })();
 </script>
 </body>
