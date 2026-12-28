@@ -100,6 +100,8 @@ function makeCart(o) {
   const skuName = sku => { const p = String(sku).split(":");
     if (p[0] === "kids") return `حلقة ${ar(p[1])} ${FR_AR[p[2]] || p[2]} مقاس ${p[3]}`;
     if (p[0] === "secret") return `سيكريت ${p[1]} مقاس ${p[2]}`;
+    if (p[0] === "women") return `حريمي ${p[1]} مقاس ${p[2]}`;
+    if (p[0] === "girls") return `بناتي مود ${p[1]} مقاس ${p[2]}`;
     return sku; };
   let items = [];
   try { items = JSON.parse(localStorage.getItem(STORE) || "[]").filter(x => x && x.sig && x.col); } catch (e) {}

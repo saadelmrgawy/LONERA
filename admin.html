@@ -127,9 +127,12 @@ h2{font-size:18px;margin:18px 0 8px}
       FRK.forEach(f => h += `<tr><td>${FR[f]}</td>${KSZ.map(z => cell(`kids:${ep}:${f}:${z}`, { collection: "kids", ep, design: f, size: z })).join("")}</tr>`);
       h += `</table>`;
     });
-    const hasSecret = stockRows.some(r => r.collection === "secret");
-    h += `<h2>سيكريت بوكس ${hasSecret ? "" : "<small style='font-size:13px;color:var(--muted)'>(لسه مش متتبّع: الموقع بيبيعه من غير حد. اكتب الأعداد واحفظ عشان يبدأ يتتبّع)</small>"}</h2>
-      <table><tr><th>اللون</th>${SSZ.map(z => `<th>${z}</th>`).join("")}</tr>${SCOL.map(c => `<tr><td>${c}</td>${SSZ.map(z => cell(`secret:${c}:${z}`, { collection: "secret", ep: "", design: c, size: z })).join("")}</tr>`).join("")}</table>`;
+    const colTable = (col, title, designs, sizes) => { const has = stockRows.some(r => r.collection === col);
+      return `<h2>${title} ${has ? "" : "<small style='font-size:13px;color:var(--muted)'>(لسه مش متتبّع: الموقع بيبيعه من غير حد. اكتب الأعداد واحفظ عشان يبدأ يتتبّع)</small>"}</h2>
+      <table><tr><th>${col === "girls" ? "المود" : "اللون"}</th>${sizes.map(z => `<th dir="ltr">${z}</th>`).join("")}</tr>${designs.map(c => `<tr><td>${c}</td>${sizes.map(z => cell(`${col}:${c}:${z}`, { collection: col, ep: "", design: c, size: z })).join("")}</tr>`).join("")}</table>`; };
+    h += colTable("secret", "سيكريت بوكس", SCOL, SSZ);
+    h += colTable("women", "الحريمي · بطولة: إنتي", SCOL, ["L", "XL", "2XL", "3XL"]);
+    h += colTable("girls", "البناتي · المودات", ["الهدف", "الحلم", "الجرأة", "الحنية", "الثقة", "الراحة"], ["2XS", "XS", "S", "M"]);
     m.innerHTML = h + `<div class="bar"><span class="msg" id="sm"></span><button class="pri" id="save" disabled>احفظ التغييرات</button></div>`;
     const save = m.querySelector("#save"), sm = m.querySelector("#sm");
     m.querySelectorAll("td input").forEach(i => i.oninput = () => { i.classList.add("changed"); save.disabled = false; sm.textContent = `${m.querySelectorAll("input.changed").length} تغيير مش محفوظ`; });
